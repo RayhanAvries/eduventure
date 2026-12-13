@@ -1,0 +1,514 @@
+{
+  "source": "EduVisit SQLite",
+  "exportedAt": "2026-11-24T15:37:53.313Z",
+  "venue": {
+    "code": "BPBD-JABAR",
+    "name": "BPBD Provinsi Jawa Barat",
+    "kind": "Eduwisata Kesiapsiagaan Bencana",
+    "city": "Kota Bandung",
+    "address": "Jalan Soekarno-Hatta, Kota Bandung",
+    "description": "Eduwisata kesiapsiagaan bencana untuk sekolah: storytelling, simulasi gempa, pemadam api, flying fox, dan pos edukasi lainnya.",
+    "whatsapp": "081234567890",
+    "email": "bpbd@kidversa.local"
+  },
+  "packages": [
+    {
+      "code": "PKT-BASIC-1J",
+      "name": "Paket 1 — Basic (1 Jam)",
+      "description": "Rangkaian 3 pos inti: Storytelling BPBD, Interactive Digital Storytelling (IDS) Gempa, dan Simulasi Gempa (Drop-Cover-Hold On). Durasi tepat satu jam.",
+      "duration_minutes": 60,
+      "base_price": 0,
+      "min_students": 1,
+      "max_students": null,
+      "is_default": 1,
+      "status": "active",
+      "sort_order": 1,
+      "posts": [
+        {
+          "code": "POS-01",
+          "title": "Storytelling BPBD"
+        },
+        {
+          "code": "POS-05",
+          "title": "Interactive Digital Storytelling"
+        },
+        {
+          "code": "POS-02",
+          "title": "Simulasi Gempa"
+        }
+      ]
+    },
+    {
+      "code": "PKT-BASIC-FIRE",
+      "name": "Paket 2 — Basic + Pemadam Api",
+      "description": "Paket Basic ditambah Pos Simulasi Pemadam Api (APAR, segitiga api, teknik merangkak di bawah asap).",
+      "duration_minutes": 90,
+      "base_price": 0,
+      "min_students": 1,
+      "max_students": null,
+      "is_default": 0,
+      "status": "active",
+      "sort_order": 2,
+      "posts": [
+        {
+          "code": "POS-01",
+          "title": "Storytelling BPBD"
+        },
+        {
+          "code": "POS-05",
+          "title": "Interactive Digital Storytelling"
+        },
+        {
+          "code": "POS-02",
+          "title": "Simulasi Gempa"
+        },
+        {
+          "code": "POS-03",
+          "title": "Simulasi Pemadam Api"
+        }
+      ]
+    },
+    {
+      "code": "PKT-BASIC-FULL",
+      "name": "Paket 3 — Basic + Pemadam + Flying Fox (Lengkap)",
+      "description": "Paket Basic ditambah Pos Simulasi Pemadam Api dan Pos Flying Fox (Vertical Rescue) dengan pengawasan instruktur BPBD.",
+      "duration_minutes": 120,
+      "base_price": 0,
+      "min_students": 1,
+      "max_students": null,
+      "is_default": 0,
+      "status": "active",
+      "sort_order": 3,
+      "posts": [
+        {
+          "code": "POS-01",
+          "title": "Storytelling BPBD"
+        },
+        {
+          "code": "POS-05",
+          "title": "Interactive Digital Storytelling"
+        },
+        {
+          "code": "POS-02",
+          "title": "Simulasi Gempa"
+        },
+        {
+          "code": "POS-03",
+          "title": "Simulasi Pemadam Api"
+        },
+        {
+          "code": "POS-04",
+          "title": "Flying Fox"
+        }
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "id": 1,
+      "code": "POS-01",
+      "title": "Storytelling BPBD",
+      "description": "Anak menyimak cerita kesiapsiagaan bencana, menjawab pertanyaan isi cerita, menyebutkan pesan utama, berani bertanya atau berpendapat, lalu menceritakan kembali isi cerita dengan kata-katanya sendiri.",
+      "order_num": 1,
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "code": "POS-02",
+      "title": "Simulasi Gempa",
+      "description": "Anak mempraktikkan Lindungi Kepala, Berlindung, Bertahan (Drop, Cover, Hold On), tetap tenang, berjalan tertib ke titik kumpul, mengenali jalur evakuasi, dan mengikuti instruksi petugas.",
+      "order_num": 2,
+      "status": "active"
+    },
+    {
+      "id": 4,
+      "code": "POS-03",
+      "title": "Simulasi Pemadam Api",
+      "description": "Anak mengenali bahaya api dan nomor darurat, memahami langkah APAR Tarik, Arahkan, Tekan, Sapu, menjaga jarak aman, mengikuti arahan petugas, dan berani mencoba memadamkan api simulasi dengan dampingan.",
+      "order_num": 3,
+      "status": "active"
+    },
+    {
+      "id": 5,
+      "code": "POS-04",
+      "title": "Flying Fox",
+      "description": "Anak mendengarkan arahan petugas, memakai perlengkapan keselamatan dengan benar, berani mencoba, tertib menunggu giliran, dan mampu menyebutkan aturan keselamatan sederhana.",
+      "order_num": 4,
+      "status": "active"
+    },
+    {
+      "id": 3,
+      "code": "POS-05",
+      "title": "Interactive Digital Storytelling",
+      "description": "Anak belajar melalui cerita digital interaktif Nino & Nina di kiosk layar sentuh: mengenali bahaya, memilih tindakan aman, berlindung, evakuasi, menyiapkan tas siaga, dan menenangkan teman.",
+      "order_num": 5,
+      "status": "active"
+    }
+  ],
+  "sessions": [
+    {
+      "id": 156,
+      "title": "Mitigasi bencana",
+      "visit_date": "2026-11-04",
+      "start_time": "22:00",
+      "end_time": "23:55",
+      "capacity": 100,
+      "publication_status": "published",
+      "internal_notes": null
+    },
+    {
+      "id": 166,
+      "title": "Sesi Edukasi Simulasi Kebencanaan BPBD",
+      "visit_date": "2026-11-12",
+      "start_time": "12:00",
+      "end_time": "19:30",
+      "capacity": 50,
+      "publication_status": "published",
+      "internal_notes": null
+    },
+    {
+      "id": 169,
+      "title": "Mitigasi Simulasi Kebencanaan BPBD",
+      "visit_date": "2026-11-12",
+      "start_time": "20:00",
+      "end_time": "23:59",
+      "capacity": 50,
+      "publication_status": "published",
+      "internal_notes": null
+    },
+    {
+      "id": 167,
+      "title": "Sesi Edukasi Simulasi Kebencanaan BPBD",
+      "visit_date": "2026-11-19",
+      "start_time": "12:00",
+      "end_time": "19:30",
+      "capacity": 50,
+      "publication_status": "published",
+      "internal_notes": null
+    },
+    {
+      "id": 168,
+      "title": "Sesi Edukasi Simulasi Kebencanaan BPBD",
+      "visit_date": "2026-11-26",
+      "start_time": "12:00",
+      "end_time": "19:30",
+      "capacity": 50,
+      "publication_status": "published",
+      "internal_notes": null
+    }
+  ],
+  "indicators": [
+    {
+      "code": "STB-1",
+      "name": "Menyimak cerita dengan tenang dan fokus",
+      "description": "Anak duduk tenang, memperhatikan penutur atau ilustrasi, dan tidak terdistraksi selama cerita berlangsung.",
+      "category_role": "Utama",
+      "learning_stage": "Experience",
+      "status": "active",
+      "level_1": "Tidak mau duduk atau memperhatikan cerita; bermain sendiri meski sudah diingatkan.",
+      "level_2": "Duduk sebentar, sering terdistraksi, dan perlu diingatkan berulang untuk menyimak.",
+      "level_3": "Menyimak sebagian besar cerita; sesekali terdistraksi, tetapi kembali sendiri.",
+      "level_4": "Duduk tenang dan menyimak penuh tanpa diingatkan."
+    },
+    {
+      "code": "STB-2",
+      "name": "Menjawab pertanyaan tentang isi cerita",
+      "description": "Anak menjawab pertanyaan sederhana tentang siapa tokohnya, apa yang terjadi, dan apa yang harus dilakukan.",
+      "category_role": "Utama",
+      "learning_stage": "Engage",
+      "status": "active",
+      "level_1": "Tidak menjawab pertanyaan tentang isi cerita meski sudah ditanya.",
+      "level_2": "Menjawab dengan bantuan penuh atau jawaban belum tepat.",
+      "level_3": "Menjawab sebagian pertanyaan dengan benar, tetapi perlu pertanyaan pemandu.",
+      "level_4": "Menjawab pertanyaan siapa, apa yang terjadi, dan tindakan yang harus dilakukan dengan tepat."
+    },
+    {
+      "code": "STB-3",
+      "name": "Menyebutkan pesan utama cerita",
+      "description": "Anak menyebutkan pesan keselamatan utama, misalnya tetap tenang dan segera menuju tempat aman.",
+      "category_role": "Utama",
+      "learning_stage": "Conceptualize",
+      "status": "active",
+      "level_1": "Tidak menyebutkan pesan utama cerita.",
+      "level_2": "Menyebutkan pesan yang tidak relevan atau hanya mengulang satu kata.",
+      "level_3": "Menyebutkan pesan utama dengan benar setelah diarahkan fasilitator.",
+      "level_4": "Menyebutkan pesan utama dengan kalimat sendiri secara mandiri dan tepat."
+    },
+    {
+      "code": "STB-4",
+      "name": "Berani bertanya atau berpendapat",
+      "description": "Anak mengajukan pertanyaan atau menyampaikan pendapat tentang cerita dengan sopan.",
+      "category_role": "Utama",
+      "learning_stage": "Engage",
+      "status": "active",
+      "level_1": "Tidak mau bertanya atau berpendapat.",
+      "level_2": "Berbicara hanya jika ditunjuk dan dengan bantuan penuh.",
+      "level_3": "Berani bertanya atau berpendapat setelah didorong fasilitator.",
+      "level_4": "Berani bertanya atau berpendapat secara spontan dan sopan."
+    },
+    {
+      "code": "STB-5",
+      "name": "Menceritakan kembali isi cerita dengan kata-kata sendiri",
+      "description": "Anak menceritakan kembali urutan cerita dan pesan keselamatannya dengan bahasa sendiri.",
+      "category_role": "Utama",
+      "learning_stage": "Apply",
+      "status": "active",
+      "level_1": "Tidak menceritakan kembali isi cerita.",
+      "level_2": "Menceritakan kembali sebagian dengan urutan yang belum tepat.",
+      "level_3": "Menceritakan kembali inti cerita dengan bantuan fasilitator.",
+      "level_4": "Menceritakan kembali isi cerita dengan kata-kata sendiri secara runtut."
+    },
+    {
+      "code": "SG-1",
+      "name": "Melakukan \"Lindungi Kepala, Berlindung, Bertahan\" (Drop, Cover, Hold On) dengan benar",
+      "description": "Anak jongkok, melindungi kepala, dan berpegangan pada kaki meja saat instruksi gempa diberikan.",
+      "category_role": "Utama",
+      "learning_stage": "Apply",
+      "status": "active",
+      "level_1": "Tidak berlindung meski instruksi sudah diulang.",
+      "level_2": "Bergerak tidak tepat: berlari, menutup telinga, atau menunduk tanpa berlindung.",
+      "level_3": "Berlindung di bawah meja, tetapi satu langkah belum lengkap atau perlu diingatkan.",
+      "level_4": "Melakukan Lindungi Kepala, Berlindung, Bertahan secara lengkap dan mandiri."
+    },
+    {
+      "code": "SG-2",
+      "name": "Tetap tenang",
+      "description": "Anak tidak panik, tidak menangis berkepanjangan, dan tidak berlari tak tentu arah saat simulasi.",
+      "category_role": "Utama",
+      "learning_stage": "Engage",
+      "status": "active",
+      "level_1": "Panik, menangis, atau berlari tak tentu arah.",
+      "level_2": "Masih panik dan baru tenang setelah dibantu dalam waktu lama.",
+      "level_3": "Tenang setelah diingatkan dan mampu mengikuti arahan.",
+      "level_4": "Tetap tenang, mengatur napas, dan tidak berlari tanpa arahan."
+    },
+    {
+      "code": "SG-3",
+      "name": "Berjalan tertib menuju titik kumpul",
+      "description": "Anak berjalan menuju titik kumpul tanpa mendorong atau berlari berebut.",
+      "category_role": "Utama",
+      "learning_stage": "Apply",
+      "status": "active",
+      "level_1": "Tetap di tempat atau berlari tidak terarah.",
+      "level_2": "Bergerak ke titik kumpul dengan berdesakan atau tidak mengikuti jalur.",
+      "level_3": "Menuju titik kumpul dengan tertib setelah diarahkan.",
+      "level_4": "Berjalan tertib tanpa mendorong dan sampai di titik kumpul secara mandiri."
+    },
+    {
+      "code": "SG-4",
+      "name": "Mengetahui titik kumpul/jalur evakuasi",
+      "description": "Anak dapat menunjukkan atau menyebutkan titik kumpul dan jalur evakuasi yang benar.",
+      "category_role": "Utama",
+      "learning_stage": "Conceptualize",
+      "status": "active",
+      "level_1": "Tidak mengetahui titik kumpul atau jalur evakuasi.",
+      "level_2": "Menunjuk arah yang salah meski sudah dibantu.",
+      "level_3": "Menunjukkan titik kumpul atau jalur dengan bantuan fasilitator.",
+      "level_4": "Menunjukkan dan menyebutkan titik kumpul serta jalur evakuasi dengan tepat."
+    },
+    {
+      "code": "SG-5",
+      "name": "Mengikuti instruksi petugas dengan cepat dan tepat",
+      "description": "Anak merespons aba-aba petugas, berhenti dari aktivitas, dan melakukan langkah berikutnya tanpa ragu.",
+      "category_role": "Utama",
+      "learning_stage": "Apply",
+      "status": "active",
+      "level_1": "Tidak mengikuti instruksi petugas.",
+      "level_2": "Mengikuti instruksi dengan lambat atau setelah beberapa kali diulang.",
+      "level_3": "Mengikuti instruksi dengan tepat setelah satu kali diingatkan.",
+      "level_4": "Mengikuti instruksi petugas dengan cepat dan tepat tanpa diingatkan."
+    },
+    {
+      "code": "AK-1",
+      "name": "Mengenali bahaya",
+      "description": "Anak menunjuk benda berbahaya di sekitar (lemari tinggi atau kaca) saat situasi gempa dibuat.",
+      "category_role": "Utama",
+      "learning_stage": "Decision Making",
+      "status": "active",
+      "level_1": "Diam, tidak menunjuk, meski instruksi sudah diulang.",
+      "level_2": "Menunjuk atau bergerak tetapi salah: menunjuk meja kokoh, karpet, atau asal menunjuk.",
+      "level_3": "Menunjuk benda berbahaya (lemari atau kaca) dengan benar, tetapi ragu atau setelah instruksi diulang.",
+      "level_4": "Langsung menunjuk lemari atau kaca dan menjauh darinya, tanpa ragu."
+    },
+    {
+      "code": "AK-2",
+      "name": "Memilih tindakan aman",
+      "description": "Anak memilih berlindung di bawah meja dari tiga pilihan yang disediakan.",
+      "category_role": "Utama",
+      "learning_stage": "Decision Making",
+      "status": "active",
+      "level_1": "Diam, tidak memilih, meski instruksi sudah diulang.",
+      "level_2": "Bergerak ke pilihan yang salah (tangga atau dekat jendela).",
+      "level_3": "Memilih berlindung di bawah meja, tetapi ragu, berganti pilihan, atau baru benar setelah instruksi diulang.",
+      "level_4": "Langsung memilih berlindung di bawah meja tanpa ragu."
+    },
+    {
+      "code": "AK-3",
+      "name": "Berlindung (Drop-Cover-Hold On)",
+      "description": "Anak menuju meja yang disiapkan dan melakukan gerakan berlindung yang lengkap saat alarm berbunyi.",
+      "category_role": "Utama",
+      "learning_stage": "Decision Making",
+      "status": "active",
+      "level_1": "Diam, tidak berlindung meski instruksi \"Ayo berlindung!\" sudah diulang.",
+      "level_2": "Bergerak tetapi tidak tepat: berlari, menutup telinga, atau menunduk tanpa berlindung.",
+      "level_3": "Berlindung di bawah meja tetapi belum lengkap (kepala belum dilindungi atau belum berpegangan), atau baru setelah instruksi diulang.",
+      "level_4": "Drop-Cover-Hold On lengkap dan langsung: jongkok, melindungi kepala, dan memegang kaki meja."
+    },
+    {
+      "code": "AK-4",
+      "name": "Evakuasi ke titik kumpul dan mengenali rambu",
+      "description": "Anak mengikuti tanda panah evakuasi dari kelas sampai titik kumpul setelah guncangan berhenti.",
+      "category_role": "Utama",
+      "learning_stage": "Learning Transfer",
+      "status": "active",
+      "level_1": "Diam di tempat meski instruksi sudah diulang.",
+      "level_2": "Bergerak tetapi salah: arah salah, berlari berebut, atau tidak mengikuti tanda panah.",
+      "level_3": "Menuju titik kumpul dengan benar, tetapi ragu, mengikuti teman, atau setelah instruksi diulang.",
+      "level_4": "Langsung berjalan tertib mengikuti rambu dan berkumpul di titik kumpul."
+    },
+    {
+      "code": "AK-5",
+      "name": "Siaga: memilih perlengkapan tas siaga",
+      "description": "Anak memilih tiga benda penting (senter, peluit, air minum) dari enam benda yang tersedia.",
+      "category_role": "Utama",
+      "learning_stage": "Learning Transfer",
+      "status": "active",
+      "level_1": "Diam, tidak mengambil benda meski instruksi sudah diulang.",
+      "level_2": "Mengambil benda tetapi tidak ada yang tepat (hanya mainan, permen, atau balon).",
+      "level_3": "Mengambil sebagian yang tepat (1-2 dari 3), atau benar tetapi ragu atau setelah instruksi diulang.",
+      "level_4": "Langsung mengambil ketiganya (senter, peluit, air minum) tanpa ragu."
+    },
+    {
+      "code": "AK-6",
+      "name": "Peduli teman (menenangkan agar tidak panik)",
+      "description": "Anak merespons boneka atau teman yang menangis ketakutan setelah situasi gempa.",
+      "category_role": "Utama",
+      "learning_stage": "Learning Transfer",
+      "status": "active",
+      "level_1": "Diam, tidak mendekat meski instruksi sudah diulang.",
+      "level_2": "Bergerak tetapi tidak tepat: menjauh, ikut menangis, atau merebut boneka.",
+      "level_3": "Mendekati dan menenangkan, tetapi ragu, pelan, diam-diam, atau setelah instruksi diulang.",
+      "level_4": "Langsung mendekat, menenangkan (\"tidak apa-apa\"), dan mengajak berlindung atau ke titik kumpul."
+    },
+    {
+      "code": "SPA-1",
+      "name": "Mengetahui bahaya api dan nomor darurat",
+      "description": "Anak menyebut api sebagai bahaya dan mengetahui tindakan melapor, misalnya lapor orang dewasa atau menelepon 112/113.",
+      "category_role": "Utama",
+      "learning_stage": "Conceptualize",
+      "status": "active",
+      "level_1": "Tidak mengenali api sebagai bahaya dan tetap mendekat.",
+      "level_2": "Menganggap api sebagai mainan atau tidak mengetahui nomor darurat.",
+      "level_3": "Mengetahui bahaya api dan menyebut nomor darurat dengan bantuan.",
+      "level_4": "Menjelaskan bahaya api dan menyebut nomor darurat 112/113 dengan tepat."
+    },
+    {
+      "code": "SPA-2",
+      "name": "Memahami langkah menggunakan APAR (Tarik, Arahkan, Tekan, Sapu) dengan bimbingan petugas",
+      "description": "Anak menyebutkan dan mempraktikkan urutan Tarik, Arahkan, Tekan, Sapu pada alat peraga APAR.",
+      "category_role": "Utama",
+      "learning_stage": "Apply",
+      "status": "active",
+      "level_1": "Tidak memahami fungsi APAR atau cara memegangnya.",
+      "level_2": "Menyebut satu langkah dengan bantuan penuh atau urutan masih salah.",
+      "level_3": "Menyebutkan sebagian langkah Tarik, Arahkan, Tekan, Sapu dengan bimbingan.",
+      "level_4": "Menjelaskan dan mempraktikkan urutan Tarik, Arahkan, Tekan, Sapu dengan benar."
+    },
+    {
+      "code": "SPA-3",
+      "name": "Menjaga jarak aman dari api dan alat",
+      "description": "Anak berdiri di area aman yang ditandai dan tidak melewati batas jarak keselamatan.",
+      "category_role": "Utama",
+      "learning_stage": "Apply",
+      "status": "active",
+      "level_1": "Mendekati api atau alat meski sudah diingatkan.",
+      "level_2": "Menjauh sebentar, tetapi kembali mendekat atau melewati batas area aman.",
+      "level_3": "Berdiri di area aman setelah diingatkan fasilitator.",
+      "level_4": "Menjaga jarak aman dari api dan alat tanpa diingatkan."
+    },
+    {
+      "code": "SPA-4",
+      "name": "Mengikuti arahan petugas dan tidak bermain-main dengan peralatan",
+      "description": "Anak mengikuti prosedur petugas dan memperlakukan peralatan pemadam dengan hati-hati.",
+      "category_role": "Utama",
+      "learning_stage": "Engage",
+      "status": "active",
+      "level_1": "Bermain-main dengan peralatan dan mengabaikan arahan petugas.",
+      "level_2": "Mengikuti arahan sambil tetap mengganggu peralatan.",
+      "level_3": "Mengikuti arahan dan tidak bermain alat setelah diingatkan.",
+      "level_4": "Mengikuti arahan petugas dan memperlakukan peralatan dengan hati-hati."
+    },
+    {
+      "code": "SPA-5",
+      "name": "Berani mencoba memadamkan api simulasi dengan didampingi",
+      "description": "Anak mau memegang alat pemadam dan mencoba memadamkan api simulasi sesuai prosedur dengan dampingan petugas.",
+      "category_role": "Utama",
+      "learning_stage": "Apply",
+      "status": "active",
+      "level_1": "Menolak mendekat atau mencoba meski didampingi.",
+      "level_2": "Mau melihat, tetapi menolak memegang alat pemadam.",
+      "level_3": "Mau mencoba memadamkan api simulasi dengan dorongan dan dampingan penuh.",
+      "level_4": "Berani mencoba memadamkan api simulasi dengan dampingan sesuai prosedur."
+    },
+    {
+      "code": "FF-1",
+      "name": "Mendengarkan dan mengikuti arahan petugas sebelum meluncur",
+      "description": "Anak menyimak penjelasan, memperhatikan demonstrasi, dan mengikuti arahan petugas sebelum naik ke titik start.",
+      "category_role": "Utama",
+      "learning_stage": "Experience",
+      "status": "active",
+      "level_1": "Tidak memperhatikan penjelasan petugas dan menolak mengikuti arahan.",
+      "level_2": "Memperhatikan sebentar, sering terdistraksi, dan perlu diingatkan berulang.",
+      "level_3": "Memperhatikan dan mengikuti arahan, sesekali perlu diingatkan.",
+      "level_4": "Menyimak penuh dan mengikuti seluruh arahan petugas tanpa diingatkan."
+    },
+    {
+      "code": "FF-2",
+      "name": "Memakai perlengkapan keselamatan dengan benar",
+      "description": "Helm dan harness terpasang rapi, dibantu petugas bila perlu, dan tidak dilepas sebelum diizinkan.",
+      "category_role": "Utama",
+      "learning_stage": "Apply",
+      "status": "active",
+      "level_1": "Menolak atau melepas perlengkapan keselamatan.",
+      "level_2": "Mau dipasangkan perlengkapan, tetapi mengganggu atau melepasnya sebelum diizinkan.",
+      "level_3": "Memakai perlengkapan dengan benar dan membiarkan petugas memeriksa, sesekali perlu diingatkan.",
+      "level_4": "Memakai helm dan harness dengan rapi, membiarkan pemeriksaan, dan menunggu izin."
+    },
+    {
+      "code": "FF-3",
+      "name": "Berani mencoba",
+      "description": "Anak percaya diri naik ke titik start dan meluncur sesuai kemampuannya.",
+      "category_role": "Utama",
+      "learning_stage": "Engage",
+      "status": "active",
+      "level_1": "Menolak naik atau menangis meski sudah dibujuk.",
+      "level_2": "Mau mendekati, tetapi mundur saat akan mencoba.",
+      "level_3": "Mau mencoba setelah dibujuk atau diberi waktu.",
+      "level_4": "Menyatakan siap dan mencoba dengan percaya diri sesuai kemampuan."
+    },
+    {
+      "code": "FF-4",
+      "name": "Tertib antre dan menunggu giliran dengan sabar",
+      "description": "Anak menunggu di area tunggu, tidak menyerobot, dan tetap berada di barisan.",
+      "category_role": "Utama",
+      "learning_stage": "Engage",
+      "status": "active",
+      "level_1": "Menyerobot, berebut, atau mengganggu teman.",
+      "level_2": "Menunggu sebentar, tetapi sering keluar barisan.",
+      "level_3": "Menunggu giliran dengan tertib, tetapi perlu diingatkan.",
+      "level_4": "Menunggu dengan sabar, tertib, dan menyemangati teman."
+    },
+    {
+      "code": "FF-5",
+      "name": "Mampu menyebutkan aturan keselamatan sederhana",
+      "description": "Anak menyebutkan aturan sederhana, misalnya pegang tali dengan kuat atau tunggu aba-aba petugas.",
+      "category_role": "Utama",
+      "learning_stage": "Conceptualize",
+      "status": "active",
+      "level_1": "Tidak dapat menyebutkan aturan keselamatan.",
+      "level_2": "Menyebutkan aturan dengan salah atau tidak lengkap.",
+      "level_3": "Menyebutkan sebagian aturan dengan benar dan perlu bantuan.",
+      "level_4": "Menyebutkan aturan keselamatan sederhana dengan jelas dan benar."
+    }
+  ]
+}

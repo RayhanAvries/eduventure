@@ -1,0 +1,164 @@
+/* ==========================================================================
+   Token dan komponen dasar sesuai DESIGN.md: ramah, bulat, besar, jelas.
+   Diimpor setelah gaya lain (sebelum mobile.css) di src/main.jsx.
+   ========================================================================== */
+
+:root,
+body[data-role] {
+  --paper: #fbf8f4;
+  --surface: #ffffff;
+  --paper-deep: #f3eee7;
+  --ink: #221a2b;
+  --ink-2: #3f3649;
+  --ink-3: #5c5366;
+  --line: #e8e1ee;
+  --line-strong: #8a8194;
+  --accent: #55207a;
+  --accent-hover: #3b1456;
+  --accent-tint: #f3ebfa;
+  --sun: #f6c453;
+  --sun-tint: #fef3d6;
+  --ok: #1f6b45;
+  --warn: #855300;
+  --danger: #a32a1d;
+
+  /* Nama lama diarahkan ke token baru. */
+  --purple: #55207a;
+  --purple-600: #6a2c96;
+  --purple-500: #8446b0;
+  --purple-strong: #3b1456;
+  --purple-soft: #f3ebfa;
+  --purple-line: #e0d2ee;
+  --accent-ring: #c4a6e0;
+  --muted: #5c5366;
+  --bg: #fbf8f4;
+  --card: #ffffff;
+  --surface-2: #f3eee7;
+  --mint: #1f6b45;
+  --mint-soft: #e6f5ec;
+  --amber: #855300;
+  --amber-soft: #fef3d6;
+  --red: #a32a1d;
+  --red-soft: #fdecea;
+
+  --font-text: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+  --font-display: var(--font-text);
+
+  --radius: 18px;
+  --radius-sm: 14px;
+  --shadow: 0 2px 10px rgba(59, 20, 86, 0.06);
+  --shadow-sm: 0 1px 4px rgba(59, 20, 86, 0.06);
+  --shadow-lg: 0 12px 32px rgba(59, 20, 86, 0.14);
+  --shadow-float: 0 12px 32px rgba(59, 20, 86, 0.14);
+
+  --ease: cubic-bezier(0.25, 1, 0.5, 1);
+  --dur-fast: 0.12s;
+  --dur: 0.25s;
+}
+
+/* ------------------------------------------------------------------ huruf */
+body {
+  font-family: var(--font-text);
+  font-size: 16px;
+  line-height: 1.6;
+  background: var(--paper);
+  color: var(--ink);
+}
+button,
+input,
+select,
+textarea { font-family: var(--font-text); }
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+/* ----------------------------------------------------------------- tombol */
+.btn {
+  min-height: 48px;
+  padding-inline: 22px;
+  border: 2px solid var(--purple-line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--purple);
+  font-size: 16px;
+  font-weight: 800;
+  box-shadow: 0 3px 0 var(--purple-line);
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    opacity var(--dur) var(--ease),
+    box-shadow var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+.btn-sm { min-height: 44px; padding-inline: 16px; font-size: 15px; }
+.btn-primary {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: #fff;
+  box-shadow: 0 3px 0 var(--purple-strong);
+}
+.btn-danger { background: var(--surface); border-color: #f1c4be; color: var(--danger); box-shadow: 0 3px 0 #f1c4be; }
+.btn-ghost { background: transparent; border-color: var(--purple-line); color: var(--purple); box-shadow: none; }
+.btn:disabled { opacity: 0.5; box-shadow: none; }
+.btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--purple-line); }
+.btn-primary:active:not(:disabled) { box-shadow: 0 1px 0 var(--purple-strong); }
+
+@media (hover: hover) {
+  .btn:hover:not(:disabled) { background: var(--purple-soft); border-color: var(--purple); color: var(--purple); }
+  .btn-primary:hover:not(:disabled) { background: var(--purple-600); border-color: var(--purple-600); color: #fff; }
+  .btn-danger:hover:not(:disabled) { background: var(--red-soft); border-color: var(--danger); color: var(--danger); }
+}
+
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+
+/* --------------------------------------------------------------- formulir */
+.input,
+.field input:not([type='checkbox']):not([type='radio']):not([type='range']),
+.field select,
+.field textarea {
+  min-height: 48px;
+  border: 2px solid var(--purple-line);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-size: 16px;
+}
+.input:focus,
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 4px var(--purple-soft);
+}
+.field label { font-weight: 700; color: var(--ink); }
+input[type='checkbox'],
+input[type='radio'] { accent-color: var(--purple); }
+
+/* Menu sidebar: lihat styles/sidebar.css */
+
+/* Isi halaman muka langsung tampil, tanpa animasi masuk. */
+.nn .nn-rise { animation: none; opacity: 1; transform: none; }
+.nn .nn-hero-art { animation: none; }
+.nn .nn-reveal { opacity: 1; transform: none; transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Tombol kedua di mana pun memakai tepi ungu muda yang sama. */
+body .btn:not(.btn-primary):not(.btn-danger):not(:hover) { border-color: var(--purple-line); }
+
+/* Keterangan panjang turun baris, tidak terpotong di HP. */
+.chip.chip-warn { white-space: normal; max-width: 100%; text-align: left; }

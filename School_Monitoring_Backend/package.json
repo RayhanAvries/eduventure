@@ -1,0 +1,39 @@
+{
+  "name": "nino-nina-school-monitoring",
+  "version": "2.1.0",
+  "private": true,
+  "description": "API Nino Nina Eduventure (Express + SQLite)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node scripts/standalone-smoke.js",
+    "test:venue": "node scripts/venue-smoke.js",
+    "test:raport": "node scripts/raport-smoke.js",
+    "test:member": "node scripts/teacher-member-smoke.js"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "keywords": [
+    "school-monitoring",
+    "perilaku",
+    "nino-nina",
+    "portal-guru",
+    "kode-akses"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "archiver": "^5.3.2",
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^11.8.1",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "ffmpeg-static": "^5.3.0",
+    "multer": "^2.5.0",
+    "pdfkit": "^0.16.0"
+  }
+}

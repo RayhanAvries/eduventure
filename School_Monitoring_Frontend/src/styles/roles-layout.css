@@ -1,0 +1,230 @@
+/* Lapisan tata letak semua peran (guru, fasilitator, kepala sekolah, orang tua, pengelola wisata).
+   Dimuat paling akhir. Tujuannya satu: tidak ada bagian yang saling menimpa atau keluar layar.
+   Tidak mengubah warna, huruf, atau ukuran; hanya mencegah tabrakan. */
+
+/* Anak dalam grid dan flex boleh mengecil. Tanpa ini, teks panjang mendorong kotak
+   lain keluar layar dan menimpa tombol di sebelahnya. */
+.shell .page > *,
+.card > *,
+.card-head > *,
+.app-header-row > *,
+.tdash-class-card > *,
+.fs-card > *,
+.fm-item > *,
+.fk-who > *,
+.fb-session > *,
+.fb-child > * { min-width: 0; }
+
+/* Teks panjang (nama sekolah, nama anak, alamat, kode) turun ke baris berikutnya,
+   tidak melebar melewati kartu. */
+.app-title, .app-sub, .card-title, .card-desc, .hint, .chip,
+.alert, .tq-tile strong, .tq-tile small,
+.fk-name strong, .fk-name small, .fb-session strong,
+.tdash-class-head strong, .welcome-codes strong { overflow-wrap: break-word; }
+
+/* Baris judul dan tombol: bila sempit, tombol pindah ke bawah judul. */
+.card-head, .app-header-row, .header-actions,
+.tdash-class-head, .tdash-class-actions { flex-wrap: wrap; gap: 8px; }
+
+/* Gambar, kanvas, dan video tidak melebihi kartunya. */
+.shell img, .shell video, .shell canvas, .shell svg { max-width: 100%; }
+.shell input, .shell select, .shell textarea { max-width: 100%; }
+
+/* Tabel lebar menggeser di dalam kotaknya sendiri, bukan seluruh halaman. */
+.table-wrap, .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* Peta (Leaflet) memakai z-index sampai 1000. Dikurung agar tidak menutupi menu,
+   bilah atas, atau dialog di atasnya. */
+.leaflet-container { isolation: isolate; z-index: 0; }
+
+/* Ruang bawah supaya tombol terakhir dan pesan melayang tidak saling menutup,
+   termasuk di HP dengan garis navigasi bawah. */
+.shell .page { padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)); }
+.fb-page, .fx-page { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+
+/* 100vh di peramban HP termasuk bilah alamat, jadi halaman lebih tinggi dari layar.
+   100dvh mengikuti tinggi yang benar-benar terlihat. */
+@supports (min-height: 100dvh) {
+  .shell, .auth-redirect, .et-page, .pp-public, .mcp-shell { min-height: 100dvh; }
+}
+
+@media (max-width: 760px) {
+  /* Kepala halaman guru: judul di kiri, aksi di kanan, satu baris.
+     Aturan lama memberi kotak aksi width: 100% (untuk baris yang boleh turun).
+     Di sini baris tidak turun, jadi kotak aksi yang kosong menelan lebar
+     dan judul tinggal sekitar 8px. Kotak aksi cukup selebar isinya. */
+  body[data-role="guru"] .th-header .app-header-row > .header-actions { width: auto; flex: 0 0 auto; gap: 0; }
+  body[data-role="guru"] .th-header .app-header-row > :first-child { flex: 1 1 0; min-width: 0; }
+
+  /* Tombol tutup kecil (32px) diperbesar ke 44px agar kena jempol. */
+  .pl-x { width: 44px; height: 44px; }
+  .shell-icon-btn { width: 44px; height: 44px; }
+
+  /* Tombol dengan tulisan panjang menjadi dua baris, tidak terpotong. */
+  .btn { white-space: normal; text-align: center; line-height: 1.25; max-width: 100%; }
+
+  /* Kelompok tombol di kartu: satu kolom penuh, mudah ditekan. */
+  .card-head > .btn, .card-head > a.btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Catat Perilaku: nama dan keterangan anak di baris sendiri, tidak menempel */
+.child-row-main { display: grid; gap: 2px; }
+.child-name, .child-meta { display: block; overflow-wrap: break-word; }
+
+/* Deteksi Kelas: tombol sumber kamera boleh terlipat, kolomnya ikut melebar */
+.det-control-wide { flex: 0 1 auto; min-width: 0; }
+.det-segmented button { white-space: normal; min-height: 44px; }
+/* Badge "Pratinjau" sama isinya dengan petunjuk di tengah; sembunyikan agar tidak menimpa */
+.det-stage:has(.det-placeholder) .det-standby { display: none; }
+
+/* Portal wisata: kolom tumpukan tidak boleh melebar mengikuti tabel di dalamnya */
+.vm-stack, .vm-stage-groups { grid-template-columns: minmax(0, 1fr); }
+.vm-stack > *, .vm-stage-groups > * { min-width: 0; }
+
+/* Frame photobooth: di layar sempit label contoh naik agar tidak tertutup catatan bawah */
+@media (max-width: 480px) {
+  .pbf-preview:has(.pbf-empty) .pbf-sample { align-items: flex-start; padding-top: 12px; }
+}
+
+/* <label class="field"> bawaannya inline: margin bawah hilang dan tombol berikutnya naik menimpa petunjuk */
+label.field { display: block; }
+.field > .hint { display: block; }
+
+/* Tanda tangan: gambar besar tetap di dalam kotak pratinjau */
+.sf-preview { display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.sf-preview img { width: auto; height: auto; max-width: 100%; max-height: 100%; min-width: 0; min-height: 0; }
+
+/* Status WhatsApp invoice: tombol turun ke baris sendiri di layar sempit */
+.wa-st { flex-wrap: wrap; }
+.wa-st-text { flex: 1 1 180px; }
+.wa-st > .btn { flex: none; margin-left: auto; }
+
+/* Tabel misi: kolom badge cukup lebar dan nama badge terlipat di dalam selnya */
+.vm-table td:has(> .vm-badge-cell) { min-width: 160px; }
+.vm-badge-cell > span:last-child { min-width: 0; overflow-wrap: break-word; }
+.vm-badge-cell > img, .vm-badge-cell > .vm-badge-dot { flex: none; }
+
+/* Daftar anak (guru): kode, Ubah, dan Lainnya selalu satu baris lurus,
+   sama tinggi 44px. Kode mengisi sisa lebar, dua tombol selebar isinya. */
+.cp-child-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: stretch;
+  gap: 8px;
+}
+.cp-child-actions > * { min-width: 0; }
+.cp-child-actions .code-chip {
+  min-height: 44px;
+  justify-content: center;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.cp-child-actions .btn-sm,
+.cp-child-actions .cp-menu > summary {
+  min-height: 44px;
+  height: 100%;
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .cp-child-actions { gap: 6px; }
+  .cp-child-actions .btn-sm,
+  .cp-child-actions .cp-menu > summary { padding-inline: 12px; }
+  .cp-child-actions .code-chip { padding-inline: 8px; letter-spacing: 0.02em; }
+  .cp-child-actions .code-chip small { display: none; }
+}
+
+/* Menu "Lainnya": kartu anak memakai content-visibility (guru-hp.css) yang
+   memotong isi yang keluar kartu. Saat menu dibuka, matikan pemotongan itu. */
+.cp-child:has(.cp-menu[open]) {
+  content-visibility: visible !important;
+  contain: none !important;
+  position: relative;
+  z-index: 30;
+}
+.cp-menu-body { z-index: 40; min-width: 190px; }
+.cp-menu-body button { font-size: 15px; }
+
+/* Daftar anak: satu anak satu baris di semua lebar layar (bukan dua kolom).
+   Di layar lebar, nama di kiri dan tombol di kanan pada baris yang sama. */
+.cp-list { grid-template-columns: minmax(0, 1fr) !important; }
+@media (min-width: 900px) {
+  .cp-child {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+    align-items: center;
+    gap: 16px;
+    padding: 10px 14px;
+  }
+}
+
+/* Modal Pindah Kelas: daftar siswa satu kolom, baris lega 48px */
+.sv-promote-students {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  max-height: min(50vh, 360px);
+  padding: 4px 0;
+}
+.sv-promote-student-item {
+  min-height: 48px;
+  padding: 8px 14px;
+  gap: 12px;
+  font-size: 15px;
+  border-bottom: 1px solid var(--line);
+}
+.sv-promote-student-item:last-child { border-bottom: 0; }
+.sv-promote-student-item:hover { background: var(--purple-soft); }
+.sv-promote-student-item input[type='checkbox'] { width: 20px; height: 20px; flex: none; }
+.sv-promote-student-item > span { min-width: 0; overflow-wrap: anywhere; }
+/* Isian di modal: Kelas tujuan satu baris penuh, Alasan & Tahun ajaran berdua */
+@media (min-width: 681px) {
+  .modal .sv-promote-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .modal .sv-promote-grid > :first-child { grid-column: 1 / -1; }
+}
+
+/* Tiket: kolom cari selebar daftar, tanpa deretan tab (saringan ada di sidebar) */
+.tk-search { width: 100%; max-width: 520px; margin-bottom: 14px; }
+.tk-item-text .tk-next { color: var(--purple); font-weight: 600; }
+.tk-item-side .chip { white-space: normal; text-align: center; }
+.tk-item-side strong { white-space: nowrap; }
+@media (max-width: 720px) {
+  .tk-item { align-items: flex-start; }
+  .tk-item-side { flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .tk-item-side .chip { text-align: left; }
+}
+
+/* Admin misi School Visit: blok badge */
+.sv-badge-set { margin: 4px 0 0; padding: 12px 14px; border: 1px solid var(--purple-line); border-radius: 14px; display: grid; gap: 10px; }
+.sv-badge-set legend { padding: 0 6px; font-weight: 700; }
+.sv-badge-row { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+.sv-badge-thumb { flex: none; width: 72px; height: 72px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; box-shadow: 0 0 0 4px var(--sun); }
+.sv-badge-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.sv-badge-thumb i { font-style: normal; font-weight: 800; font-size: 20px; color: #fff; }
+.sv-badge-fields { flex: 1 1 220px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.sv-badge-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sv-badge-actions .pp-file { position: relative; overflow: hidden; }
+.sv-badge-actions .pp-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.sv-mcard-meta { flex-wrap: wrap; }
+
+/* Admin pelatihan: editor soal */
+.tq-editor { margin-top: 12px; padding: 14px; border-radius: 14px; background: #fff; border: 1px solid var(--purple-line); display: grid; gap: 12px; }
+.tq-editor-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.tq-editor-head p { margin: 2px 0 0; max-width: 560px; }
+.tq-pass { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
+.tq-pass .input { width: 76px; }
+.tq-item { display: grid; gap: 8px; padding: 12px; border-radius: 12px; border: 1px solid var(--line); border-left-width: 1px; }
+.tq-item.is-practice { background: var(--purple-soft); }
+.tq-item-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tq-item-head > strong { margin-right: auto; }
+.tq-kind { display: inline-flex; border: 1px solid var(--purple-line); border-radius: 999px; padding: 2px; background: #fff; }
+.tq-kind button { border: 0; background: none; font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; min-height: 36px; border-radius: 999px; cursor: pointer; color: var(--ink-2); white-space: nowrap; }
+.tq-kind button.is-on { background: var(--purple); color: #fff; }
+.tq-options { display: grid; gap: 6px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.tq-option { display: flex; gap: 8px; align-items: center; padding: 4px 6px; border-radius: 10px; }
+.tq-option.is-correct { background: #e8f6ee; }
+.tq-option input[type="radio"] { width: 20px; height: 20px; flex: none; accent-color: #2f8f5b; }
+.tq-option .input { flex: 1; min-width: 0; }
+.tq-add-opt { justify-self: start; }
+.tq-add { display: flex; flex-wrap: wrap; gap: 8px; }

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lembar Jejak Petualang Digital - Kidversa</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      html,
+      body {
+        width: 210mm;
+        height: 297mm;
+        margin: 0 !important;
+        padding: 0 !important;
+        background-color: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white font-sans text-slate-900 antialiased sm:py-8 sm:px-4 print:p-0 print:m-0">
+  <!-- Dokumen Cetak A4 Portrait (210mm x 297mm) - Murni Laporan Statis Tanpa CTA/Navigasi -->
+  <article
+    aria-label="Lembar Jejak Petualang Digital"
+    class="mx-auto flex w-full max-w-[210mm] min-h-[297mm] flex-col justify-between bg-white border border-slate-200 shadow-sm print:w-[210mm] print:min-h-[297mm] print:max-w-none print:border-0 print:shadow-none overflow-hidden"
+  >
+    <!-- =========================================================
+         1. BAGIAN COVER / KOP SURAT (ATAS)
+         ========================================================= -->
+    <header class="bg-[#4e1d69] text-white px-6 py-6 sm:px-9 sm:py-6 print:px-9 print:py-6">
+      <div class="flex flex-row items-start justify-between gap-4 sm:gap-6">
+        <!-- Judul Utama & Identitas Kop -->
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-3">
+            <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/15 ring-1 ring-white/25">
+              <svg viewBox="0 0 24 24" class="h-4 w-4 text-white" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l2.6 5.4L20.5 9.3l-4.2 4.1 1 5.9L12 16.5l-5.3 2.8 1-5.9-4.2-4.1 5.9-.9L12 3z" />
+              </svg>
+            </div>
+            <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-purple-200">
+              Kidversa &bull; Eduventure Journey Sheet
+            </span>
+          </div>
+
+          <h1 class="mt-3 text-xl sm:text-2xl print:text-2xl font-extrabold tracking-tight leading-snug text-white">
+            Lembar Jejak Petualang - [Nama Lokasi Wisata]
+          </h1>
+          <p class="mt-1 text-xs font-medium text-purple-200">
+            Dokumen Resmi Capaian Belajar Program Eduwisata Anak
+          </p>
+        </div>
+
+        <!-- Sudut Kanan Atas: Kotak Placeholder Putih QR Code Validasi -->
+        <aside
+          aria-label="Placeholder QR Code Validasi"
+          class="flex shrink-0 flex-col items-center rounded-xl bg-white p-2.5 text-[#4e1d69] shadow-sm"
+        >
+          <div class="flex h-20 w-20 items-center justify-center rounded-lg border border-dashed border-purple-300 bg-purple-50/40">
+            <svg viewBox="0 0 24 24" class="h-10 w-10 text-[#4e1d69]/75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M18 18h3v3h-3" />
+            </svg>
+          </div>
+          <span class="mt-1.5 text-[9px] font-bold uppercase tracking-wider text-[#4e1d69]">
+            QR Validasi
+          </span>
+        </aside>
+      </div>
+
+      <!-- Tabel / Grid Rapi Data Anak -->
+      <dl class="mt-5 grid grid-cols-1 sm:grid-cols-3 print:grid-cols-3 gap-4 border-t border-white/20 pt-4">
+        <div>
+          <dt class="text-[10px] font-semibold uppercase tracking-[0.16em] text-purple-200">
+            Nama Lengkap
+          </dt>
+          <dd class="mt-0.5 text-sm font-bold text-white">
+            [Nama Anak]
+          </dd>
+        </div>
+        <div>
+          <dt class="text-[10px] font-semibold uppercase tracking-[0.16em] text-purple-200">
+            Asal Sekolah
+          </dt>
+          <dd class="mt-0.5 text-sm font-bold text-white">
+            [Nama Sekolah / Instansi]
+          </dd>
+        </div>
+        <div>
+          <dt class="text-[10px] font-semibold uppercase tracking-[0.16em] text-purple-200">
+            Tanggal Kunjungan
+          </dt>
+          <dd class="mt-0.5 text-sm font-bold text-white">
+            [Tanggal Kunjungan]
+          </dd>
+        </div>
+      </dl>
+    </header>
+
+    <!-- =========================================================
+         2 & 3. BAGIAN INTI & DOKUMENTASI FOTO BOOTH
+         ========================================================= -->
+    <main class="flex-1 flex flex-col justify-between gap-5 bg-white px-6 py-6 sm:px-9 print:px-9 print:py-5">
+      <!-- 2. Program Wisata & Misi Pencapaian (Vertical Timeline Generik) -->
+      <section aria-labelledby="judul-misi-pencapaian">
+        <div class="flex items-end justify-between border-b border-slate-200 pb-2">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">
+              Progres Program Wisata
+            </p>
+            <h2 id="judul-misi-pencapaian" class="mt-0.5 text-base font-extrabold text-[#4e1d69]">
+              Program Wisata &amp; Misi Pencapaian
+            </h2>
+          </div>
+          <span class="rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-200">
+            3 / 3 Misi Selesai
+          </span>
+        </div>
+
+        <!-- Vertical Timeline Bersusun untuk 3 Baris Misi -->
+        <ol class="relative mt-4 space-y-3 before:absolute before:left-[15px] before:top-6 before:bottom-6 before:w-0.5 before:bg-slate-200">
+          <!-- Misi 1 -->
+          <li class="relative flex items-center gap-3 pl-10 print:break-inside-avoid">
+            <!-- Indikator Checklist Hijau pada Garis Timeline -->
+            <span
+              aria-label="Misi 1 selesai"
+              class="absolute left-0 flex h-8 w-8 items-center justify-center rounded-full bg-emerald-600 text-white ring-4 ring-white shadow-sm"
+            >
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+
+            <!-- Kartu Misi 1: Ikon Misi + Nama Misi + Checklist Hijau + Badge Lingkaran -->
+            <div class="flex flex-1 items-center gap-3.5 rounded-xl border border-slate-200 bg-white px-4 py-3">
+              <!-- Ikon Misi 1 -->
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-purple-50 text-[#4e1d69] ring-1 ring-purple-100">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 21s-6-5.2-6-10a6 6 0 1112 0c0 4.8-6 10-6 10z" />
+                  <circle cx="12" cy="11" r="2.2" />
+                </svg>
+              </span>
+
+              <!-- Teks Nama Misi & Indikator Selesai -->
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-sm font-bold text-slate-900">
+                    Misi 1: [Pengenalan Lokasi &amp; Materi Dasar]
+                  </h3>
+                  <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 ring-1 ring-emerald-200/70">
+                    <svg viewBox="0 0 20 20" class="h-3 w-3" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.5 7.5a1 1 0 01-1.414 0l-3.5-3.5a1 1 0 011.414-1.42L8.5 12.086l6.79-6.796a1 1 0 011.414 0z" clip-rule="evenodd" />
+                    </svg>
+                    Selesai
+                  </span>
+                </div>
+                <p class="mt-0.5 text-xs leading-relaxed text-slate-500">
+                  Menyimak orientasi kegiatan, mengenal zona edukasi wisata, dan memahami panduan dasar aktivitas.
+                </p>
+              </div>
+
+              <!-- Placeholder Bentuk Lingkaran di Sebelah Kanan: Badge Program -->
+              <div
+                aria-label="Placeholder Badge Program Misi 1"
+                class="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-full border-2 border-dashed border-[#4e1d69]/35 bg-purple-50/40 text-[#4e1d69]"
+              >
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="9" r="5" />
+                  <path d="M9 13.5L8 21l4-2 4 2-1-7.5" />
+                </svg>
+                <span class="mt-0.5 text-[7px] font-bold uppercase tracking-wider">Badge 1</span>
+              </div>
+            </div>
+          </li>
+
+          <!-- Misi 2 -->
+          <li class="relative flex items-center gap-3 pl-10 print:break-inside-avoid">
+            <span
+              aria-label="Misi 2 selesai"
+              class="absolute left-0 flex h-8 w-8 items-center justify-center rounded-full bg-emerald-600 text-white ring-4 ring-white shadow-sm"
+            >
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+
+            <div class="flex flex-1 items-center gap-3.5 rounded-xl border border-slate-200 bg-white px-4 py-3">
+              <!-- Ikon Misi 2 -->
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-purple-50 text-[#4e1d69] ring-1 ring-purple-100">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <polygon points="15.5,8.5 13.4,13.4 8.5,15.5 10.6,10.6" />
+                </svg>
+              </span>
+
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-sm font-bold text-slate-900">
+                    Misi 2: [Eksplorasi &amp; Interaksi Pos Wisata]
+                  </h3>
+                  <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 ring-1 ring-emerald-200/70">
+                    <svg viewBox="0 0 20 20" class="h-3 w-3" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.5 7.5a1 1 0 01-1.414 0l-3.5-3.5a1 1 0 011.414-1.42L8.5 12.086l6.79-6.796a1 1 0 011.414 0z" clip-rule="evenodd" />
+                    </svg>
+                    Selesai
+                  </span>
+                </div>
+                <p class="mt-0.5 text-xs leading-relaxed text-slate-500">
+                  Menjelajahi pos pembelajaran sesuai tema wisata, berdiskusi aktif, dan menuntaskan tantangan pos.
+                </p>
+              </div>
+
+              <!-- Placeholder Bentuk Lingkaran di Sebelah Kanan: Badge Program -->
+              <div
+                aria-label="Placeholder Badge Program Misi 2"
+                class="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-full border-2 border-dashed border-[#4e1d69]/35 bg-purple-50/40 text-[#4e1d69]"
+              >
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="9" r="5" />
+                  <path d="M9 13.5L8 21l4-2 4 2-1-7.5" />
+                </svg>
+                <span class="mt-0.5 text-[7px] font-bold uppercase tracking-wider">Badge 2</span>
+              </div>
+            </div>
+          </li>
+
+          <!-- Misi 3 -->
+          <li class="relative flex items-center gap-3 pl-10 print:break-inside-avoid">
+            <span
+              aria-label="Misi 3 selesai"
+              class="absolute left-0 flex h-8 w-8 items-center justify-center rounded-full bg-emerald-600 text-white ring-4 ring-white shadow-sm"
+            >
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+
+            <div class="flex flex-1 items-center gap-3.5 rounded-xl border border-slate-200 bg-white px-4 py-3">
+              <!-- Ikon Misi 3 -->
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-purple-50 text-[#4e1d69] ring-1 ring-purple-100">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 3h6M10 3v6l-5 9a2 2 0 001.8 3h10.4a2 2 0 001.8-3l-5-9V3" />
+                  <path d="M8 15h8" />
+                </svg>
+              </span>
+
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-sm font-bold text-slate-900">
+                    Misi 3: [Praktik &amp; Simulasi Aktivitas]
+                  </h3>
+                  <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 ring-1 ring-emerald-200/70">
+                    <svg viewBox="0 0 20 20" class="h-3 w-3" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.5 7.5a1 1 0 01-1.414 0l-3.5-3.5a1 1 0 011.414-1.42L8.5 12.086l6.79-6.796a1 1 0 011.414 0z" clip-rule="evenodd" />
+                    </svg>
+                    Selesai
+                  </span>
+                </div>
+                <p class="mt-0.5 text-xs leading-relaxed text-slate-500">
+                  Mempraktikkan materi yang telah dipelajari melalui simulasi lapangan bersama fasilitator dan teman.
+                </p>
+              </div>
+
+              <!-- Placeholder Bentuk Lingkaran di Sebelah Kanan: Badge Program -->
+              <div
+                aria-label="Placeholder Badge Program Misi 3"
+                class="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-full border-2 border-dashed border-[#4e1d69]/35 bg-purple-50/40 text-[#4e1d69]"
+              >
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="9" r="5" />
+                  <path d="M9 13.5L8 21l4-2 4 2-1-7.5" />
+                </svg>
+                <span class="mt-0.5 text-[7px] font-bold uppercase tracking-wider">Badge 3</span>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 3. Bagian Dokumentasi Foto Booth: "Momen Petualangan" -->
+      <section aria-labelledby="judul-momen" class="print:break-inside-avoid">
+        <div class="flex items-end justify-between border-b border-slate-200 pb-2">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">
+              Dokumentasi Foto Booth
+            </p>
+            <h2 id="judul-momen" class="mt-0.5 text-base font-extrabold text-[#4e1d69]">
+              Momen Petualangan
+            </h2>
+          </div>
+          <span class="text-[11px] font-medium text-slate-400">5 Slot Foto Kunjungan</span>
+        </div>
+
+        <!-- Grid 5 Slot Foto: 1 Kotak Besar di Atas + 4 Kotak Lebih Kecil Sejajar di Bawah -->
+        <div class="mt-3.5 space-y-3">
+          <!-- Kotak Foto Utama Besar -->
+          <figure class="flex h-44 sm:h-48 print:h-40 w-full flex-col items-center justify-center rounded-lg bg-gray-100 border border-gray-200 text-gray-500">
+            <svg viewBox="0 0 24 24" class="h-9 w-9 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z" />
+              <circle cx="12" cy="13" r="4" />
+            </svg>
+            <figcaption class="mt-1.5 text-xs font-medium text-gray-500">
+              Foto Utama
+            </figcaption>
+          </figure>
+
+          <!-- 4 Kotak Foto Kecil Sejajar di Bawah -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 print:grid-cols-4 gap-3">
+            <figure class="flex h-24 flex-col items-center justify-center rounded-lg bg-gray-100 border border-gray-200 text-gray-500">
+              <svg viewBox="0 0 24 24" class="h-6 w-6 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z" />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
+              <figcaption class="mt-1 text-[10px] font-medium text-gray-500">Foto 2</figcaption>
+            </figure>
+
+            <figure class="flex h-24 flex-col items-center justify-center rounded-lg bg-gray-100 border border-gray-200 text-gray-500">
+              <svg viewBox="0 0 24 24" class="h-6 w-6 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z" />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
+              <figcaption class="mt-1 text-[10px] font-medium text-gray-500">Foto 3</figcaption>
+            </figure>
+
+            <figure class="flex h-24 flex-col items-center justify-center rounded-lg bg-gray-100 border border-gray-200 text-gray-500">
+              <svg viewBox="0 0 24 24" class="h-6 w-6 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z" />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
+              <figcaption class="mt-1 text-[10px] font-medium text-gray-500">Foto 4</figcaption>
+            </figure>
+
+            <figure class="flex h-24 flex-col items-center justify-center rounded-lg bg-gray-100 border border-gray-200 text-gray-500">
+              <svg viewBox="0 0 24 24" class="h-6 w-6 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z" />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
+              <figcaption class="mt-1 text-[10px] font-medium text-gray-500">Foto 5</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         4. BAGIAN FOOTER / PENGESAHAN
+         ========================================================= -->
+    <footer class="border-t border-slate-200 bg-white px-6 pt-5 pb-5 sm:px-9 print:px-9 print:break-inside-avoid">
+      <div class="grid grid-cols-1 sm:grid-cols-12 print:grid-cols-12 items-end gap-6">
+        <!-- Kotak Callout Apresiasi Berbingkai Tipis -->
+        <div class="sm:col-span-7 print:col-span-7 rounded-xl border border-purple-200 bg-purple-50/30 px-4 py-3.5">
+          <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#4e1d69]">
+            Catatan Evaluasi &amp; Apresiasi
+          </p>
+          <p class="mt-1 text-xs sm:text-[13px] leading-relaxed text-slate-700">
+            Selamat! <strong class="font-bold text-[#4e1d69]">[Nama Anak]</strong> telah menuntaskan seluruh Misi Petualangan di <strong class="font-bold text-[#4e1d69]">[Nama Lokasi Wisata]</strong> dengan sangat baik!
+          </p>
+        </div>
+
+        <!-- Ruang / Garis Tanda Tangan di Kanan Bawah -->
+        <div class="sm:col-span-5 print:col-span-5 text-center">
+          <div class="h-14 border-b border-slate-400" aria-hidden="true"></div>
+          <p class="mt-2 text-xs font-bold text-slate-800">
+            Pengelola Wisata / Fasilitator
+          </p>
+          <p class="text-[10px] text-slate-500">
+            Pengesahan Resmi Kunjungan
+          </p>
+        </div>
+      </div>
+
+      <!-- Micro-copy Paling Bawah Tengah -->
+      <p class="mt-5 border-t border-slate-100 pt-3 text-center text-[11px] text-gray-400">
+        Dokumen ini diterbitkan secara otomatis oleh Sistem Kidversa.
+      </p>
+    </footer>
+  </article>
+</body>
+</html>

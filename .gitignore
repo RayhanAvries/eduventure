@@ -1,0 +1,31 @@
+# Paket & hasil build
+node_modules/
+dist/
+
+# Rahasia & konfigurasi lokal
+.env
+*.env.local
+.admin-access-key
+.claude/
+CLAUDE.md
+
+# Data aplikasi (dibuat otomatis saat server jalan)
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+*.db-shm
+*.db-wal
+School_Monitoring_Backend/storage/portal/documents/
+School_Monitoring_Backend/storage/portal/uploads/
+photobooth v2/uploads/
+photobooth v2/public/photos/
+photobooth v2/public/frames/
+photobooth v2/public/music/
+photobooth v2/public/sounds/
+
+# Log & berkas sistem
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

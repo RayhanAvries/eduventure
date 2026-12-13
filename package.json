@@ -1,0 +1,9 @@
+{
+  "name": "nino-nina-eduventure",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Menjalankan backend, frontend, dan photobooth sekaligus",
+  "scripts": {
+    "start": "node start.js"
+  }
+}

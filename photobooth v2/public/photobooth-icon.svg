@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Photobooth Nino &amp; Nina">
+  <rect width="64" height="64" rx="14" fill="#4E1D69"/>
+  <path d="M22 21l4-7h12l4 7z" fill="#fff"/>
+  <rect x="9" y="19" width="46" height="33" rx="9" fill="#fff"/>
+  <circle cx="32" cy="36" r="12.5" fill="#4E1D69"/>
+  <path d="M25.5 41V31l5 10V31M33.5 41V31l5 10V31" fill="none" stroke="#F2C46D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48" cy="26" r="2.8" fill="#F2C46D"/>
+</svg>

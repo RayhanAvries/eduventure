@@ -1,0 +1,613 @@
+/* =====================================================================
+   KARTU SURAT IZIN PETUALANGAN (sipc-)
+   Ukuran kartu identitas 85,6 x 54 mm. .sipc adalah container query,
+   --k = 1 mm kartu, sehingga isi kartu terskala tepat di semua lebar.
+   ===================================================================== */
+.sipc {
+  --sip-primary: #4e1d69;
+  --sip-accent: #f2c46d;
+  position: relative; width: 100%; aspect-ratio: 85.6 / 53.98;
+  container-type: inline-size;
+  border-radius: 3.7% / 5.9%;
+  overflow: hidden; isolation: isolate;
+  box-shadow: none;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.sipc-face {
+  --k: calc(100cqw / 85.6);
+  position: absolute; inset: 0; box-sizing: border-box;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: calc(5 * var(--k)) calc(5.5 * var(--k)) calc(4.6 * var(--k));
+  font-family: var(--font-text); line-height: 1.25;
+  user-select: none;
+}
+.sipc-face > * { position: relative; z-index: 2; }
+.sipc-face img { -webkit-user-drag: none; }
+.sipc-bg { position: absolute !important; inset: 0; z-index: 0 !important; width: 100%; height: 100%; object-fit: cover; }
+.sipc-pattern { position: absolute !important; inset: 0; z-index: 1 !important; pointer-events: none; opacity: 0.24; }
+.sipc-art { position: absolute !important; z-index: 1 !important; pointer-events: none; color: var(--sip-accent); }
+.sipc-art-svg { inset: 0; width: 100%; height: 100%; }
+
+/* Pola permukaan opsional */
+.sipc.pat-dots .sipc-pattern {
+  background-image: radial-gradient(var(--sip-accent) calc(0.32 * var(--k)), transparent calc(0.34 * var(--k)));
+  background-size: calc(3.2 * var(--k)) calc(3.2 * var(--k));
+}
+.sipc.pat-grid .sipc-pattern {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--sip-accent) 45%, transparent) calc(0.15 * var(--k)), transparent calc(0.15 * var(--k))), linear-gradient(to bottom, color-mix(in srgb, var(--sip-accent) 45%, transparent) calc(0.15 * var(--k)), transparent calc(0.15 * var(--k)));
+  background-size: calc(4.2 * var(--k)) calc(4.2 * var(--k));
+}
+.sipc.pat-diagonal .sipc-pattern {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--sip-accent) 35%, transparent) 0 calc(0.25 * var(--k)),
+    transparent calc(0.25 * var(--k)) calc(2.4 * var(--k))
+  );
+}
+.sipc.pat-topo .sipc-pattern {
+  background-image:
+    radial-gradient(circle at 85% 20%, transparent calc(8 * var(--k)), color-mix(in srgb, var(--sip-accent) 45%, transparent) calc(8.2 * var(--k)), transparent calc(8.4 * var(--k))), radial-gradient(circle at 85% 20%, transparent calc(14 * var(--k)), color-mix(in srgb, var(--sip-accent) 35%, transparent) calc(14.2 * var(--k)), transparent calc(14.4 * var(--k))), radial-gradient(circle at 15% 88%, transparent calc(10 * var(--k)), color-mix(in srgb, var(--sip-accent) 35%, transparent) calc(10.2 * var(--k)), transparent calc(10.4 * var(--k)));
+}
+
+/* Segel dekoratif di sudut kanan */
+.sipc-seal {
+  position: absolute !important; right: calc(5.5 * var(--k)); bottom: calc(11 * var(--k)); z-index: 1 !important;
+  width: calc(10.8 * var(--k)); height: calc(10.8 * var(--k)); border-radius: 50%;
+  border: calc(0.32 * var(--k)) dashed color-mix(in srgb, var(--sip-accent) 55%, transparent);
+  display: grid; place-content: center; text-align: center; pointer-events: none;
+  transform: rotate(-12deg); opacity: 0.42; color: var(--sip-accent);
+}
+.sipc.tone-dark .sipc-seal { border-color: color-mix(in srgb, var(--sip-primary) 40%, transparent); color: var(--sip-primary); }
+.sipc-seal span { font-size: calc(1.15 * var(--k)); font-weight: 800; letter-spacing: 0.1em; }
+.sipc-seal b { font-size: calc(2.1 * var(--k)); font-weight: 800; line-height: 1; }
+
+.sipc-bottom { display: grid; gap: calc(1.2 * var(--k)); }
+.sipc-foot-note {
+  font-size: calc(1.7 * var(--k)); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  opacity: 0.78;
+}
+
+/* Warna teks */
+.sipc.tone-light .sipc-face { color: #fff; }
+.sipc.tone-light .sipc-label { color: rgba(255, 255, 255, 0.72); }
+.sipc.tone-light .sipc-title { color: var(--sip-accent); }
+.sipc.tone-light .sipc-fields { border-top-color: rgba(255, 255, 255, 0.28); }
+.sipc.tone-dark .sipc-face { color: var(--ink); }
+.sipc.tone-dark .sipc-label { color: var(--ink-3); }
+.sipc.tone-dark .sipc-title { color: var(--sip-primary); }
+.sipc.tone-dark .sipc-sub { color: var(--sip-primary); }
+.sipc.tone-dark .sipc-fields { border-top-color: color-mix(in srgb, var(--sip-primary) 22%, transparent); }
+
+/* Kepala kartu */
+.sipc-head { display: flex; align-items: center; gap: calc(2.6 * var(--k)); min-width: 0; padding-right: calc(18 * var(--k)); }
+.sipc-logo {
+  flex: none; width: calc(9.5 * var(--k)); height: calc(9.5 * var(--k)); border-radius: 50%;
+  background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  padding: calc(1 * var(--k)); box-sizing: border-box;
+  box-shadow: 0 0 0 calc(0.35 * var(--k)) color-mix(in srgb, var(--sip-accent) 80%, transparent);
+}
+.sipc-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.sipc-titles { min-width: 0; display: flex; flex-direction: column; gap: calc(0.6 * var(--k)); }
+.sipc-title {
+  font-size: calc(2.1 * var(--k)); font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sipc-sub {
+  font-size: calc(3.5 * var(--k)); font-weight: 800; line-height: 1.15;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.sipc-brand {
+  position: absolute !important; top: calc(5 * var(--k)); right: calc(5.5 * var(--k));
+  width: calc(15.5 * var(--k)); aspect-ratio: 1920 / 620; object-fit: cover; object-position: center 52%;
+}
+
+/* Nama */
+.sipc-name { display: flex; flex-direction: column; gap: calc(0.8 * var(--k)); min-width: 0; }
+.sipc-label {
+  display: block; font-size: calc(1.75 * var(--k)); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+}
+.sipc-name strong {
+  font-size: calc(4.6 * var(--k)); font-weight: 800; line-height: 1.12; letter-spacing: -0.005em;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere;
+}
+
+/* Nomor & tanggal */
+.sipc-fields {
+  margin: 0; padding-top: calc(2.4 * var(--k)); border-top: calc(0.25 * var(--k)) solid transparent;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: calc(3 * var(--k));
+}
+.sipc-fields div { min-width: 0; }
+.sipc-fields dd {
+  margin: calc(0.7 * var(--k)) 0 0; font-size: calc(2.7 * var(--k)); font-weight: 700; line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.sipc-fields dd.sipc-no { font-family: ui-monospace, Consolas, monospace; letter-spacing: 0.02em; }
+
+/* ---------- template ---------- */
+.sipc.is-klasik .sipc-face {
+  background: color-mix(in srgb, var(--sip-primary) 82%, #fff);
+}
+.sipc.is-klasik .sipc-art { left: 0; right: 0; bottom: 0; height: calc(1.4 * var(--k)); background: var(--sip-accent); }
+
+.sipc.is-pita .sipc-face {
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, #fff 16%, transparent) 0 28%, transparent 28.2%), var(--sip-primary);
+  padding-left: calc(14 * var(--k));
+}
+/* Pita tegak di tepi kiri: tidak pernah menimpa teks. */
+.sipc.is-pita .sipc-art {
+  top: 0; bottom: 0; left: calc(4 * var(--k)); width: calc(6 * var(--k));
+  background:
+    linear-gradient(90deg,
+      var(--sip-accent) 0 62%,
+      transparent 62% 74%,
+      color-mix(in srgb, var(--sip-accent) 55%, transparent) 74% 84%,
+      transparent 84%);
+}
+
+.sipc.is-bingkai .sipc-face { background: color-mix(in srgb, var(--sip-primary) 6%, #fff); }
+.sipc.is-bingkai .sipc-art {
+  inset: calc(2.2 * var(--k)); border-radius: calc(2.2 * var(--k));
+  border: calc(0.5 * var(--k)) solid var(--sip-primary);
+  outline: calc(0.25 * var(--k)) solid var(--sip-accent); outline-offset: calc(-1.3 * var(--k));
+}
+.sipc.is-bingkai .sipc-logo { box-shadow: 0 0 0 calc(0.35 * var(--k)) color-mix(in srgb, var(--sip-primary) 30%, transparent); }
+
+.sipc.is-gambar .sipc-face { background: var(--sip-primary); }
+.sipc.is-gambar.tone-light .sipc-art {
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 10, 30, calc(var(--sip-overlay, 0.35) + 0.08)) 0%,
+    rgba(20, 10, 30, calc(var(--sip-overlay, 0.35) * 0.35)) 44%,
+    rgba(20, 10, 30, calc(var(--sip-overlay, 0.35) + 0.16)) 100%
+  );
+}
+.sipc.is-gambar.tone-dark .sipc-art {
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, calc(var(--sip-overlay, 0.35) + 0.25)) 0%,
+    rgba(255, 255, 255, calc(var(--sip-overlay, 0.35) * 0.4)) 44%,
+    rgba(255, 255, 255, calc(var(--sip-overlay, 0.35) + 0.3)) 100%
+  );
+}
+
+/* Template tambahan: Eksplorasi, Kapsul Modern, Gelombang, Lencana Segel */
+.sipc.is-eksplorasi .sipc-face {
+  background:
+    radial-gradient(circle at 86% 24%, color-mix(in srgb, var(--sip-accent) 20%, transparent), transparent 44%), color-mix(in srgb, var(--sip-primary) 78%, #000);
+}
+.sipc.is-kapsul .sipc-face {
+  background: color-mix(in srgb, var(--sip-primary) 7%, #fff);
+  padding-top: calc(17 * var(--k));
+}
+.sipc.is-kapsul .sipc-art {
+  top: 0; left: 0; right: 0; height: calc(15 * var(--k));
+  background: var(--sip-primary);
+  border-bottom: calc(0.8 * var(--k)) solid var(--sip-accent);
+}
+.sipc.is-kapsul .sipc-head {
+  position: absolute !important; top: calc(2.7 * var(--k)); left: calc(5.5 * var(--k)); right: calc(5.5 * var(--k));
+}
+.sipc.is-kapsul .sipc-title { color: var(--sip-accent) !important; }
+.sipc.is-kapsul .sipc-sub { color: #fff !important; }
+.sipc.is-kapsul .sipc-brand { top: calc(3.8 * var(--k)); filter: brightness(0) invert(1); }
+
+.sipc.is-gradasi_berlapis .sipc-face {
+  background: color-mix(in srgb, var(--sip-primary) 86%, #fff);
+}
+.sipc.is-lencana .sipc-face {
+  background: var(--sip-primary);
+}
+
+/* Zona panduan Admin Kidversa (menunjukkan area yang dikelola User / Orang Tua) */
+.sipc.has-guides .sipc-safe-frame {
+  position: absolute !important; inset: calc(3.2 * var(--k)); z-index: 4 !important;
+  border: calc(0.28 * var(--k)) dashed rgba(242, 196, 109, 0.75);
+  border-radius: calc(1.8 * var(--k)); pointer-events: none;
+}
+.sipc.has-guides .is-locked-zone {
+  position: relative;
+  outline: calc(0.32 * var(--k)) dashed #38bdf8;
+  outline-offset: calc(0.7 * var(--k));
+  border-radius: calc(0.8 * var(--k));
+  background: rgba(56, 189, 248, 0.08);
+}
+.sipc-zone-tag {
+  position: absolute; right: 0; top: calc(-2.2 * var(--k)); z-index: 5;
+  padding: calc(0.25 * var(--k)) calc(0.9 * var(--k)); border-radius: 999px;
+  background: #0284c7; color: #fff; font-style: normal;
+  font-size: calc(1.35 * var(--k)); font-weight: 800; letter-spacing: 0.03em; white-space: nowrap;
+}
+
+/* =====================================================================
+   KOLEKSI KARTU SIP (halaman anak)
+   ===================================================================== */
+.sipcol-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px 16px; margin-bottom: 16px; }
+.sipcol-count { display: flex; gap: 8px; flex-wrap: wrap; }
+.sipcol-count span {
+  padding: 5px 12px; border-radius: 999px; font-size: 15px; font-weight: 700;
+  background: var(--purple-soft, var(--accent-tint)); color: var(--purple, var(--purple)); border: 1px solid var(--purple-line, var(--line));
+}
+.sipcol-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 22px 20px; }
+.sipcol-grid > * { animation: sipcIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.sipcol-grid > :nth-child(2) { animation-delay: 0.05s; }
+.sipcol-grid > :nth-child(3) { animation-delay: 0.1s; }
+.sipcol-grid > :nth-child(4) { animation-delay: 0.15s; }
+.sipcol-grid > :nth-child(n+5) { animation-delay: 0.2s; }
+@keyframes sipcIn { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .sipcol-grid > * { animation: none; } }
+.sipcol-empty {
+  display: grid; justify-items: center; gap: 8px; padding: 28px 16px; text-align: center;
+  border-radius: 14px; border: 1px dashed var(--purple-line, var(--line)); background: var(--paper);
+}
+.sipcol-empty .sipc { max-width: 320px; opacity: 0.55; }
+.sipcol-empty strong { color: var(--purple, var(--purple)); font-size: 15px; }
+.sipcol-empty p { margin: 0; color: var(--muted, var(--ink-3)); font-size: 15px; max-width: 440px; }
+
+/* =====================================================================
+   PANEL ADMIN: DESAIN KARTU SIP (sipad-)
+   ===================================================================== */
+.sipad { display: grid; grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 900px) { .sipad { grid-template-columns: 1fr; } }
+.sipad-list { display: grid; gap: 8px; max-height: 640px; overflow: auto; padding-right: 2px; }
+.sipad-venue {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 10px; width: 100%;
+  padding: 8px; border-radius: 12px; border: 1.5px solid var(--purple-line, var(--line)); background: #fff;
+  font: inherit; text-align: left; cursor: pointer; color: inherit;
+}
+.sipad-venue:hover { border-color: var(--purple-500, var(--purple)); }
+.sipad-venue.is-on { border-color: var(--purple, var(--purple)); background: var(--purple-soft, var(--accent-tint)); }
+.sipad-venue .sipc { box-shadow: none; }
+.sipad-venue strong { display: block; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sipad-venue small { display: block; font-size: 13.5px; color: var(--muted, var(--ink-3)); }
+.sipad-editor { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: 22px; align-items: start; }
+@media (max-width: 1180px) { .sipad-editor { grid-template-columns: 1fr; } }
+.sipad-preview { position: sticky; top: 12px; display: grid; gap: 10px; }
+.sipad-preview .sipc { max-width: 460px; }
+.sipad-preview p { margin: 0; font-size: 13.5px; color: var(--muted, var(--ink-3)); }
+.sipad-form { display: grid; gap: 16px; }
+.sipad-field { display: grid; gap: 6px; }
+.sipad-field > span { font-size: 15px; font-weight: 700; color: var(--ink, var(--ink)); }
+.sipad-field small { font-size: 13.5px; color: var(--muted, var(--ink-3)); }
+.sipad-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.sipad-seg button {
+  padding: 7px 13px; border-radius: 10px; border: 1.5px solid var(--purple-line, var(--line)); background: #fff;
+  font: inherit; font-size: 15px; font-weight: 700; color: var(--muted, var(--ink-3)); cursor: pointer;
+}
+.sipad-seg button.is-on { border-color: var(--purple, var(--purple)); background: var(--purple-soft, var(--accent-tint)); color: var(--purple, var(--purple)); }
+.sipad-colors { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.sipad-swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--purple-line, var(--line)); cursor: pointer; padding: 0; }
+.sipad-swatch.is-on { box-shadow: 0 0 0 2px var(--purple, var(--purple)); }
+.sipad-colors input[type="color"] { width: 40px; height: 30px; padding: 0 2px; border: 1px solid var(--purple-line, var(--line)); border-radius: 8px; background: #fff; cursor: pointer; }
+.sipad-colors code { font-size: 13.5px; color: var(--muted, var(--ink-3)); }
+.sipad-bg { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sipad-bg .pp-file input { display: none; }
+.sipad-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-top: 4px; }
+.sipad-theme-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid; margin-right: 6px; vertical-align: -2px; }
+.sipad-toggles { display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 10px 12px; border-radius: 10px; background: var(--paper); border: 1px solid var(--purple-line, var(--line)); }
+.sipad-toggles label { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 600; color: var(--ink, var(--ink)); cursor: pointer; }
+.sipad-preview-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 15px; }
+.sipad-locked-info { padding: 10px 12px; border-radius: 12px; background: #f0f9ff; border: 1px dashed #38bdf8; }
+.sipad-locked-info strong { display: block; font-size: 13.5px; color: #0369a1; margin-bottom: 2px; }
+.sipad-locked-info p { margin: 0; font-size: 13.5px; color: #0c4a6e; line-height: 1.4; }
+
+/* =====================================================================
+   HALAMAN BELAKANG KARTU SIP: PUTIH POLOS (Badge Misi Wahana + Badge Wisata)
+   Tanpa desain/template Admin Kidversa.
+   ===================================================================== */
+.sipc.sipc-back {
+  background: #ffffff !important;
+  color: var(--ink);
+  border: 1px solid #e4dfee;
+}
+.sipc-back-face {
+  --k: calc(100cqw / 85.6);
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  background: #ffffff;
+  color: var(--ink);
+  padding: calc(4 * var(--k)) calc(4.8 * var(--k));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: var(--font-text);
+  user-select: none;
+}
+.sipcb-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(2 * var(--k));
+  padding-bottom: calc(1.8 * var(--k));
+  border-bottom: calc(0.22 * var(--k)) solid #eae5f2;
+}
+.sipcb-head strong {
+  font-size: calc(2.4 * var(--k));
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sipcb-head small {
+  flex: none;
+  font-size: calc(1.75 * var(--k));
+  font-weight: 800;
+  color: var(--purple);
+  background: var(--accent-tint);
+  padding: calc(0.5 * var(--k)) calc(1.4 * var(--k));
+  border-radius: 999px;
+}
+.sipcb-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(23.5 * var(--k));
+  gap: calc(3 * var(--k));
+  align-items: center;
+  padding: calc(1.5 * var(--k)) 0;
+}
+.sipcb-missions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(1.5 * var(--k)) calc(1.2 * var(--k));
+  align-content: center;
+}
+.sipcb-badge-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: calc(0.5 * var(--k));
+  min-width: 0;
+}
+.sipcb-badge-item .lj-mini-badge {
+  width: calc(6.4 * var(--k));
+  height: calc(6.4 * var(--k));
+  display: block;
+}
+.sipcb-badge-item .lj-mini-badge img,
+.sipcb-badge-item .lj-mini-badge svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.sipcb-badge-item:not(.is-done) .lj-mini-badge > * {
+  filter: grayscale(1) opacity(0.4);
+}
+.sipcb-badge-item span {
+  font-size: calc(1.45 * var(--k));
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+  max-width: 100%;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.sipcb-badge-item:not(.is-done) span { color: #7f7791; }
+.sipcb-empty {
+  grid-column: 1 / -1;
+  font-size: calc(1.9 * var(--k));
+  color: #7f7791;
+  text-align: center;
+}
+.sipcb-wisata {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: calc(0.7 * var(--k));
+  padding-left: calc(2.5 * var(--k));
+  border-left: calc(0.22 * var(--k)) dashed var(--line);
+}
+.sipcb-wisata .lj-mini-medal {
+  width: calc(13.5 * var(--k));
+  height: auto;
+  display: block;
+}
+.sipcb-repeat-badge {
+  position: absolute;
+  right: calc(-1.2 * var(--k));
+  top: calc(-0.8 * var(--k));
+  min-width: calc(4.4 * var(--k));
+  height: calc(4.4 * var(--k));
+  padding: 0 calc(0.8 * var(--k));
+  border-radius: 999px;
+  background: var(--purple);
+  color: #fff;
+  border: calc(0.35 * var(--k)) solid #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(1.85 * var(--k));
+  font-weight: 800;
+}
+.sipcb-wisata small {
+  font-size: calc(1.4 * var(--k));
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8b829d;
+}
+.sipcb-wisata.is-earned small { color: #a16207; }
+.sipcb-wisata strong {
+  font-size: calc(1.95 * var(--k));
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--ink);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.sipcb-done-seal {
+  display: inline-block;
+  margin-top: calc(0.4 * var(--k));
+  padding: calc(0.35 * var(--k)) calc(1.2 * var(--k));
+  border: calc(0.28 * var(--k)) solid #0d7a3e;
+  border-radius: calc(0.7 * var(--k));
+  font-size: calc(1.55 * var(--k));
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #0d7a3e;
+  transform: rotate(-5deg);
+}
+.sipcb-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: calc(1.5 * var(--k));
+  color: #7f7791;
+  padding-top: calc(1.2 * var(--k));
+  border-top: calc(0.2 * var(--k)) solid #f0ecf7;
+}
+.sipc-card-toggle {
+  margin-top: 8px;
+  display: flex;
+  justify-content: center;
+}
+
+/* =====================================================================
+   KARTU KOLEKSI 3D (sip3d-): diputar 360 derajat. Kartu yang semua
+   badgenya sudah didapat (.is-holo) memancarkan kilau hologram.
+   ===================================================================== */
+.sip3d { --ry: 0deg; --rx: 0deg; --shine: 0; --mx: 50%; --my: 50%; display: grid; gap: 10px; }
+.sip3d-stage {
+  perspective: 1400px; perspective-origin: 50% 50%;
+  cursor: grab; touch-action: pan-y; outline: none; border-radius: 14px;
+  -webkit-tap-highlight-color: transparent; user-select: none;
+}
+.sip3d.is-dragging .sip3d-stage { cursor: grabbing; }
+.sip3d-stage:focus-visible { box-shadow: 0 0 0 3px rgba(78, 29, 105, 0.35); }
+.sip3d-card {
+  position: relative; transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+.sip3d.is-dragging .sip3d-card { transition: none; }
+.sip3d-face {
+  position: relative; border-radius: 3.7% / 5.9%;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  transform: translateZ(0.5px);
+}
+.sip3d-back { position: absolute; inset: 0; transform: rotateY(180deg) translateZ(0.5px); }
+.sip3d-face > .sipc { pointer-events: none; }
+.sip3d-actions { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+
+/* Pantulan cahaya lembut (semua kartu). */
+.sip3d-glare {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 6;
+  background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 55%);
+  mix-blend-mode: soft-light; opacity: 0; transition: opacity 0.3s ease;
+}
+.sip3d-stage:hover .sip3d-glare, .sip3d.is-dragging .sip3d-glare { opacity: 1; }
+
+/* Kilau hologram: pelangi yang bergeser mengikuti sudut putar & posisi jari. */
+.sip3d.is-holo .sip3d-face {
+  box-shadow: 0 0 0 1.5px rgba(242, 196, 109, 0.85);
+  animation: sip3d-aura 3.2s ease-in-out infinite;
+}
+.sip3d-holo {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 5;
+  background:
+    repeating-linear-gradient(
+      115deg,
+      rgba(255, 119, 189, 0.0) 0%,
+      rgba(255, 119, 189, 0.55) 6%,
+      rgba(255, 215, 112, 0.55) 12%,
+      rgba(132, 255, 196, 0.55) 18%,
+      rgba(110, 196, 255, 0.55) 24%,
+      rgba(178, 132, 255, 0.6) 30%,
+      rgba(255, 119, 189, 0.0) 38%
+    ),
+    radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 42%);
+  background-size: 320% 320%, 100% 100%;
+  background-position: calc(var(--shine) * 300% + var(--mx) * 0.6) calc(var(--my) * 0.8), center;
+  mix-blend-mode: color-dodge; opacity: 0.62; filter: saturate(1.25) brightness(1.05);
+  transition: background-position 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sip3d.is-dragging .sip3d-holo { transition: none; }
+.sip3d-sparkle {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 7;
+  background-image:
+    linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 48%, rgba(255, 255, 255, 0.0) 60%);
+  background-size: 38px 31px, 57px 47px, 260% 100%;
+  background-position: 0 0, 19px 13px, 160% 0;
+  mix-blend-mode: overlay;
+  animation: sip3d-sweep 3.6s ease-in-out infinite, sip3d-twinkle 2.4s ease-in-out infinite;
+}
+@keyframes sip3d-sweep {
+  0%, 15% { background-position: 0 0, 19px 13px, 160% 0; }
+  65%, 100% { background-position: 0 0, 19px 13px, -60% 0; }
+}
+@keyframes sip3d-twinkle {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+@keyframes sip3d-aura {
+  0%, 100% { box-shadow: 0 0 0 1.5px rgba(242, 196, 109, 0.85); }
+  50% { box-shadow: 0 0 0 1.5px rgba(255, 226, 150, 1); }
+}
+.sip3d-ribbon {
+  display: inline-flex; align-items: center; gap: 6px; justify-self: center;
+  padding: 4px 12px; border-radius: 999px; font-size: 13.5px; font-weight: 800; letter-spacing: 0.02em;
+  color: var(--purple);
+  background: #fde8ff;
+  background-size: 300% 100%;
+  border: 1px solid rgba(242, 196, 109, 0.9);
+  animation: sip3d-ribbon 4s linear infinite;
+}
+@keyframes sip3d-ribbon { from { background-position: 0% 0; } to { background-position: 300% 0; } }
+.sip3d-hint { text-align: center; font-size: 13.5px; color: var(--muted, var(--ink-3)); margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sip3d-card, .sip3d-holo { transition: none; }
+  .sip3d-sparkle, .sip3d.is-holo .sip3d-face, .sip3d-ribbon { animation: none; }
+}
+.sipcol-item { display: grid; gap: 8px; align-content: start; }
+.sipcol-count span.is-holo {
+  color: var(--purple); border-color: rgba(242, 196, 109, 0.9);
+  background: #fde8ff;
+}
+/* Cap Wisata pengganti bila wisata belum mengunggah cap (bukan logo tiket umum). */
+.sipc-logo.is-mark {
+  display: inline-grid; place-items: center;
+  border: calc(0.5 * var(--k)) dashed currentColor; border-radius: 50%;
+  font-weight: 800; font-size: calc(3.4 * var(--k)); letter-spacing: 0.02em;
+  color: var(--sip-accent);
+}
+/* Sisi belakang berlatar putih: color-dodge tak terlihat, pakai multiply agar pelangi tetap tampak. */
+.sip3d-back .sip3d-holo { mix-blend-mode: multiply; opacity: 0.42; filter: saturate(1.4); }
+.sip3d-back .sip3d-sparkle { mix-blend-mode: normal; opacity: 0.7; }
+
+/* Jumlah ikut misi yang sama: x2, x3 di bawah badge */
+.sipcb-x {
+  font-style: normal;
+  font-weight: 800;
+  font-size: calc(1.6 * var(--k));
+  line-height: 1;
+  color: var(--purple);
+  background: var(--accent-tint);
+  border-radius: calc(1 * var(--k));
+  padding: calc(0.3 * var(--k)) calc(0.9 * var(--k));
+}
+
+/* Cap digital (gambar) di kartu, setelah anak berkunjung */
+.sipc img.sipc-cap {
+  position: absolute !important; right: calc(5 * var(--k)); bottom: calc(10 * var(--k)); z-index: 1 !important;
+  width: calc(16 * var(--k)); height: calc(16 * var(--k)); object-fit: contain; transform: rotate(-10deg); pointer-events: none;
+}
+.sipcb-cap { display: block; width: calc(15 * var(--k)); height: calc(15 * var(--k)); object-fit: contain; }
+.sipad-cap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.sipad-cap img { width: 72px; height: 72px; object-fit: contain; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.sipad-cap .btn { min-height: 44px; display: inline-flex; align-items: center; }
+.sipad-cap-pick { position: relative; overflow: hidden; }
+.sipad-cap-pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.sipcb-cap svg { width: 100%; height: 100%; display: block; }

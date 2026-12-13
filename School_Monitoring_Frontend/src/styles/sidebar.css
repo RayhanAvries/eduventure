@@ -1,0 +1,243 @@
+/* =====================================================================
+   Sidebar semua peran: gaya akhir. Kerangka posisi ada di shell.css.
+   Dimuat paling akhir di main.jsx agar tidak ditimpa file lain.
+   Aturan: DESIGN.md bagian "Menu".
+   ===================================================================== */
+
+.shell { --sb-w: 280px; }
+
+.shell-sidebar {
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  padding: 14px 12px 12px;
+  gap: 12px;
+}
+
+/* ---------------------------------------------------------- merek & akun */
+.shell-brand { gap: 12px; min-height: 48px; padding: 2px 6px; }
+.shell-brand-text { line-height: 1.25; }
+.shell-brand-text strong { font-size: 16px; }
+.shell-brand-text span { font-size: 13px; font-weight: 700; color: var(--purple); }
+
+.shell-user {
+  gap: 10px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--purple-soft);
+  box-shadow: none;
+}
+.shell-user-text { line-height: 1.35; }
+.shell-user-text strong { font-size: 14px; }
+.shell-user-text span { font-size: 13px; color: var(--ink-3); }
+.shell-user-badge { font-size: 12px; padding: 1px 8px; }
+
+/* ---------------------------------------------------------------- menu */
+.shell-nav { gap: 14px; padding: 2px 2px 8px; scrollbar-width: thin; }
+.shell-group { gap: 2px; }
+.shell-group-label {
+  padding: 0 14px 4px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-3);
+}
+
+.shell-link {
+  min-height: 44px;
+  gap: 12px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+.shell-link svg { width: 20px; height: 20px; color: var(--ink-3); }
+.shell-link-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* Panah kanan kecil di tiap menu: tanda "buka halaman ini" */
+.shell-link svg.shell-link-go { width: 16px; height: 16px; margin-left: auto; color: #c3bdd2; }
+.shell-link .shell-badge + svg.shell-link-go { margin-left: 0; }
+.shell-link:hover svg.shell-link-go { color: var(--purple); }
+.shell-link.is-active svg.shell-link-go,
+.shell-link.is-highlight svg.shell-link-go { color: currentColor; opacity: 0.75; }
+.shell-link:hover { background: var(--purple-soft); color: var(--purple); }
+.shell-link:hover svg { color: var(--purple); }
+.shell-link:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+
+.shell-link.is-active,
+.shell-link.is-active:hover { background: var(--purple); color: #fff; box-shadow: none; }
+.shell-link.is-active svg { color: #fff; }
+
+/* Peran tambahan (Fasilitator): kuning muda, bukan ungu, agar beda dari menu aktif */
+.shell-link.is-highlight,
+.shell-link.is-highlight:hover {
+  margin: 0;
+  border: 2px solid var(--sun);
+  background: var(--sun-tint);
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: none;
+}
+.shell-link.is-highlight svg,
+.shell-link.is-highlight:hover svg { color: var(--ink); }
+.shell-link.is-highlight .shell-badge { background: var(--surface); color: var(--ink); }
+
+.shell-badge {
+  flex: none;
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 0 8px;
+  min-width: 22px;
+}
+
+/* --------------------------------------------------------------- bawah */
+.shell-foot { gap: 2px; padding-top: 10px; border-top: 1px solid var(--line); }
+
+/* --------------------------------------------- tombol Menu (HP & tablet) */
+.shell-menu-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 10px 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.shell-menu-btn:hover { background: var(--purple-soft); color: var(--purple); }
+.shell-menu-btn:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+
+@media (max-width: 1023px) {
+  .shell-topbar { min-height: 60px; gap: 10px; }
+  .shell-topbar-title strong { font-size: 15px; }
+  .shell-topbar-title span { font-size: 13px; }
+
+  /* Laci tertutup tidak bisa difokus dengan Tab */
+  .shell-sidebar,
+  .shell.is-hidden .shell-sidebar {
+    width: min(88vw, 320px);
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    visibility: hidden;
+    transition: transform 0.25s ease, visibility 0s linear 0.25s;
+  }
+  .shell.is-open .shell-sidebar {
+    visibility: visible;
+    transition: transform 0.25s ease, visibility 0s;
+  }
+  .shell-close-btn { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell-sidebar,
+  .shell-main { transition: none !important; }
+}
+
+/* ------------------------------------- tombol melayang menu sorotan (Fasilitator)
+   Tampil saat sidebar tidak terlihat: disembunyikan (desktop) atau laci
+   tertutup (HP/tablet). Hilang saat sidebar terbuka karena menunya sudah ada di atas. */
+.shell-fab {
+  position: fixed;
+  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 55;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 22px 0 18px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--sun);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: var(--shadow-float);
+}
+.shell-fab svg { width: 20px; height: 20px; flex: none; }
+.shell-fab:hover { text-decoration: none; filter: brightness(0.97); }
+.shell-fab:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+
+@media (min-width: 1024px) {
+  .shell.is-hidden .shell-fab { display: inline-flex; }
+  .shell.has-fab.is-hidden .shell-main { padding-bottom: 88px; }
+}
+@media (max-width: 1023px) {
+  .shell-fab { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+  .shell .shell-fab { display: inline-flex; }
+  .shell.is-open .shell-fab { display: none; }
+  .shell.has-fab .shell-main { padding-bottom: 84px; }
+}
+@media print { .shell-fab { display: none !important; } }
+
+/* ------------------------------------------------------------ sub menu
+   Selalu tampil di bawah menu induknya (tidak ada yang diciutkan).
+   Garis tipis di kiri mengikat sub menu ke induknya. */
+.shell-link.is-parent,
+.shell-link.is-parent:hover { background: var(--purple-soft); color: var(--purple); }
+.shell-link.is-parent svg { color: var(--purple); }
+
+.shell-sub {
+  list-style: none;
+  margin: 2px 0 6px 25px;
+  padding: 0 0 0 12px;
+  border-left: 2px solid var(--purple-line);
+  display: grid;
+  gap: 2px;
+}
+.shell-sublink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.shell-sublink:hover { background: var(--purple-soft); color: var(--purple); text-decoration: none; }
+.shell-sublink:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.shell-sublink.is-active,
+.shell-sublink.is-active:hover { background: var(--purple); color: #fff; font-weight: 700; }
+.shell-sublink.is-active .shell-badge { background: rgba(255, 255, 255, 0.22); color: #fff; }
+@media (max-width: 1023px) {
+  .shell-sublink { min-height: 44px; }
+}
+
+/* Nama merek di laci HP harus utuh satu baris */
+@media (max-width: 1023px) {
+  .shell-brand { gap: 10px; }
+  .shell-brand-text strong { font-size: 15px; }
+
+}
+@media (max-width: 360px) {
+  .shell-brand .rnav-logo { display: none; }
+}
+
+/* Judul bilah atas HP: judul menu panjang tetap utuh pada layar sempit. */
+@media (max-width: 400px) {
+  .shell-topbar-title { min-width: 0; flex: 1 1 auto; }
+  .shell-topbar-title strong { font-size: 14px; letter-spacing: -0.01em; }
+}
+
+/* ------------------------------------------------------------ judul buka-tutup */
+.shell-toggle { width: 100%; border: 0; background: transparent; font: inherit; text-align: left; cursor: pointer; }
+.shell-toggle svg.shell-link-go { transition: transform .18s ease; }
+.shell-section.is-open > .shell-toggle svg.shell-link-go { transform: rotate(90deg); }
+.shell-section { display: grid; }
+.shell-nav { display: grid; gap: 2px; }
+@media (prefers-reduced-motion: reduce) { .shell-toggle svg.shell-link-go { transition: none; } }

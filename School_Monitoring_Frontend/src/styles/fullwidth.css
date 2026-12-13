@@ -1,0 +1,128 @@
+/* =====================================================================
+   TATA LETAK PENUH LAYAR
+   Dimuat paling akhir (lihat main.jsx). Semua wadah halaman memakai
+   seluruh lebar layar, dengan jarak tepi yang menyesuaikan ukuran layar,
+   sehingga tidak ada area kosong di kiri dan kanan.
+   Modal, kartu tiket, dan kartu anggota sengaja tetap ringkas.
+   ===================================================================== */
+:root {
+  --page-gutter: clamp(16px, 2.6vw, 40px);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background: var(--bg);
+}
+
+/* ---------------------------------------------------- wadah halaman utama */
+.app-header-inner,
+.page,
+.page.page-narrow,
+.page-narrow,
+.page-workspace,
+.page-workspace:has(> .tabs) ~ *,
+body[data-role] .app-header-inner,
+.admin-page,
+.fac-page,
+.fx-page,
+.shop-top-inner,
+.shop-identity-inner,
+.shop-main,
+.rnav-inner,
+.pnav-inner,
+.lp-wrap,
+.tk-hero,
+.sheet-head-inner,
+.sheet-body,
+.sheet-foot-inner,
+.pp-public-head,
+.pp-public-main,
+.svw-pay {
+  max-width: none !important;
+  width: 100%;
+}
+
+.app-header {
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
+}
+
+.page {
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
+  min-height: calc(100vh - 120px);
+}
+
+.rnav-inner,
+.pnav-inner,
+.shop-top-inner,
+.shop-identity-inner,
+.shop-main,
+.tk-hero,
+.pp-public-head,
+.pp-public-main,
+.sheet-head-inner,
+.sheet-body,
+.sheet-foot-inner {
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
+}
+
+.lp-wrap {
+  padding-left: clamp(18px, 4vw, 64px);
+  padding-right: clamp(18px, 4vw, 64px);
+}
+
+/* Isi di dalam shell (sidebar) mengisi sisa layar */
+.shell-main {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.shell-main > .page,
+.shell-main > main {
+  flex: 1 0 auto;
+}
+
+/* ------------------------------------------------------ halaman masuk */
+.auth-shell,
+.vm-auth-shell {
+  padding: clamp(12px, 2vw, 28px);
+  align-items: stretch;
+}
+.auth-card,
+.vm-auth-card,
+.fm-auth-card {
+  max-width: none !important;
+  min-height: calc(100vh - 2 * clamp(12px, 2vw, 28px));
+}
+.auth-main,
+.signin-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.auth-main > *:not(.signin-inner) {
+  width: 100%;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.signin-inner {
+  max-width: 480px;
+}
+
+/* ------------------------------------------------ e-tiket (ponsel/web) */
+.et-page {
+  max-width: 760px !important;
+}
+
+@media (max-width: 1023px) {
+  .auth-card,
+  .vm-auth-card,
+  .fm-auth-card {
+    min-height: 0;
+  }
+}

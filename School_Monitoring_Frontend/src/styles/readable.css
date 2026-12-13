@@ -1,0 +1,22 @@
+/* Ukuran huruf dasar (dimuat setelah design.css).
+   Teks isi 15px, tombol 15px, tombol kecil 14px. Kolom isian tetap 16px
+   supaya iPhone tidak memperbesar layar saat diketuk.
+   Teks kecil memakai ukuran aslinya di masing-masing file (12-14px). */
+
+body { font-size: 15px; line-height: 1.55; }
+p, li, dd, td, label { line-height: 1.5; }
+
+.btn { font-size: 15px; }
+.btn-sm { font-size: 14px; }
+
+.input, .select, .textarea, textarea,
+input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']),
+select { font-size: 16px; }
+
+/* Tabel: satu sel satu baris, tabel digeser ke samping bila lebih lebar.
+   Hanya kolom pertama (nama) yang boleh turun baris, dengan lebar minimum
+   agar nama tidak terpecah per kata. */
+table.data:not(.tk-people-table):not(.tk-roster-table):not(.mb-compare) :is(th, td),
+table.table :is(th, td) { white-space: nowrap; }
+table.data:not(.tk-people-table):not(.tk-roster-table):not(.mb-compare) td:first-child,
+table.table td:first-child { white-space: normal; min-width: 180px; }

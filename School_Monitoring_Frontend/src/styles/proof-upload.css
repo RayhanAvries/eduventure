@@ -1,0 +1,79 @@
+/* =====================================================================
+   Unggah bukti transfer (dipakai di semua transaksi)
+   ===================================================================== */
+.pu { display: grid; gap: 8px; margin: 10px 0; }
+.pu-input {
+  position: absolute;
+  width: 1px; height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pu-drop {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+  padding: 22px 16px;
+  border: 2px dashed var(--purple-line);
+  border-radius: 16px;
+  background: var(--paper);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.pu-drop:hover,
+.pu-drop.is-drag { border-color: var(--purple-500); background: var(--purple-soft); }
+.pu-input:focus-visible + .pu-drop { outline: 3px solid var(--purple-500); outline-offset: 2px; }
+.pu-drop.is-disabled { opacity: 0.6; cursor: not-allowed; }
+
+.pu-icon {
+  width: 56px; height: 56px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--purple-soft);
+  color: var(--purple);
+}
+.pu-title { font-size: 15px; font-weight: 800; color: var(--ink); }
+.pu-hint { font-size: 13.5px; color: var(--muted); line-height: 1.5; max-width: 420px; }
+.pu-btn {
+  margin-top: 6px;
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 16px;
+  pointer-events: none; /* klik diteruskan ke label */
+}
+.pu-or { font-size: 13.5px; color: var(--muted); }
+
+.pu-done {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 12px;
+  border: 1.5px solid #a7e3bf;
+  border-radius: 16px;
+  background: var(--mint-soft);
+}
+.pu-preview {
+  width: 112px; height: 112px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.pu-done-body { display: grid; gap: 6px; min-width: 0; }
+.pu-done-title { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: var(--mint); font-size: 16px; }
+.pu-done-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.pu-done-actions label { cursor: pointer; }
+.pu-done-actions .is-disabled { opacity: 0.6; pointer-events: none; }
+.pu-remove { color: var(--red); }
+.pu-error { margin: 0; }
+
+.pu-submit { display: grid; gap: 6px; }
+.pu-submit-btn { min-height: 48px; font-size: 15px; }
+.pu-submit-hint { font-size: 13.5px; color: var(--muted); text-align: center; }
+
+@media (max-width: 480px) {
+  .pu-done { grid-template-columns: 84px minmax(0, 1fr); }
+  .pu-preview { width: 84px; height: 84px; }
+}

@@ -1,0 +1,75 @@
+/* Layout Guru untuk HP: dimuat paling akhir. Tujuannya satu: ringan dan tidak patah-patah
+   di HP paling lemah. Tanpa animasi, tanpa bayangan, tanpa blur, daftar dirender seperlunya. */
+
+@media (max-width: 760px) {
+  html { scroll-behavior: auto !important; }
+
+  /* ------------------------------------------------ tanpa gerak & efek berat */
+  body[data-role="guru"] .shell *,
+  body[data-role="guru"] .shell *::before,
+  body[data-role="guru"] .shell *::after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    will-change: auto !important;
+  }
+
+  /* Kerangka muat: kotak abu polos, tanpa kilau */
+  body[data-role="guru"] .skeleton { background: #efeaf6 !important; }
+
+  /* ------------------------------------------------ bilah atas & menu */
+  body[data-role="guru"] .shell-topbar { background: #fff; padding: 8px 12px; }
+  body[data-role="guru"] .shell-overlay { background: rgba(30, 27, 46, 0.5); }
+  body[data-role="guru"] .shell-sidebar { visibility: hidden; transform: none; left: -110vw; }
+  body[data-role="guru"] .shell.is-open .shell-sidebar { visibility: visible; left: 0; }
+  body[data-role="guru"] .shell-user { display: none; }
+
+  /* ------------------------------------------------ kepala halaman: ringkas */
+  body[data-role="guru"] .th-header { padding: 12px 14px; box-shadow: none; border-bottom: 1px solid var(--line); }
+  body[data-role="guru"] .th-header .app-title { font-size: 1.15rem; margin-top: 0; }
+  body[data-role="guru"] .th-header .app-sub {
+    margin-top: 2px; font-size: 14px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+  }
+  body[data-role="guru"] .th-header .app-header-row { flex-wrap: nowrap; gap: 8px; }
+  body[data-role="guru"] .th-header .app-header-row > div:first-child { min-width: 0; flex: 1; }
+  body[data-role="guru"] .th-header .tier-pill,
+  body[data-role="guru"] .th-header .header-actions a:not([href="/"]) { display: none; }
+
+  /* ------------------------------------------------ isi halaman */
+  body[data-role="guru"] .shell .page { margin-top: 12px; padding-bottom: 32px; }
+  body[data-role="guru"] .shell .card { border-radius: 14px; margin-bottom: 12px; }
+  body[data-role="guru"] .shell .card-desc { font-size: 14.5px; }
+
+  /* Menu cepat: satu kolom, satu baris per tombol, mudah ditekan */
+  body[data-role="guru"] .tq-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  body[data-role="guru"] .tq-tile {
+    grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px;
+    min-height: 60px; padding: 10px 14px; border-radius: 14px;
+  }
+  body[data-role="guru"] .tq-tile small { text-align: right; max-width: 11em; }
+
+  /* Kartu kelas: satu kolom */
+  body[data-role="guru"] .tdash-classes { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  body[data-role="guru"] .tdash-class-card { padding: 12px; }
+  body[data-role="guru"] .tdash-class-actions .btn { flex: 1 1 0; }
+
+  /* ------------------------------------------------ daftar panjang: hanya yang terlihat yang digambar */
+  body[data-role="guru"] .child-row,
+  body[data-role="guru"] .cp-child,
+  body[data-role="guru"] .tdash-class-card,
+  body[data-role="guru"] .class-head {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 64px;
+  }
+  body[data-role="guru"] .child-row { margin-bottom: 6px; }
+  body[data-role="guru"] .child-row:hover { background: var(--paper); border-color: var(--line); }
+  body[data-role="guru"] .child-row.is-filled:hover { background: var(--mint-soft); border-color: #bbf7d0; }
+
+  /* Baris anak: tombol "Nilai/Ubah" disembunyikan, seluruh baris sudah bisa diketuk */
+  body[data-role="guru"] .child-row > .btn { display: none; }
+}

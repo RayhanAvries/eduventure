@@ -1,0 +1,55 @@
+/* Alamat bertingkat (AddressFields): Negara > Provinsi > Kota > Kecamatan > Kelurahan > Kode pos */
+.addr { display: grid; gap: 10px; }
+.addr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+.addr.is-compact .addr-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.addr .field { margin: 0; }
+.addr select.input:disabled { background: #f6f4fa; color: var(--muted); cursor: not-allowed; }
+.addr-postal { font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.12em; font-weight: 700; }
+.addr-postal.is-auto { background: var(--purple-soft); border-color: var(--purple-line); color: var(--purple); }
+.addr-hint { margin: 0; font-size: 13.5px; color: var(--muted); }
+.addr-hint.is-ok { color: var(--mint); }
+.addr-hint.is-info { color: var(--purple); }
+.addr-hint.is-error { color: var(--red); }
+.addr-choices { display: grid; gap: 6px; max-height: 220px; overflow: auto; }
+.addr-choice {
+  text-align: left; font: inherit; cursor: pointer; display: grid; gap: 2px;
+  border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: #fff;
+}
+.addr-choice:hover, .addr-choice:focus-visible { border-color: var(--purple); background: var(--purple-soft); outline: none; }
+.addr-choice strong { font-size: 15px; color: var(--ink); }
+.addr-choice span { font-size: 12.5px; color: var(--muted); }
+.addr-preview { border: 1px dashed var(--purple-line); background: var(--purple-soft); border-radius: 10px; padding: 8px 12px; }
+.addr-preview span { display: block; font-size: 12.5px; font-weight: 700; color: var(--purple); text-transform: uppercase; letter-spacing: 0.06em; }
+.addr-preview p { margin: 2px 0 0; font-size: 15px; color: var(--ink); line-height: 1.5; }
+@media (max-width: 640px) {
+  .addr-grid, .addr.is-compact .addr-grid { grid-template-columns: 1fr; }
+}
+.auth-fieldset { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px 12px; margin: 0 0 12px; min-width: 0; }
+.auth-fieldset > legend { padding: 0 6px; }
+.addr-citypick { display: flex; gap: 8px; flex-wrap: wrap; }
+.addr-citybtn {
+  font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  border: 1.5px solid var(--purple-line); background: #fff; color: var(--purple);
+  border-radius: 999px; padding: 5px 12px;
+}
+.addr-citybtn.is-active { background: var(--purple); border-color: var(--purple); color: #fff; }
+
+/* Koordinat lokasi (CoordinateBox / CoordinateInput) */
+.coord-box { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border: 1px solid var(--purple-line); border-radius: 12px; background: var(--purple-soft); }
+.coord-box.is-empty { color: var(--muted); font-size: 15px; background: var(--paper); border-style: dashed; }
+.coord-text { display: grid; gap: 1px; }
+.coord-text span { font-size: 12.5px; font-weight: 700; color: var(--purple); text-transform: uppercase; letter-spacing: 0.06em; }
+.coord-text strong { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 16px; color: var(--ink); letter-spacing: 0.02em; }
+.coord-text small { font-size: 12.5px; color: var(--muted); }
+.coord-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.coord-box.is-compact { padding: 8px 10px; }
+.coord-input { display: grid; gap: 6px; }
+.coord-input-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.coord-input-row .input { flex: 1; min-width: 180px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.coord-msg { margin: 0; font-size: 12.5px; color: var(--muted); }
+.coord-msg.is-ok { color: var(--mint); }
+.coord-msg.is-error { color: var(--red); }
+.venue-loc-coord { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; color: var(--muted); }
+.sv-location { margin-top: 16px; display: grid; gap: 8px; }
+.sv-location h3 { margin: 0; }
+.school-loc { display: grid; gap: 0; }

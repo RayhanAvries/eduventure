@@ -1,0 +1,132 @@
+/* Tampilan sederhana: Rekap Penilaian, Jadwal Kunjungan, Program Wisata. */
+.vs-stack { display: grid; gap: 16px; }
+.vs-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.vs-toolbar .input { width: auto; }
+.vs-toolbar .vs-grow, .vs-grow { flex: 1 1 200px; width: auto; }
+.vs-inline { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: var(--muted); }
+
+/* Rekap penilaian */
+.vs-group-list { display: grid; gap: 8px; }
+.vs-group {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card);
+  text-align: left; cursor: pointer; font: inherit; color: var(--ink);
+}
+.vs-group:hover { border-color: var(--purple-line); background: var(--purple-soft); }
+.vs-group.is-on { border-color: var(--purple); background: var(--purple-soft); box-shadow: 0 0 0 2px var(--purple-line); }
+.vs-group-main { display: grid; gap: 2px; }
+.vs-group-main small { color: var(--muted); }
+.vs-group-side { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; color: var(--muted); }
+
+.vs-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; }
+.vs-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.vs-table th, .vs-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: center; vertical-align: middle; }
+.vs-table thead th { background: var(--purple-soft); color: var(--purple); font-weight: 700; white-space: nowrap; }
+.vs-table tbody tr:last-child td { border-bottom: 0; }
+.vs-table .vs-col-name { text-align: left; min-width: 160px; }
+.vs-table td.vs-col-name strong { display: block; }
+.vs-table td.vs-col-name small { color: var(--muted); }
+.vs-table tr.is-absent td { background: #fbfafd; color: var(--muted); }
+.vs-col-btn { border: 0; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; padding: 2px 4px; border-radius: 6px; text-decoration: underline dotted; }
+.vs-col-btn:hover { background: var(--purple-line); }
+.vs-check { width: 20px; height: 20px; accent-color: var(--purple); cursor: pointer; }
+.vs-na { color: #c4bdd3; }
+
+.vs-savebar {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin-top: 14px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: #fbfafd;
+  font-size: 15px; color: var(--muted);
+}
+.vs-savebar.is-dirty { border-color: var(--purple-line); background: var(--purple-soft); color: var(--purple); font-weight: 700; }
+
+/* Jadwal */
+.vs-step { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+.vs-step:first-of-type { border-top: 0; }
+.vs-step-no {
+  width: 30px; height: 30px; border-radius: 50%; background: var(--purple); color: #fff;
+  display: grid; place-items: center; font-weight: 800; font-size: 16px;
+}
+.vs-step-body h3 { margin: 4px 0 8px; font-size: 15px; }
+.vs-step-body .hint { margin: -4px 0 8px; }
+.vs-days { display: flex; flex-wrap: wrap; gap: 8px; }
+.vs-day {
+  padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card);
+  font: inherit; font-weight: 700; color: var(--muted); cursor: pointer;
+}
+.vs-day.is-on { background: var(--purple); border-color: var(--purple); color: #fff; }
+.vs-slots { display: grid; gap: 8px; margin-bottom: 8px; }
+.vs-slot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.vs-slot .input { width: auto; }
+.vs-slot-no { min-width: 56px; font-weight: 700; color: var(--purple); font-size: 15px; }
+.vs-slot-sep { color: var(--muted); font-size: 15px; }
+.vs-slot-quota { display: inline-flex; align-items: center; gap: 6px; }
+.vs-slot-quota .input { width: 84px; }
+.vs-slot-quota small { color: var(--muted); }
+.vs-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.vs-chip {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 6px 6px 12px; border-radius: 999px;
+  background: var(--purple-soft); border: 1px solid var(--purple-line); font-size: 15px;
+}
+.vs-chip button { border: 0; background: var(--card); color: var(--red); border-radius: 999px; padding: 3px 10px; font: inherit; font-size: 13.5px; cursor: pointer; }
+.vs-upcoming { display: grid; gap: 8px; }
+.vs-up-day { display: grid; grid-template-columns: 150px 1fr; gap: 10px; align-items: start; padding: 8px 0; border-top: 1px solid var(--line); }
+.vs-up-day:first-child { border-top: 0; }
+.vs-up-date { font-size: 15px; padding-top: 6px; }
+.vs-up-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.vs-up-slot {
+  display: inline-flex; align-items: center; gap: 10px; padding: 4px 4px 4px 12px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--card); font-size: 15px;
+}
+.vs-up-slot.is-closed { background: var(--red-soft); border-color: #f3c8c8; }
+.vs-up-slot.is-closed .vs-up-time { text-decoration: line-through; color: var(--muted); }
+.vs-up-time { font-weight: 700; }
+.vs-up-fill { color: var(--muted); }
+
+/* Program wisata */
+.vs-rides { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.vs-ride {
+  display: flex; align-items: flex-start; gap: 10px; padding: 12px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--card); cursor: pointer; text-align: left; font: inherit; color: var(--ink);
+}
+.vs-ride:hover { border-color: var(--purple-line); }
+.vs-ride.is-on { border-color: var(--purple); background: var(--purple-soft); }
+.vs-ride-mark {
+  flex: 0 0 22px; height: 22px; border-radius: 6px; border: 2px solid var(--purple-line); background: #fff;
+  display: grid; place-items: center; color: #fff; font-size: 15px; font-weight: 800;
+}
+.vs-ride.is-on .vs-ride-mark { background: var(--purple); border-color: var(--purple); }
+.vs-ride strong { display: block; font-size: 16px; }
+.vs-ride small { color: var(--muted); font-size: 13.5px; }
+.vs-ride-summary { margin: 10px 0 0; font-size: 15px; color: var(--purple); font-weight: 700; }
+.vs-ride-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.vs-ride-tag { padding: 4px 10px; border-radius: 999px; background: var(--purple-soft); color: var(--purple); font-size: 13.5px; font-weight: 600; }
+.vs-ride-tag.is-empty { background: #f4f4f5; color: var(--muted); }
+
+@media (max-width: 640px) {
+  .vs-up-day { grid-template-columns: 1fr; }
+  .vs-step { grid-template-columns: 1fr; }
+}
+
+/* Jadwal: pilihan jam sama atau berbeda per hari */
+.vs-switch { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--purple-soft); border: 1px solid var(--purple-line); margin-bottom: 10px; }
+.vs-switch button { border: 0; background: none; padding: 7px 14px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 700; color: var(--purple); cursor: pointer; }
+.vs-switch button.is-on { background: var(--purple); color: #fff; }
+.vs-perday { display: grid; gap: 10px; }
+.vs-perday-item { padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: #fbfafd; }
+.vs-perday-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.vs-perday-head strong { color: var(--purple); }
+
+/* Badge di pos (fasilitator) */
+.vs-mode { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--purple-soft); margin-bottom: 12px; }
+.vs-mode button { border: 0; background: transparent; font: inherit; font-size: 15px; font-weight: 700; color: var(--purple); padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+.vs-mode button.is-on { background: #fff; box-shadow: none; }
+.vs-pos-pick { max-width: 420px; margin-bottom: 12px; }
+.vs-pos-list { display: grid; gap: 6px; }
+.vs-pos-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; background: #fff; }
+.vs-pos-row.is-on { border-color: var(--purple); background: var(--purple-soft); }
+.vs-pos-name { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.vs-pos-name small { color: var(--muted); font-size: 13.5px; }
+.vs-givers { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; margin: 10px 0; }
+.vs-giver { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+.vs-giver span { font-size: 15px; font-weight: 700; color: var(--purple); }
+.vs-giver small { font-size: 13.5px; color: var(--muted); }

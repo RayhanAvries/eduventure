@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nino &amp; Nina Eduventure</title>
+  <meta name="description" content="Outing class tematik 90 menit untuk anak usia dini: siaga bencana, sains, alam, budaya, dan banyak lagi, lengkap dengan sistem administrasi otomatis." />
+
+  <!-- Font: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+          colors: {
+            grape:  { DEFAULT: '#4e1d69', dark: '#3a1450', soft: '#f4eefb', line: '#e4d7f2' },
+            sun:    { DEFAULT: '#ffb200', soft: '#fff6dc' },
+            berry:  { DEFAULT: '#e4067a', soft: '#fde6f2' },
+            sky2:   { DEFAULT: '#23afe6', soft: '#e3f5fc' },
+            ink:    '#1e1b2e',
+          },
+          boxShadow: { card: '0 10px 30px -12px rgba(78, 29, 105, 0.25)' },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { -webkit-font-smoothing: antialiased; }
+    .lift { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    .lift:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -16px rgba(78, 29, 105, .35); }
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.show { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .lift, .reveal { transition: none; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body class="bg-white font-sans text-ink">
+
+  <!-- =========================================================
+       NAVBAR
+       ========================================================= -->
+  <header id="top" class="sticky top-0 z-40 border-b border-grape-line/70 bg-white/90 backdrop-blur">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+      <a href="#top" class="flex items-center gap-2">
+        <span class="grid h-9 w-9 place-items-center rounded-xl bg-grape text-sm font-extrabold text-sun">NN</span>
+        <span class="leading-tight">
+          <span class="block text-sm font-extrabold text-grape">Nino &amp; Nina</span>
+          <span class="block text-xs font-semibold text-berry">Eduventure</span>
+        </span>
+      </a>
+
+      <ul class="hidden items-center gap-7 text-sm font-semibold text-ink/70 md:flex">
+        <li><a href="#keunggulan" class="transition hover:text-grape">Keunggulan</a></li>
+        <li><a href="#kemitraan" class="transition hover:text-grape">Kemitraan</a></li>
+        <li><a href="#tema" class="transition hover:text-grape">Tema</a></li>
+        <li><a href="#alur" class="transition hover:text-grape">Alur</a></li>
+        <li><a href="#proses" class="transition hover:text-grape">Proses Bisnis</a></li>
+        <li><a href="#daftar" class="transition hover:text-grape">Pendaftaran</a></li>
+      </ul>
+
+      <div class="flex items-center gap-2">
+        <a href="/" class="hidden rounded-full border border-grape-line px-4 py-2 text-sm font-semibold text-grape transition hover:border-grape hover:bg-grape-soft sm:inline-block">Dashboard User</a>
+        <button id="menuBtn" class="grid h-10 w-10 place-items-center rounded-xl text-grape hover:bg-grape-soft md:hidden" aria-label="Buka menu" aria-expanded="false">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Menu mobile -->
+    <div id="mobileMenu" class="hidden border-t border-grape-line bg-white px-4 pb-4 md:hidden">
+      <a href="#keunggulan" class="block rounded-lg px-3 py-2.5 font-semibold text-ink/80 hover:bg-grape-soft">Keunggulan</a>
+      <a href="#kemitraan" class="block rounded-lg px-3 py-2.5 font-semibold text-ink/80 hover:bg-grape-soft">Kemitraan</a>
+      <a href="#tema" class="block rounded-lg px-3 py-2.5 font-semibold text-ink/80 hover:bg-grape-soft">Tema</a>
+      <a href="#alur" class="block rounded-lg px-3 py-2.5 font-semibold text-ink/80 hover:bg-grape-soft">Alur</a>
+      <a href="#proses" class="block rounded-lg px-3 py-2.5 font-semibold text-ink/80 hover:bg-grape-soft">Proses Bisnis</a>
+      <a href="#daftar" class="block rounded-lg px-3 py-2.5 font-semibold text-ink/80 hover:bg-grape-soft">Pendaftaran</a>
+      <a href="/" class="mt-2 block rounded-lg bg-grape px-3 py-2.5 text-center font-semibold text-white">Dashboard User</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =========================================================
+         1. HERO SECTION
+         ========================================================= -->
+    <section class="relative overflow-hidden bg-grape text-white">
+      <!-- Dekorasi bentuk lembut -->
+      <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-berry/30 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-sky2/25 blur-3xl"></div>
+
+      <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-2">
+        <div class="reveal">
+          <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-sun ring-1 ring-white/20">
+            <span class="h-2 w-2 rounded-full bg-sun"></span>
+            Outing class tematik untuk anak usia dini
+          </span>
+          <h1 class="mt-5 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
+            Ubah Kunjungan Edukasi Menjadi <span class="text-sun">Petualangan Digital</span> yang Menyenangkan!
+          </h1>
+          <p class="mt-5 max-w-xl text-base text-white/80 sm:text-lg">
+            Petualangan 90 menit berisi 3 pos dan 3 badge digital, dengan tema yang bisa dipilih: siaga bencana,
+            sains, alam, budaya, lingkungan, dan banyak lagi. Jadwal tertata, administrasi berjalan otomatis,
+            dan Anda sebagai User tetap bebas mengatur tempat serta fasilitator sendiri.
+          </p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#daftar" data-mode="mitra" class="cta rounded-full bg-sun px-6 py-3.5 text-center font-bold text-grape-dark shadow-lg shadow-black/20 transition hover:-translate-y-0.5 hover:bg-[#ffc233]">
+              Daftar sebagai Mitra
+            </a>
+            <a href="#daftar" data-mode="kunjungan" class="cta rounded-full border-2 border-white/40 px-6 py-3.5 text-center font-bold text-white transition hover:-translate-y-0.5 hover:border-white hover:bg-white/10">
+              Jadwalkan Kunjungan
+            </a>
+          </div>
+          <dl class="mt-10 grid max-w-md grid-cols-3 gap-4 text-center">
+            <div class="rounded-2xl bg-white/10 px-2 py-3"><dt class="text-2xl font-extrabold text-sun">90</dt><dd class="text-xs text-white/70">menit petualangan</dd></div>
+            <div class="rounded-2xl bg-white/10 px-2 py-3"><dt class="text-2xl font-extrabold text-sky2">3</dt><dd class="text-xs text-white/70">pos misi</dd></div>
+            <div class="rounded-2xl bg-white/10 px-2 py-3"><dt class="text-2xl font-extrabold text-berry">3</dt><dd class="text-xs text-white/70">badge digital</dd></div>
+          </dl>
+        </div>
+
+        <!-- Ilustrasi: kartu SIP digital -->
+        <div class="reveal relative mx-auto w-full max-w-sm">
+          <div class="absolute -left-4 top-8 h-full w-full rotate-[-5deg] rounded-3xl bg-berry/70"></div>
+          <div class="relative rounded-3xl bg-white p-6 text-ink shadow-2xl">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-bold uppercase tracking-wider text-berry">Surat Izin Petualang</p>
+              <span class="rounded-full bg-sky2-soft px-2.5 py-1 text-[11px] font-bold text-sky2">Aktif</span>
+            </div>
+            <div class="mt-4 flex items-center gap-3">
+              <div class="grid h-12 w-12 place-items-center rounded-2xl bg-grape-soft font-extrabold text-grape">AR</div>
+              <div>
+                <p class="font-bold">Petualang Cilik</p>
+                <p class="text-xs text-ink/60">TK Contoh Ceria &middot; Tema Siaga Bencana</p>
+              </div>
+            </div>
+            <div class="mt-5 space-y-2.5">
+              <div class="flex items-center justify-between rounded-xl bg-sun-soft px-3 py-2.5 text-sm"><span class="font-semibold">Agen Waspada</span><span class="text-xs font-bold text-[#b07a00]">Terbuka</span></div>
+              <div class="flex items-center justify-between rounded-xl bg-sky2-soft px-3 py-2.5 text-sm"><span class="font-semibold">Agen Cerdas Siaga</span><span class="text-xs font-bold text-[#0f7fae]">Terbuka</span></div>
+              <div class="flex items-center justify-between rounded-xl bg-grape-soft px-3 py-2.5 text-sm"><span class="font-semibold">Agen Pahlawan Tangguh</span><span class="text-xs font-bold text-grape/60">Pos 3</span></div>
+            </div>
+            <div class="mt-5">
+              <div class="flex justify-between text-xs font-semibold text-ink/60"><span>Progres misi</span><span>2 / 3</span></div>
+              <div class="mt-1.5 h-2.5 rounded-full bg-grape-soft"><div class="h-2.5 w-2/3 rounded-full bg-gradient-to-r from-sun via-berry to-grape"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. KEUNGGULAN: Mengapa Memilih Nino & Nina Eduventure?
+         ========================================================= -->
+    <section id="keunggulan" class="bg-grape-soft/50 py-16 md:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="text-sm font-bold uppercase tracking-wider text-berry">Keunggulan Utama</p>
+          <h2 class="mt-2 text-2xl font-extrabold text-grape sm:text-3xl">Mengapa Memilih Nino &amp; Nina Eduventure?</h2>
+          <p class="mt-3 text-ink/70">Semua yang User butuhkan untuk kunjungan edukasi yang rapi, terukur, dan berkesan.</p>
+        </div>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          <!-- Keunggulan 1 -->
+          <article class="reveal lift rounded-3xl border border-grape-line bg-white p-7">
+            <div class="grid h-12 w-12 place-items-center rounded-2xl bg-sun-soft text-[#b07a00]">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7 3h7l5 5v11a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2z"/></svg>
+            </div>
+            <h3 class="mt-5 text-lg font-bold text-grape">Bebas Beban Administrasi</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink/70">Sistem menerbitkan Surat Izin Petualang (SIP) dan Lembar Jejak Petualang secara otomatis. Tidak ada lagi tumpukan formulir kertas.</p>
+          </article>
+
+          <!-- Keunggulan 2 -->
+          <article class="reveal lift rounded-3xl border border-grape-line bg-white p-7">
+            <div class="grid h-12 w-12 place-items-center rounded-2xl bg-berry-soft text-berry">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path stroke-linecap="round" stroke-linejoin="round" d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>
+            </div>
+            <h3 class="mt-5 text-lg font-bold text-grape">Capaian Belajar Terukur</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink/70">Setiap misi yang selesai membuka badge digital. Nama badge mengikuti tema wisata, misalnya untuk tema Siaga Bencana:</p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="rounded-full bg-sun-soft px-2.5 py-1 text-[11px] font-bold text-[#b07a00]">Waspada</span>
+              <span class="rounded-full bg-sky2-soft px-2.5 py-1 text-[11px] font-bold text-[#0f7fae]">Cerdas Siaga</span>
+              <span class="rounded-full bg-berry-soft px-2.5 py-1 text-[11px] font-bold text-berry">Pahlawan Tangguh</span>
+            </div>
+          </article>
+
+          <!-- Keunggulan 3 -->
+          <article class="reveal lift rounded-3xl border border-grape-line bg-white p-7">
+            <div class="grid h-12 w-12 place-items-center rounded-2xl bg-sky2-soft text-[#0f7fae]">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 0113.7-5.6M20 12a8 8 0 01-13.7 5.6M18 3v4h-4M6 21v-4h4"/></svg>
+            </div>
+            <h3 class="mt-5 text-lg font-bold text-grape">Alur 4-Stage Learning Cycle</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink/70">Metode belajar bertahap yang sudah teruji dan mudah dibawakan oleh fasilitator.</p>
+            <ol class="mt-4 space-y-1.5 text-sm">
+              <li class="flex gap-2"><span class="font-bold text-sun">1</span><span><b>Experience</b> &middot; Dongeng Siaga</span></li>
+              <li class="flex gap-2"><span class="font-bold text-sky2">2</span><span><b>Engage</b> &middot; Aplikasi digital</span></li>
+              <li class="flex gap-2"><span class="font-bold text-berry">3</span><span><b>Conceptualize</b> &middot; Materi</span></li>
+              <li class="flex gap-2"><span class="font-bold text-grape">4</span><span><b>Apply</b> &middot; Simulasi praktik</span></li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2b. TEMA PETUALANGAN (tidak hanya siaga bencana)
+         ========================================================= -->
+    <section id="tema" class="py-16 md:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="text-sm font-bold uppercase tracking-wider text-berry">Tema Petualangan</p>
+          <h2 class="mt-2 text-2xl font-extrabold text-grape sm:text-3xl">Satu Format, Banyak Tema</h2>
+          <p class="mt-3 text-ink/70">Formatnya selalu 90 menit, 3 pos, dan 3 badge. Isinya bebas mengikuti wisata Anda. User menamai misi dan badge sendiri.</p>
+        </div>
+
+        <!-- Kartu tema diisi dari data THEMES di script bawah -->
+        <div id="themeGrid" class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+        <div class="reveal mt-8 rounded-3xl border border-dashed border-grape/30 bg-grape-soft/40 p-6 text-center text-sm text-ink/70">
+          Tema Anda belum ada di daftar? Pilih <b class="text-grape">Tema Lainnya</b> saat mendaftar. Kerangka 4-Stage Learning Cycle tetap bisa dipakai untuk topik apa pun.
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. PILIHAN KEMITRAAN (Partnership Cards)
+         ========================================================= -->
+    <section id="kemitraan" class="py-16 md:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="text-sm font-bold uppercase tracking-wider text-berry">Pilihan Kemitraan</p>
+          <h2 class="mt-2 text-2xl font-extrabold text-grape sm:text-3xl">Bebas Pilih Cara Mengelola Tempat Anda</h2>
+          <p class="mt-3 text-ink/70">Tiga opsi fleksibel. User tetap memegang kendali atas lokasi, Kidversa menyesuaikan perannya.</p>
+        </div>
+
+        <div class="mt-12 grid gap-6 lg:grid-cols-3">
+          <!-- Opsi A: Kolaborasi Instansi -->
+          <article class="reveal lift flex flex-col rounded-3xl border-2 border-grape-line bg-white p-7">
+            <span class="w-fit rounded-full bg-sky2-soft px-3 py-1 text-xs font-bold text-[#0f7fae]">Opsi A</span>
+            <h3 class="mt-4 text-xl font-extrabold text-grape">Kolaborasi Instansi</h3>
+            <p class="mt-2 text-sm text-ink/70">Cocok untuk instansi pemerintah seperti BPBD yang sudah memiliki personel lapangan.</p>
+            <ul class="mt-6 flex-1 space-y-3 text-sm">
+              <li class="flex gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-sky2" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Aplikasi dan administrasi dari Kidversa</li>
+              <li class="flex gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-sky2" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Fasilitator lapangan dari pihak instansi</li>
+              <li class="flex gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-sky2" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>SIP, badge, dan laporan otomatis</li>
+            </ul>
+            <a href="#daftar" data-mode="mitra" data-opsi="A" class="cta mt-8 rounded-full border-2 border-grape px-5 py-3 text-center font-bold text-grape transition hover:bg-grape hover:text-white">Pilih Opsi A</a>
+          </article>
+
+          <!-- Opsi B: Pengelola Wisata Mandiri (disorot) -->
+          <article class="reveal lift relative flex flex-col rounded-3xl bg-grape p-7 text-white shadow-card lg:-mt-4 lg:mb-4">
+            <span class="absolute -top-3 right-6 rounded-full bg-sun px-3 py-1 text-xs font-extrabold text-grape-dark">Paling fleksibel</span>
+            <span class="w-fit rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-sun">Opsi B</span>
+            <h3 class="mt-4 text-xl font-extrabold">Pengelola Wisata Mandiri</h3>
+            <p class="mt-2 text-sm text-white/75">Untuk pengelola wisata yang ingin kendali penuh atas tempat dan instruktur sendiri.</p>
+            <ul class="mt-6 flex-1 space-y-3 text-sm">
+              <li class="flex gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-sun" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Kendali penuh atas lokasi dan instruktur</li>
+              <li class="flex gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-sun" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Kidversa menyewakan software dan tiket digital</li>
+              <li class="flex gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-sun" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Sistem rekam jejak dan badge kelulusan</li>
+            </ul>
+            <a href="#daftar" data-mode="mitra" data-opsi="B" class="cta mt-8 rounded-full bg-sun px-5 py-3 text-center font-bold text-grape-dark transition hover:bg-[#ffc233]">Pilih Opsi B</a>
+          </article>
+
+          <!-- Opsi C: Layanan Penuh (All-In) -->
+          <article class="reveal lift flex flex-col rounded-3xl border-2 border-grape-line bg-white p-7">
+            <span class="w-fit rounded-full bg-berry-soft px-3 py-1 text-xs font-bold text-berry">Opsi C</span>
+            <h3 class="mt-4 text-xl font-extrabold text-grape">Layanan Penuh (All-In)</h3>
+            <p class="mt-2 text-sm text-ink/70">Untuk User yang ingin praktis: cukup sediakan tempat, sisanya kami siapkan.</p>
+            <ul class="mt-6 flex-1 space-y-3 text-sm">
+              <li class="flex gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-berry" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>User hanya menyediakan tempat</li>
+              <li class="flex gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-berry" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Seluruh sistem aplikasi dari Kidversa</li>
+              <li class="flex gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-berry" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Fasilitator bersertifikat dikirim ke lokasi</li>
+            </ul>
+            <a href="#daftar" data-mode="mitra" data-opsi="C" class="cta mt-8 rounded-full border-2 border-grape px-5 py-3 text-center font-bold text-grape transition hover:bg-grape hover:text-white">Pilih Opsi C</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. ALUR PENDAFTARAN (How it Works)
+         ========================================================= -->
+    <section id="alur" class="bg-grape-soft/50 py-16 md:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="text-sm font-bold uppercase tracking-wider text-berry">Cara Kerja</p>
+          <h2 class="mt-2 text-2xl font-extrabold text-grape sm:text-3xl">Empat Langkah, Semua Tertata</h2>
+          <p class="mt-3 text-ink/70">Dari pendaftaran sampai laporan, sistem membantu User di setiap langkah.</p>
+        </div>
+
+        <ol class="relative mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- Garis penghubung (desktop) -->
+          <div class="pointer-events-none absolute left-[12%] right-[12%] top-7 hidden h-0.5 bg-gradient-to-r from-sun via-berry to-sky2 lg:block"></div>
+
+          <li class="reveal lift relative rounded-3xl bg-white p-6 text-center">
+            <span class="relative mx-auto grid h-14 w-14 place-items-center rounded-full bg-sun text-xl font-extrabold text-grape-dark ring-8 ring-grape-soft/50">1</span>
+            <h3 class="mt-4 font-bold text-grape">Pilih Paket &amp; Jadwal</h3>
+            <p class="mt-2 text-sm text-ink/70">Pilih opsi kemitraan, lalu tentukan tanggal kunjungan.</p>
+          </li>
+          <li class="reveal lift relative rounded-3xl bg-white p-6 text-center">
+            <span class="relative mx-auto grid h-14 w-14 place-items-center rounded-full bg-berry text-xl font-extrabold text-white ring-8 ring-grape-soft/50">2</span>
+            <h3 class="mt-4 font-bold text-grape">E-Tiket Terbit</h3>
+            <p class="mt-2 text-sm text-ink/70">Sistem menerbitkan Surat Izin Petualang setelah sekolah dan orang tua setuju.</p>
+          </li>
+          <li class="reveal lift relative rounded-3xl bg-white p-6 text-center">
+            <span class="relative mx-auto grid h-14 w-14 place-items-center rounded-full bg-sky2 text-xl font-extrabold text-white ring-8 ring-grape-soft/50">3</span>
+            <h3 class="mt-4 font-bold text-grape">Petualangan Dimulai</h3>
+            <p class="mt-2 text-sm text-ink/70">Pelaksanaan di lapangan: 3 pos, 3 misi, 3 badge dalam 90 menit.</p>
+          </li>
+          <li class="reveal lift relative rounded-3xl bg-white p-6 text-center">
+            <span class="relative mx-auto grid h-14 w-14 place-items-center rounded-full bg-grape text-xl font-extrabold text-sun ring-8 ring-grape-soft/50">4</span>
+            <h3 class="mt-4 font-bold text-grape">Laporan Otomatis</h3>
+            <p class="mt-2 text-sm text-ink/70">Lembar Jejak dan rekap kunjungan langsung masuk ke dashboard User.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4b. PROSES BISNIS LENGKAP (8 tahap + kondisi khusus)
+         ========================================================= -->
+    <section id="proses" class="py-16 md:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="text-sm font-bold uppercase tracking-wider text-berry">Proses Bisnis</p>
+          <h2 class="mt-2 text-2xl font-extrabold text-grape sm:text-3xl">Dari Pendaftaran sampai Laporan</h2>
+          <p class="mt-3 text-ink/70">Delapan tahap yang berlaku untuk semua tema. Pilih tahap untuk melihat siapa mengerjakan apa.</p>
+        </div>
+
+        <!-- Legenda peran -->
+        <div id="roleLegend" class="reveal mt-8 flex flex-wrap justify-center gap-2"></div>
+
+        <div class="reveal mt-8 grid gap-6 lg:grid-cols-[300px_1fr]">
+          <!-- Daftar tahap -->
+          <div id="stageList" class="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-1" role="tablist"></div>
+
+          <!-- Detail tahap -->
+          <div class="rounded-3xl border border-grape-line bg-white p-6 shadow-card sm:p-8" aria-live="polite">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <p id="stageNum" class="text-xs font-bold uppercase tracking-wider text-berry"></p>
+                <h3 id="stageTitle" class="mt-1 text-xl font-extrabold text-grape"></h3>
+                <p id="stageGoal" class="mt-2 text-sm text-ink/70"></p>
+              </div>
+              <span id="stageOutput" class="hidden shrink-0 rounded-2xl bg-sun-soft px-3 py-2 text-right text-xs font-semibold text-[#8a5f00] sm:block"></span>
+            </div>
+            <ol id="stageSteps" class="mt-6 space-y-3"></ol>
+            <div class="mt-6 flex items-center justify-between border-t border-grape-line pt-5">
+              <button id="prevStage" type="button" class="rounded-full border-2 border-grape-line px-4 py-2 text-sm font-bold text-grape transition hover:border-grape disabled:opacity-40">Sebelumnya</button>
+              <button id="nextStage" type="button" class="rounded-full bg-grape px-4 py-2 text-sm font-bold text-white transition hover:bg-grape-dark disabled:opacity-40">Tahap berikutnya</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kondisi khusus -->
+        <div class="reveal mt-14">
+          <h3 class="text-center text-lg font-extrabold text-grape">Bagaimana jika...</h3>
+          <div id="caseGrid" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. FORMULIR PENDAFTARAN
+         ========================================================= -->
+    <section id="daftar" class="py-16 md:py-24">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <div class="reveal text-center">
+          <p class="text-sm font-bold uppercase tracking-wider text-berry">Pendaftaran</p>
+          <h2 class="mt-2 text-2xl font-extrabold text-grape sm:text-3xl">Mulai Petualangan Bersama Kami</h2>
+          <p class="mt-3 text-ink/70">Isi data singkat di bawah ini. Hanya butuh dua menit.</p>
+        </div>
+
+        <div class="reveal mt-10 rounded-3xl border border-grape-line bg-white p-6 shadow-card sm:p-8">
+          <!-- Tab jenis pendaftaran -->
+          <div class="grid grid-cols-2 gap-1 rounded-full bg-grape-soft p-1" role="tablist">
+            <button type="button" data-tab="mitra" class="tab rounded-full px-4 py-2.5 text-sm font-bold transition">Daftar sebagai Mitra</button>
+            <button type="button" data-tab="kunjungan" class="tab rounded-full px-4 py-2.5 text-sm font-bold transition">Jadwalkan Kunjungan</button>
+          </div>
+
+          <form id="regForm" class="mt-7 grid gap-5 sm:grid-cols-2" novalidate>
+            <div class="sm:col-span-2">
+              <label for="nama" class="mb-1.5 block text-sm font-semibold">Nama lengkap</label>
+              <input id="nama" name="nama" required class="w-full rounded-xl border border-grape-line px-4 py-3 outline-none transition focus:border-grape focus:ring-4 focus:ring-grape/10" placeholder="Nama Anda" />
+            </div>
+            <div>
+              <label for="instansi" id="instansiLabel" class="mb-1.5 block text-sm font-semibold">Nama lokasi / instansi</label>
+              <input id="instansi" name="instansi" required class="w-full rounded-xl border border-grape-line px-4 py-3 outline-none transition focus:border-grape focus:ring-4 focus:ring-grape/10" placeholder="Contoh: Taman Wisata Ceria" />
+            </div>
+            <div>
+              <label for="kontak" class="mb-1.5 block text-sm font-semibold">Email atau nomor WhatsApp</label>
+              <input id="kontak" name="kontak" required class="w-full rounded-xl border border-grape-line px-4 py-3 outline-none transition focus:border-grape focus:ring-4 focus:ring-grape/10" placeholder="nama@email.com" />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="temaSelect" id="temaLabel" class="mb-1.5 block text-sm font-semibold">Tema wisata</label>
+              <select id="temaSelect" name="tema" required class="w-full rounded-xl border border-grape-line bg-white px-4 py-3 outline-none transition focus:border-grape focus:ring-4 focus:ring-grape/10">
+                <option value="">Pilih tema</option>
+              </select>
+            </div>
+
+            <!-- Pilihan opsi (khusus mitra) -->
+            <fieldset id="opsiField" class="sm:col-span-2">
+              <legend class="mb-2 text-sm font-semibold">Opsi kemitraan</legend>
+              <div class="grid gap-3 sm:grid-cols-3">
+                <label class="opsi cursor-pointer rounded-2xl border-2 border-grape-line p-4 transition hover:border-grape/50">
+                  <input type="radio" name="opsi" value="A" class="sr-only" />
+                  <span class="block text-xs font-bold text-sky2">Opsi A</span>
+                  <span class="block text-sm font-bold text-grape">Kolaborasi Instansi</span>
+                </label>
+                <label class="opsi cursor-pointer rounded-2xl border-2 border-grape-line p-4 transition hover:border-grape/50">
+                  <input type="radio" name="opsi" value="B" class="sr-only" />
+                  <span class="block text-xs font-bold text-[#b07a00]">Opsi B</span>
+                  <span class="block text-sm font-bold text-grape">Wisata Mandiri</span>
+                </label>
+                <label class="opsi cursor-pointer rounded-2xl border-2 border-grape-line p-4 transition hover:border-grape/50">
+                  <input type="radio" name="opsi" value="C" class="sr-only" />
+                  <span class="block text-xs font-bold text-berry">Opsi C</span>
+                  <span class="block text-sm font-bold text-grape">Layanan Penuh</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div>
+              <label for="tanggal" class="mb-1.5 block text-sm font-semibold">Tanggal rencana</label>
+              <input id="tanggal" name="tanggal" type="date" required class="w-full rounded-xl border border-grape-line px-4 py-3 outline-none transition focus:border-grape focus:ring-4 focus:ring-grape/10" />
+            </div>
+            <div>
+              <label for="jumlah" class="mb-1.5 block text-sm font-semibold">Perkiraan jumlah anak</label>
+              <input id="jumlah" name="jumlah" type="number" min="1" required class="w-full rounded-xl border border-grape-line px-4 py-3 outline-none transition focus:border-grape focus:ring-4 focus:ring-grape/10" placeholder="Contoh: 30" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="catatan" class="mb-1.5 block text-sm font-semibold">Catatan <span class="font-normal text-ink/50">(opsional)</span></label>
+              <textarea id="catatan" name="catatan" rows="3" class="w-full rounded-xl border border-grape-line px-4 py-3 outline-none transition focus:border-grape focus:ring-4 focus:ring-grape/10" placeholder="Ceritakan kebutuhan Anda"></textarea>
+            </div>
+
+            <p id="formError" class="hidden rounded-xl bg-berry-soft px-4 py-3 text-sm font-semibold text-berry sm:col-span-2"></p>
+
+            <button type="submit" class="rounded-full bg-grape px-6 py-3.5 font-bold text-white transition hover:-translate-y-0.5 hover:bg-grape-dark sm:col-span-2">
+              <span id="submitText">Kirim Pendaftaran Mitra</span>
+            </button>
+          </form>
+
+          <!-- Konfirmasi setelah kirim -->
+          <div id="success" class="hidden py-6 text-center">
+            <div class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-sky2-soft text-sky2">
+              <svg class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <h3 class="mt-5 text-xl font-extrabold text-grape">Terima kasih, pendaftaran diterima</h3>
+            <p id="successText" class="mx-auto mt-2 max-w-md text-sm text-ink/70"></p>
+            <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+              <a href="/" class="rounded-full bg-grape px-6 py-3 font-bold text-white transition hover:bg-grape-dark">Buka Dashboard User</a>
+              <button id="resetBtn" type="button" class="rounded-full border-2 border-grape-line px-6 py-3 font-bold text-grape transition hover:border-grape">Isi formulir lagi</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       6. FOOTER
+       ========================================================= -->
+  <footer class="bg-grape-dark text-white/80">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="grid h-10 w-10 place-items-center rounded-xl bg-sun text-sm font-extrabold text-grape-dark">K</span>
+          <span class="text-lg font-extrabold text-white">Kidversa</span>
+        </div>
+        <p class="mt-4 max-w-xs text-sm">Penyedia Nino &amp; Nina Eduventure: petualangan edukasi tematik untuk anak usia dini, dari siaga bencana sampai sains dan budaya.</p>
+      </div>
+      <div>
+        <h4 class="font-bold text-white">Kontak</h4>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li>Email: halo@kidversa.id</li>
+          <li>WhatsApp: 0812-0000-0000</li>
+          <li>Senin–Jumat, 08.00–16.00 WIB</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-white">Tautan</h4>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li><a href="/" class="transition hover:text-sun">Dashboard User</a></li>
+          <li><a href="#kemitraan" class="transition hover:text-sun">Pilihan Kemitraan</a></li>
+          <li><a href="#daftar" class="transition hover:text-sun">Pendaftaran</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-5 text-center text-xs text-white/50">
+      &copy; <span id="year"></span> Kidversa. Nino &amp; Nina Eduventure.
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       SCRIPT: menu mobile, tab pendaftaran, validasi, animasi
+       ========================================================= -->
+  <script>
+    (function () {
+      // Tahun footer
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+      /* ---------- Data tema petualangan ---------- */
+      const THEMES = [
+        { name: 'Siaga Bencana', fit: 'BPBD, damkar, taman edukasi bencana', badges: ['Agen Waspada', 'Agen Cerdas Siaga', 'Agen Pahlawan Tangguh'], color: '#e4067a', soft: '#fde6f2', icon: 'M12 3l9 16H3L12 3zm0 6v4m0 3h.01' },
+        { name: 'Sains & Teknologi', fit: 'Taman sains, planetarium, science center', badges: ['Pengamat Cilik', 'Perakit Cerdas', 'Ilmuwan Cilik'], color: '#23afe6', soft: '#e3f5fc', icon: 'M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3' },
+        { name: 'Alam & Pertanian', fit: 'Kebun edukasi, peternakan, agrowisata', badges: ['Sahabat Benih', 'Penjaga Kebun', 'Petani Cilik'], color: '#0d7a3e', soft: '#ebf8f0', icon: 'M12 21V11m0 0C12 7 9 4 5 4c0 4 3 7 7 7zm0 0c0-4 3-7 7-7 0 4-3 7-7 7' },
+        { name: 'Budaya & Sejarah', fit: 'Museum, cagar budaya, sanggar seni', badges: ['Penjelajah Waktu', 'Pencerita Budaya', 'Penjaga Warisan'], color: '#4e1d69', soft: '#f4eefb', icon: 'M3 21h18M5 21V10m14 11V10M9 21V10m6 11V10M3 10l9-6 9 6' },
+        { name: 'Lingkungan & Daur Ulang', fit: 'Bank sampah, taman kota, komunitas hijau', badges: ['Pemilah Sampah', 'Kreator Daur Ulang', 'Pahlawan Bumi'], color: '#0f7fae', soft: '#e3f5fc', icon: 'M4 12a8 8 0 0113.7-5.6M20 12a8 8 0 01-13.7 5.6M18 3v4h-4M6 21v-4h4' },
+        { name: 'Satwa & Konservasi', fit: 'Kebun binatang, penangkaran, akuarium', badges: ['Pengamat Satwa', 'Sahabat Satwa', 'Penjaga Habitat'], color: '#b07a00', soft: '#fff6dc', icon: 'M7 10a2 2 0 100-4 2 2 0 000 4zm10 0a2 2 0 100-4 2 2 0 000 4zM4.5 15a2 2 0 100-4 2 2 0 000 4zm15 0a2 2 0 100-4 2 2 0 000 4zM12 13c-3 0-5 3-5 5a2 2 0 002 2h6a2 2 0 002-2c0-2-2-5-5-5z' },
+        { name: 'Kesehatan & Gizi', fit: 'Puskesmas, PMI, dapur edukasi', badges: ['Pejuang Bersih', 'Koki Sehat', 'Penolong Cilik'], color: '#e4067a', soft: '#fde6f2', icon: 'M12 21s-7-4.5-9-9a5 5 0 019-3 5 5 0 019 3c-2 4.5-9 9-9 9z' },
+        { name: 'Keselamatan Lalu Lintas', fit: 'Taman lalu lintas, kepolisian, dishub', badges: ['Pejalan Tertib', 'Pembaca Rambu', 'Pelopor Tertib'], color: '#b07a00', soft: '#fff6dc', icon: 'M9 3h6a2 2 0 012 2v14a2 2 0 01-2 2H9a2 2 0 01-2-2V5a2 2 0 012-2zm3 4h.01M12 12h.01M12 17h.01' },
+        { name: 'Profesi & Karakter', fit: 'Wahana profesi, kantor dinas, pabrik', badges: ['Pengamat Profesi', 'Pencoba Profesi', 'Pemimpin Cilik'], color: '#23afe6', soft: '#e3f5fc', icon: 'M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 9a2 2 0 012-2h14a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z' },
+      ];
+
+      document.getElementById('themeGrid').innerHTML = THEMES.map(t => `
+        <article class="reveal lift rounded-3xl border border-grape-line bg-white p-6">
+          <div class="flex items-center gap-3">
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl" style="background:${t.soft};color:${t.color}">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="${t.icon}"/></svg>
+            </span>
+            <div>
+              <h3 class="font-bold text-grape">${esc(t.name)}</h3>
+              <p class="text-xs text-ink/60">${esc(t.fit)}</p>
+            </div>
+          </div>
+          <ol class="mt-4 space-y-1.5 text-sm">
+            ${t.badges.map((b, i) => `<li class="flex items-center justify-between rounded-xl px-3 py-2" style="background:${i === 1 ? t.soft : '#faf8fd'}"><span class="font-semibold">${esc(b)}</span><span class="text-[11px] font-bold text-ink/50">Pos ${i + 1}</span></li>`).join('')}
+          </ol>
+        </article>`).join('');
+
+      const temaSelect = document.getElementById('temaSelect');
+      temaSelect.insertAdjacentHTML('beforeend', THEMES.map(t => `<option>${esc(t.name)}</option>`).join('') + '<option>Tema Lainnya</option>');
+
+      /* ---------- Data proses bisnis ---------- */
+      const ROLES = {
+        mitra:  { label: 'User Mitra',       cls: 'bg-grape-soft text-grape' },
+        sekolah:{ label: 'User Sekolah',     cls: 'bg-sky2-soft text-[#0f7fae]' },
+        ortu:   { label: 'Orang Tua',        cls: 'bg-berry-soft text-berry' },
+        fasil:  { label: 'Fasilitator',      cls: 'bg-sun-soft text-[#8a5f00]' },
+        kidv:   { label: 'Kidversa',         cls: 'bg-grape text-white' },
+        sistem: { label: 'Sistem otomatis',  cls: 'bg-[#ebf8f0] text-[#0d7a3e]' },
+      };
+
+      const STAGES = [
+        { title: 'Pendaftaran & Onboarding', goal: 'User Mitra bergabung dan memilih cara kerja sama yang paling cocok.', output: 'Akun mitra aktif',
+          steps: [['mitra', 'Mendaftar: data pengelola, lokasi, dan kontak.'], ['mitra', 'Memilih tema utama dan opsi kemitraan A, B, atau C.'], ['kidv', 'Memverifikasi kelengkapan data, keamanan, dan kapasitas lokasi.'], ['mitra', 'Menyetujui perjanjian kerja sama digital.']] },
+        { title: 'Penyiapan Wisata', goal: 'Wisata siap tampil di katalog dengan pos, paket, dan jadwal yang jelas.', output: 'Wisata tayang di katalog',
+          steps: [['mitra', 'Mengisi profil wisata, foto, alamat, dan peta.'], ['mitra', 'Menyusun 3 pos: nama misi dan nama badge sesuai tema.'], ['mitra', 'Membuat paket, harga, jenis tiket, jadwal sesi, dan kuota.'], ['fasil', 'Opsi A dan B: fasilitator User mengikuti modul pelatihan tema.'], ['kidv', 'Opsi C: menugaskan fasilitator bersertifikat, lalu memeriksa wisata sebelum tayang.']] },
+        { title: 'Pemesanan Sekolah', goal: 'Guru memesan kunjungan tanpa mengetik surat dari nol.', output: 'Pengajuan berstatus menunggu',
+          steps: [['sekolah', 'Mencari wisata berdasarkan tema, kota, usia anak, dan tanggal.'], ['sekolah', 'Memilih paket, jadwal, dan peserta per kelas.'], ['sistem', 'Membuat surat permohonan lengkap dengan tanda tangan kepala sekolah.'], ['sistem', 'Mengirim notifikasi pengajuan baru ke User Mitra.']] },
+        { title: 'Konfirmasi & Pembayaran', goal: 'Jadwal pasti dan kuota aman.', output: 'Jadwal terkunci',
+          steps: [['mitra', 'Meninjau pengajuan: setujui, minta perbaikan, atau tolak.'], ['sistem', 'Menerbitkan tagihan sesuai paket dan opsi kemitraan.'], ['sekolah', 'Membayar lunas atau uang muka, sesuai aturan wisata.'], ['sistem', 'Mengunci jadwal dan memotong kuota sesi.']] },
+        { title: 'Persetujuan Orang Tua & SIP', goal: 'Setiap anak berangkat dengan izin dan data yang lengkap.', output: 'SIP per anak (QR)',
+          steps: [['sistem', 'Mengirim tautan persetujuan ke orang tua setiap anak.'], ['ortu', 'Menyetujui dan mengisi alergi, kondisi kesehatan, serta kontak darurat.'], ['sistem', 'Menerbitkan Surat Izin Petualang Digital per anak dengan kode QR.'], ['sistem', 'Anak tanpa persetujuan tidak mendapat SIP.']] },
+        { title: 'Persiapan Hari H', goal: 'Semua pihak siap sebelum rombongan datang.', output: 'Sesi siap berjalan',
+          steps: [['sistem', 'Mengirim pengingat H-3 ke guru, orang tua, dan fasilitator.'], ['fasil', 'Membaca daftar peserta, catatan kesehatan, dan susunan pos.'], ['mitra', 'Menyiapkan lokasi, alat peraga, dan perangkat aplikasi IDS.'], ['mitra', 'Bila cuaca atau kondisi tidak aman, menjadwalkan ulang dari sistem.']] },
+        { title: 'Pelaksanaan 90 Menit', goal: 'Anak menjalani 3 misi dan membuka 3 badge.', output: '3 badge per anak',
+          steps: [['fasil', 'Check-in dengan memindai QR SIP. Kehadiran tercatat otomatis.'], ['fasil', 'Pos 1 Experience (25 mnt) dan Pos 2 Engage dengan aplikasi IDS (30 mnt).'], ['fasil', 'Pos 3 Conceptualize & Apply (25 mnt), lalu penutupan dan apresiasi (10 mnt).'], ['sistem', 'Membuka badge setiap kali fasilitator memvalidasi misi.'], ['fasil', 'Mencatat kejadian penting, misalnya anak sakit atau cedera ringan.']] },
+        { title: 'Pelaporan & Penutupan', goal: 'Hasil belajar terdokumentasi dan transaksi selesai.', output: 'Lembar Jejak + laporan',
+          steps: [['sistem', 'Menerbitkan Lembar Jejak Petualang Digital untuk sekolah dan orang tua.'], ['sistem', 'Mengirim rekap kunjungan, capaian badge, dan analitik ke dashboard User Mitra.'], ['sekolah', 'Guru dan orang tua mengisi survei kepuasan singkat.'], ['kidv', 'Menghitung pembagian pendapatan sesuai opsi dan mencairkan bagian User Mitra.']] },
+      ];
+
+      const CASES = [
+        ['Pengajuan perlu diperbaiki', 'Guru memakai Perbaiki & Ajukan Ulang. Pengajuan lama tetap tersimpan.'],
+        ['Cuaca buruk atau kondisi darurat', 'User Mitra menjadwalkan ulang. Sekolah memilih jadwal baru tanpa biaya tambahan.'],
+        ['Sekolah membatalkan', 'Mengikuti aturan pembatalan paket yang ditentukan User Mitra.'],
+        ['Anak tidak hadir', 'SIP ditandai tidak hadir. Badge dan Lembar Jejak tidak diterbitkan.'],
+        ['Misi belum selesai', 'Badge pos itu berstatus tertunda. Lembar Jejak mencatat misi yang selesai.'],
+        ['Fasilitator berhalangan', 'Opsi A/B: User Mitra mengganti. Opsi C: Kidversa menugaskan pengganti.'],
+        ['Terjadi insiden', 'Fasilitator mencatat, guru dan orang tua mendapat pemberitahuan otomatis.'],
+        ['Ingin ganti tema', 'Sekolah bebas memesan wisata dengan tema lain untuk kunjungan berikutnya.'],
+      ];
+
+      document.getElementById('roleLegend').innerHTML = Object.values(ROLES)
+        .map(r => `<span class="rounded-full px-3 py-1 text-xs font-bold ${r.cls}">${r.label}</span>`).join('');
+
+      document.getElementById('caseGrid').innerHTML = CASES.map(([q, a]) => `
+        <div class="lift rounded-2xl border border-grape-line bg-white p-5">
+          <p class="font-bold text-grape">${esc(q)}</p>
+          <p class="mt-1.5 text-sm text-ink/70">${esc(a)}</p>
+        </div>`).join('');
+
+      const stageList = document.getElementById('stageList');
+      stageList.innerHTML = STAGES.map((s, i) => `
+        <button type="button" role="tab" data-stage="${i}" class="stage-btn flex items-center gap-3 rounded-2xl border-2 border-grape-line bg-white px-3 py-2.5 text-left text-sm font-semibold transition hover:border-grape/50">
+          <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-grape-soft text-xs font-extrabold text-grape">${i + 1}</span>
+          <span class="leading-tight">${esc(s.title)}</span>
+        </button>`).join('');
+
+      let stage = 0;
+      function showStage(i) {
+        stage = i;
+        const s = STAGES[i];
+        document.getElementById('stageNum').textContent = `Tahap ${i + 1} dari ${STAGES.length}`;
+        document.getElementById('stageTitle').textContent = s.title;
+        document.getElementById('stageGoal').textContent = s.goal;
+        const out = document.getElementById('stageOutput');
+        out.innerHTML = `<span class="block text-[10px] uppercase tracking-wider opacity-70">Hasil</span>${esc(s.output)}`;
+        document.getElementById('stageSteps').innerHTML = s.steps.map(([role, text], n) => `
+          <li class="flex gap-3 rounded-2xl bg-[#faf8fd] p-3.5">
+            <span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-white text-xs font-bold text-grape ring-1 ring-grape-line">${n + 1}</span>
+            <div class="min-w-0">
+              <span class="inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold ${ROLES[role].cls}">${ROLES[role].label}</span>
+              <p class="mt-1 text-sm">${esc(text)}</p>
+            </div>
+          </li>`).join('');
+        stageList.querySelectorAll('.stage-btn').forEach((b, n) => {
+          const active = n === i;
+          b.classList.toggle('border-grape', active);
+          b.classList.toggle('bg-grape-soft', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        document.getElementById('prevStage').disabled = i === 0;
+        document.getElementById('nextStage').disabled = i === STAGES.length - 1;
+      }
+      stageList.addEventListener('click', e => {
+        const b = e.target.closest('.stage-btn');
+        if (b) showStage(Number(b.dataset.stage));
+      });
+      document.getElementById('prevStage').addEventListener('click', () => showStage(Math.max(0, stage - 1)));
+      document.getElementById('nextStage').addEventListener('click', () => showStage(Math.min(STAGES.length - 1, stage + 1)));
+      showStage(0);
+
+      // Menu mobile
+      const menuBtn = document.getElementById('menuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      menuBtn.addEventListener('click', () => {
+        const open = mobileMenu.classList.toggle('hidden') === false;
+        menuBtn.setAttribute('aria-expanded', String(open));
+      });
+      mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+      // Tab: Mitra / Kunjungan
+      const form = document.getElementById('regForm');
+      const opsiField = document.getElementById('opsiField');
+      const submitText = document.getElementById('submitText');
+      const instansiLabel = document.getElementById('instansiLabel');
+      const instansiInput = document.getElementById('instansi');
+      let mode = 'mitra';
+
+      function setMode(next) {
+        mode = next;
+        document.querySelectorAll('.tab').forEach(btn => {
+          const active = btn.dataset.tab === mode;
+          btn.classList.toggle('bg-grape', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('text-grape', !active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+        const isMitra = mode === 'mitra';
+        opsiField.classList.toggle('hidden', !isMitra);
+        submitText.textContent = isMitra ? 'Kirim Pendaftaran Mitra' : 'Kirim Jadwal Kunjungan';
+        instansiLabel.textContent = isMitra ? 'Nama lokasi / instansi' : 'Nama sekolah';
+        instansiInput.placeholder = isMitra ? 'Contoh: Taman Wisata Ceria' : 'Contoh: TK Ceria Bangsa';
+        document.getElementById('temaLabel').textContent = isMitra ? 'Tema wisata' : 'Tema yang diminati';
+      }
+      document.querySelectorAll('.tab').forEach(btn => btn.addEventListener('click', () => setMode(btn.dataset.tab)));
+
+      // Pilihan opsi kemitraan
+      function selectOpsi(value) {
+        document.querySelectorAll('.opsi').forEach(card => {
+          const input = card.querySelector('input');
+          const active = input.value === value;
+          input.checked = active;
+          card.classList.toggle('border-grape', active);
+          card.classList.toggle('bg-grape-soft', active);
+        });
+      }
+      document.querySelectorAll('.opsi input').forEach(input => input.addEventListener('change', () => selectOpsi(input.value)));
+
+      // Tombol CTA dari section lain
+      document.querySelectorAll('.cta').forEach(link => link.addEventListener('click', () => {
+        setMode(link.dataset.mode || 'mitra');
+        if (link.dataset.opsi) selectOpsi(link.dataset.opsi);
+        showForm();
+      }));
+
+      // Tanggal minimal: besok
+      const tomorrow = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+      document.getElementById('tanggal').min = tomorrow;
+
+      // Validasi dan konfirmasi
+      const errorBox = document.getElementById('formError');
+      const success = document.getElementById('success');
+      const successText = document.getElementById('successText');
+      const opsiNama = { A: 'Kolaborasi Instansi', B: 'Pengelola Wisata Mandiri', C: 'Layanan Penuh' };
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(form));
+        let msg = '';
+        if (!data.nama?.trim() || !data.instansi?.trim() || !data.kontak?.trim()) msg = 'Lengkapi nama, lokasi, dan kontak terlebih dahulu.';
+        else if (!data.tema) msg = 'Pilih tema petualangan.';
+        else if (mode === 'mitra' && !data.opsi) msg = 'Pilih salah satu opsi kemitraan.';
+        else if (!data.tanggal) msg = 'Pilih tanggal rencana.';
+        else if (!(Number(data.jumlah) > 0)) msg = 'Isi perkiraan jumlah anak.';
+
+        if (msg) {
+          errorBox.textContent = msg;
+          errorBox.classList.remove('hidden');
+          return;
+        }
+        errorBox.classList.add('hidden');
+
+        const tgl = new Date(data.tanggal + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+        successText.textContent = mode === 'mitra'
+          ? `${data.instansi} terdaftar dengan tema ${data.tema} dan opsi ${opsiNama[data.opsi]} untuk ${tgl}. Tim Kidversa akan menghubungi ${data.kontak} untuk konfirmasi jadwal.`
+          : `Kunjungan ${data.instansi} untuk ${data.jumlah} anak dengan tema ${data.tema} pada ${tgl} sudah kami catat. Konfirmasi dan Surat Izin Petualang akan dikirim ke ${data.kontak}.`;
+        form.classList.add('hidden');
+        success.classList.remove('hidden');
+      });
+
+      function showForm() {
+        success.classList.add('hidden');
+        form.classList.remove('hidden');
+      }
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        form.reset();
+        selectOpsi(null);
+        showForm();
+      });
+
+      // Animasi muncul saat discroll
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('show'); io.unobserve(en.target); } });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+      setMode('mitra');
+    })();
+  </script>
+</body>
+</html>
