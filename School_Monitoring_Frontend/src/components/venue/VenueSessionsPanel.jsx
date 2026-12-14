@@ -11,7 +11,7 @@ import '../../styles/venue-simple.css';
  *   2. Jam sesi dan kuotanya: sama untuk setiap hari buka, atau berbeda per hari.
  *   3. Tanggal tutup (libur).
  * Sesi per tanggal dibuat otomatis oleh server. Di bawahnya tampil jadwal
- * 14 hari ke depan; sesi tertentu bisa ditutup atau dibuka dengan satu tombol.
+ * jadwal per minggu, per bulan, atau setahun; sesi tertentu bisa ditutup atau dibuka.
  */
 
 const DAYS = [
@@ -23,6 +23,32 @@ const DAYS = [
   { key: '6', label: 'Sabtu' },
   { key: '0', label: 'Minggu' },
 ];
+
+/** Rentang waktu: dipakai untuk batas pemesanan dan untuk melihat jadwal. */
+const RANGES = [
+  { key: 'minggu', label: 'Minggu', long: '1 minggu', days: 7 },
+  { key: 'bulan', label: 'Bulan', long: '1 bulan', days: 30 },
+  { key: 'tahun', label: 'Tahun', long: '1 tahun', days: 365 },
+];
+
+function rangeOfWindow(days) {
+  const n = Number(days) || 30;
+  if (n <= 7) return 'minggu';
+  if (n <= 62) return 'bulan';
+  return 'tahun';
+}
+
+const MONTHS = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+function monthLabel(ym) {
+  const [y, m] = ym.split('-').map(Number);
+  return `${MONTHS[m - 1]} ${y}`;
+}
+
+function monthEnd(ym) {
+  const [y, m] = ym.split('-').map(Number);
+  return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
+}
 
 function newSlot(start = '08:00', end = '11:00', quota = 50) {
   return { start, end, quota };
@@ -49,7 +75,7 @@ function toSimple(s) {
       slots,
       perDay: Object.fromEntries(DAYS.map((d) => [d.key, plainSlots(slots)])),
       holidays: (s && s.holidays) || [],
-      windowDays: (s && s.windowDays) || 60,
+      windowDays: (s && s.windowDays) || 30,
     };
   }
   const openDays = DAYS.map((d) => d.key).filter((k) => days[k] && days[k].open);
@@ -66,7 +92,7 @@ function toSimple(s) {
     slots: base,
     perDay,
     holidays: s.holidays || [],
-    windowDays: s.windowDays || 60,
+    windowDays: s.windowDays || 30,
   };
 }
 
@@ -144,11 +170,28 @@ export default function VenueSessionsPanel({ notify, onChanged }) {
   const [closeDate, setCloseDate] = useState('');
   const [closeName, setCloseName] = useState('');
 
-  const loadSessions = useCallback(async () => {
+  // Tampilan jadwal: minggu ini, bulan ini, atau setahun (ringkas per bulan).
+  // month diisi saat satu bulan dibuka dari tampilan Tahun.
+  const [view, setView] = useState({ range: 'minggu', month: null });
+
+  const viewSpan = useMemo(() => {
     const today = todayIso();
-    const data = await api.venueSessions({ from: today, to: addDays(today, 13) });
-    setSessions(data.sessions || []);
-  }, []);
+    if (view.month) {
+      const start = `${view.month}-01`;
+      return { from: start < today ? today : start, to: monthEnd(view.month) };
+    }
+    const r = RANGES.find((x) => x.key === view.range) || RANGES[0];
+    return { from: today, to: addDays(today, r.days - 1) };
+  }, [view]);
+
+  const loadSessions = useCallback(async () => {
+    try {
+      const data = await api.venueSessions(viewSpan);
+      setSessions(data.sessions || []);
+    } catch (err) {
+      setError(err.message);
+    }
+  }, [viewSpan]);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -158,16 +201,16 @@ export default function VenueSessionsPanel({ notify, onChanged }) {
       setActive(Boolean(data.schedule && data.schedule.active));
       setPlan(next);
       setSavedJson(data.schedule && data.schedule.active ? JSON.stringify(next) : '');
-      await loadSessions();
       setError(null);
     } catch (err) {
       setError(err.message);
     } finally {
       setLoading(false);
     }
-  }, [loadSessions]);
+  }, []);
 
   useEffect(() => { load(); }, [load]);
+  useEffect(() => { loadSessions(); }, [loadSessions]);
 
   const dirty = plan ? JSON.stringify(plan) !== savedJson : false;
   const problem = plan ? problemsOf(plan) : null;
@@ -229,9 +272,10 @@ export default function VenueSessionsPanel({ notify, onChanged }) {
         const list = plan.mode === 'sama' ? plan.slots : (plan.perDay[d.key] || []);
         return [d.key, { open, slots: open ? shape(list) : [] }];
       }));
-      const data = await api.venueSaveSchedule({ weekly: { days }, holidays: plan.holidays, windowDays: Number(plan.windowDays) || 60 });
+      const data = await api.venueSaveSchedule({ weekly: { days }, holidays: plan.holidays, windowDays: Number(plan.windowDays) || 30 });
       notify(data.message || 'Jadwal tersimpan.');
       await load();
+      await loadSessions();
       if (onChanged) onChanged();
     } catch (err) {
       setError(err.message);
@@ -263,6 +307,21 @@ export default function VenueSessionsPanel({ notify, onChanged }) {
       map.set(s.visitDate, list);
     });
     return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  }, [sessions]);
+
+  // Ringkasan per bulan untuk tampilan Tahun.
+  const byMonth = useMemo(() => {
+    const map = new Map();
+    sessions.forEach((s) => {
+      const ym = s.visitDate.slice(0, 7);
+      const m = map.get(ym) || { ym, days: new Set(), sessions: 0, closed: 0, booked: 0, quota: 0 };
+      m.days.add(s.visitDate);
+      m.sessions += 1;
+      if (s.status === 'closed') m.closed += 1;
+      else { m.booked += Number(s.booked) || 0; m.quota += Number(s.quota) || 0; }
+      map.set(ym, m);
+    });
+    return [...map.values()].sort((a, b) => a.ym.localeCompare(b.ym));
   }, [sessions]);
 
   if (loading && !plan) return <section className="card"><div className="vm-empty">Memuat jadwal...</div></section>;
@@ -361,6 +420,24 @@ export default function VenueSessionsPanel({ notify, onChanged }) {
           </div>
         </div>
 
+        <div className="vs-step">
+          <div className="vs-step-no">4</div>
+          <div className="vs-step-body">
+            <h3>Bisa dipesan untuk</h3>
+            <div className="vs-switch" role="group" aria-label="Rentang pemesanan">
+              {RANGES.map((r) => {
+                const on = rangeOfWindow(plan.windowDays) === r.key;
+                return (
+                  <button key={r.key} type="button" className={on ? 'is-on' : ''} aria-pressed={on} onClick={() => setPlan((p) => ({ ...p, windowDays: r.days }))}>
+                    {r.long}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="hint">Pengunjung bisa memesan sampai {formatDate(addDays(todayIso(), Number(plan.windowDays) || 30))}.</p>
+          </div>
+        </div>
+
         {error ? <div className="alert alert-error" role="alert">{error}</div> : null}
 
         <div className={`vs-savebar ${dirty || !active ? 'is-dirty' : ''}`}>
@@ -379,12 +456,43 @@ export default function VenueSessionsPanel({ notify, onChanged }) {
       <section className="card">
         <div className="card-head">
           <div>
-            <h2 className="card-title">14 hari ke depan</h2>
-            <p className="card-desc">Pantau kuota terisi. Tutup sesi tertentu bila perlu tanpa mengubah jadwal di atas.</p>
+            <h2 className="card-title">Lihat jadwal</h2>
+            <p className="card-desc">Pantau kuota terisi dan tutup sesi tertentu bila perlu.</p>
           </div>
         </div>
-        {!byDate.length ? (
-          <div className="vm-empty">Belum ada sesi. Simpan jadwal agar sesi dibuat otomatis.</div>
+        <div className="vs-switch" role="group" aria-label="Rentang tampilan jadwal">
+          {RANGES.map((r) => {
+            const on = view.range === r.key && !view.month;
+            return (
+              <button key={r.key} type="button" className={on ? 'is-on' : ''} aria-pressed={on} onClick={() => setView({ range: r.key, month: null })}>
+                {r.label}
+              </button>
+            );
+          })}
+        </div>
+        {active && !view.month && (RANGES.find((r) => r.key === view.range) || RANGES[0]).days > (Number(plan.windowDays) || 30) ? (
+          <p className="hint">Pemesanan dibuka sampai {formatDate(addDays(todayIso(), Number(plan.windowDays) || 30))}. Ubah di langkah 4 bila perlu.</p>
+        ) : null}
+        {view.month ? (
+          <div className="vs-month-head">
+            <button type="button" className="btn btn-ghost btn-sm" onClick={() => setView({ range: 'tahun', month: null })}>Kembali</button>
+            <strong>{monthLabel(view.month)}</strong>
+          </div>
+        ) : null}
+        {!sessions.length ? (
+          <div className="vm-empty">
+            {active ? 'Tidak ada sesi pada rentang ini.' : 'Belum ada sesi. Simpan jadwal agar sesi dibuat otomatis.'}
+          </div>
+        ) : view.range === 'tahun' && !view.month ? (
+          <div className="vs-months">
+            {byMonth.map((m) => (
+              <button key={m.ym} type="button" className="vs-month" onClick={() => setView({ range: 'tahun', month: m.ym })}>
+                <strong>{monthLabel(m.ym)}</strong>
+                <span>{m.days.size} hari · {m.sessions} sesi{m.closed ? ` · ${m.closed} tutup` : ''}</span>
+                <span className="vs-month-fill">{m.booked}/{m.quota} orang</span>
+              </button>
+            ))}
+          </div>
         ) : (
           <div className="vs-upcoming">
             {byDate.map(([date, list]) => (

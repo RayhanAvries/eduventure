@@ -791,6 +791,7 @@ const api = {
     params.set('limit', String(limit));
     return request(`/regions?${params.toString()}`, { signal });
   },
+  publicMemberPlans: (signal) => request('/public/member-plans', { signal }),
   publicVenues: ({ province = '', city = '', q = '' } = {}, signal) => {
     const params = new URLSearchParams();
     if (province) params.set('province', province);

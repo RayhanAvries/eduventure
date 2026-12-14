@@ -624,3 +624,30 @@
   .nn-cta { grid-template-columns: 1fr !important; text-align: center; padding: 28px 20px; }
   .nn-cta-actions { justify-content: center; }
 }
+
+/* Toko dan Member terpisah, isi mengikuti data admin */
+.nn-empty { margin-top: 28px; padding: 22px; border: 1px dashed var(--nn-line); border-radius: 18px; background: #fff; color: var(--nn-muted); font-size: 16px; text-align: center; }
+a.nn-tier { display: block; text-decoration: none; color: inherit; transition: border-color .15s ease; }
+a.nn-tier:hover { border-color: var(--nn-plum); }
+.nn-tier-tag { margin-top: 6px; font-size: 15px; color: var(--nn-muted); }
+.nn-tier.is-featured .nn-tier-tag { color: #e3d4f0; }
+.nn-tiers.is-1 { grid-template-columns: minmax(0, 420px); }
+.nn-tiers.is-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.nn-tiers.is-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 900px) {
+  .nn-tiers.is-2, .nn-tiers.is-4 { grid-template-columns: 1fr; }
+}
+
+/* Ajakan penutup: rapi di HP, tombol bertumpuk dan selebar kartu */
+.nn-cta { overflow: hidden; }
+.nn-cta-actions .nn-btn { white-space: nowrap; }
+@media (max-width: 640px) {
+  .nn-cta { padding: 28px 20px; gap: 18px; }
+  .nn-cta h2 { font-size: 24px; }
+  .nn-cta-actions { flex-direction: column !important; flex-wrap: nowrap !important; width: 100%; }
+  .nn-cta-actions .nn-btn { flex: none !important; width: 100%; justify-content: center; }
+}
+@media (max-width: 640px) {
+  .nn-row-head { flex-direction: column; align-items: flex-start !important; gap: 14px; }
+  .nn-row-head .nn-sub { max-width: none; }
+}

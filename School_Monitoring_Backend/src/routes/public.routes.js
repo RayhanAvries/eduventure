@@ -237,6 +237,25 @@ publicRouter.get('/education-topics', (req, res) => {
 });
 
 // Profil kartu member dari QR (selalu data terbaru, tanpa kontak pribadi).
+// Tier member yang aktif, untuk beranda. Mengikuti pengaturan admin (Member).
+publicRouter.get('/member-plans', (req, res, next) => {
+  try {
+    const plans = teacherMemberModel.listPlans().map((p) => ({
+      code: p.code,
+      name: p.name,
+      tagline: p.tagline,
+      price: p.price,
+      durationMonths: p.durationMonths,
+      trainingDiscountPct: p.trainingDiscountPct,
+      merchandiseDiscountPct: p.merchandiseDiscountPct,
+      badge: p.badge,
+      recommended: p.recommended,
+      perks: Array.isArray(p.perks) ? p.perks : [],
+    }));
+    res.json({ success: true, data: { plans } });
+  } catch (err) { next(err); }
+});
+
 publicRouter.get('/member-card/:token', (req, res) => {
   const profile = teacherMemberModel.publicCardProfile(req.params.token);
   if (!profile) {

@@ -10,7 +10,7 @@ const TicketMapSection = lazy(() => import('../components/ticket/TicketMapSectio
  * LandingPage - beranda publik "Nino Nina Eduventure". Putih penuh, tanpa animasi.
  *
  * Ringkas: judul merek -> 4 fitur utama -> wisata -> journey -> cara kerja ->
- * untuk siapa -> toko & member -> ajakan. Kalimat pendek dan sopan.
+ * untuk siapa -> toko -> member -> ajakan. Kalimat pendek dan sopan.
  * Hanya endpoint publik:
  *   GET /public/venues  wisata & peta
  *   GET /store/catalog  etalase toko
@@ -64,38 +64,34 @@ function rupiah(value) {
   return `Rp${Number(value || 0).toLocaleString('id-ID')}`;
 }
 
-const FALLBACK_ITEMS = [
-  { code: 'MRC-TAS-KIT', name: 'Tas Siaga Bencana Mini', category: 'Media Pembelajaran', price: 185000 },
-  { code: 'MRC-KARTU', name: 'Set Kartu & Poster Simulasi', category: 'Media Pembelajaran', price: 95000 },
-  { code: 'MRC-LANYARD', name: 'Lanyard & Pin Duta Siaga', category: 'Aksesoris', price: 65000 },
-  { code: 'MRC-ROMPI', name: 'Rompi Edukasi Siaga', category: 'Atribut', price: 150000 },
-];
-
 const FEATURES = [
-  { key: 'wisata', icon: 'map', title: 'Wisata edukasi', text: 'Pilih wisata dan pesan tiket untuk rombongan.', href: '#wisata', cta: 'Lihat wisata' },
-  { key: 'journey', icon: 'book', title: 'Eduventure Journey', text: 'Cap, badge, dan foto anak tersimpan rapi.', href: '/orang-tua', cta: 'Buka journey' },
-  { key: 'visit', icon: 'school', title: 'School Visit', text: 'Pemandu kami datang ke sekolah Anda.', href: '/school-visit', cta: 'Lihat program' },
-  { key: 'toko', icon: 'bag', title: 'Toko & member', text: 'Perlengkapan belajar dengan harga hemat.', href: '/toko', cta: 'Buka toko' },
+  { key: 'wisata', icon: 'map', title: 'Wisata edukasi', text: 'Cari tempat belajar yang seru, lalu pesan tiketnya dari sini.', href: '#wisata', cta: 'Lihat wisata' },
+  { key: 'journey', icon: 'book', title: 'Eduventure Journey', text: 'Cap, badge, dan foto kunjungan anak terkumpul di satu halaman.', href: '/orang-tua', cta: 'Buka journey' },
+  { key: 'visit', icon: 'school', title: 'School Visit', text: 'Belum sempat berwisata? Tim kami yang datang ke sekolah Anda.', href: '/school-visit', cta: 'Lihat program' },
+  { key: 'toko', icon: 'bag', title: 'Toko', text: 'Perlengkapan belajar pilihan, bisa dipesan kapan saja.', href: '/toko', cta: 'Buka toko' },
 ];
 
 const STEPS = [
-  { icon: 'ticket', title: 'Pesan tiket', text: 'Pilih wisata dan tanggalnya.' },
-  { icon: 'compass', title: 'Bertualang', text: 'Anak menjalankan misi yang seru.' },
-  { icon: 'book', title: 'Tersimpan', text: 'Cap dan foto masuk ke journey anak.' },
+  { icon: 'ticket', title: 'Pesan tiket', text: 'Pilih wisata, tanggal, dan jumlah peserta.' },
+  { icon: 'compass', title: 'Datang dan bertualang', text: 'Anak-anak menyelesaikan misi bersama pemandu.' },
+  { icon: 'book', title: 'Lihat hasilnya', text: 'Cap dan fotonya langsung masuk ke journey anak.' },
 ];
 
 const ROLES = [
-  { key: 'ortu', icon: 'heart', title: 'Orang tua', text: 'Lihat petualangan anak kapan saja.', href: '/orang-tua', cta: 'Masuk' },
-  { key: 'sekolah', icon: 'school', title: 'Sekolah', text: 'Daftarkan sekolah dan kelas Anda.', href: '/daftar/sekolah', cta: 'Daftar' },
-  { key: 'wisata', icon: 'map', title: 'Pengelola wisata', text: 'Kelola tiket dan kunjungan.', href: '/pengelola-wisata', cta: 'Masuk' },
-  { key: 'pengajar', icon: 'user', title: 'Guru', text: 'Pesan tiket untuk kelas Anda.', href: '/masuk', cta: 'Masuk' },
+  { key: 'ortu', icon: 'heart', title: 'Orang tua', text: 'Ikuti petualangan anak kapan pun Anda sempat.', href: '/orang-tua', cta: 'Masuk' },
+  { key: 'sekolah', icon: 'school', title: 'Sekolah', text: 'Daftarkan sekolah, lalu ajak kelas Anda berwisata.', href: '/daftar/sekolah', cta: 'Daftar' },
+  { key: 'wisata', icon: 'map', title: 'Pengelola wisata', text: 'Atur tiket, jadwal, dan rombongan yang datang.', href: '/pengelola-wisata', cta: 'Masuk' },
+  { key: 'pengajar', icon: 'user', title: 'Guru', text: 'Pesan tiket untuk kelas tanpa repot.', href: '/masuk', cta: 'Masuk' },
 ];
 
-const TIERS = [
-  { code: 'silver', name: 'Silver', price: 100000, months: 3, perks: ['Diskon toko 10%', 'Diskon pelatihan 15%'] },
-  { code: 'gold', name: 'Gold', price: 200000, months: 6, perks: ['Diskon toko 20%', 'Diskon pelatihan 30%'], featured: true },
-  { code: 'platinum', name: 'Platinum', price: 350000, months: 12, perks: ['Diskon toko 30%', 'Diskon pelatihan 50%'] },
-];
+/** Keuntungan tier: pakai isian admin, atau susun dari besar potongannya. */
+function tierPerks(plan) {
+  if (Array.isArray(plan.perks) && plan.perks.length) return plan.perks.slice(0, 4);
+  const list = [];
+  if (plan.merchandiseDiscountPct) list.push(`Potongan ${plan.merchandiseDiscountPct}% di toko`);
+  if (plan.trainingDiscountPct) list.push(`Potongan ${plan.trainingDiscountPct}% untuk pelatihan`);
+  return list;
+}
 
 /** Efek muncul saat masuk layar: satu observer untuk seluruh halaman. */
 function useReveal(rootRef) {
@@ -153,7 +149,9 @@ export default function LandingPage() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [venues, setVenues] = useState(null);
-  const [items, setItems] = useState(FALLBACK_ITEMS);
+  // Toko dan member mengikuti data yang diatur admin; null = masih dimuat.
+  const [items, setItems] = useState(null);
+  const [plans, setPlans] = useState(null);
   const mapNear = useNear(mapRef);
   useReveal(rootRef);
 
@@ -164,8 +162,11 @@ export default function LandingPage() {
       .then((data) => setVenues(Array.isArray(data.venues) ? data.venues : []))
       .catch(() => setVenues([]));
     api.storeCatalog(controller.signal)
-      .then((data) => { if (Array.isArray(data.items) && data.items.length) setItems(data.items); })
-      .catch(() => {});
+      .then((data) => setItems(Array.isArray(data.items) ? data.items : []))
+      .catch(() => setItems([]));
+    api.publicMemberPlans(controller.signal)
+      .then((data) => setPlans(Array.isArray(data.plans) ? data.plans : []))
+      .catch(() => setPlans([]));
     return () => controller.abort();
   }, []);
 
@@ -193,6 +194,7 @@ export default function LandingPage() {
             <a href="#eduventure-journey">Journey</a>
             <a href="/school-visit">School Visit</a>
             <a href="#toko">Toko</a>
+            <a href="#member">Member</a>
             <span className="nn-nav-mobile-cta">
               <a className="nn-btn is-ghost" href="/masuk">Masuk</a>
               <a className="nn-btn is-primary" href="/daftar/user">Daftar</a>
@@ -213,15 +215,9 @@ export default function LandingPage() {
         <section className="nn-hero">
           <div className="nn-wrap nn-hero-grid">
             <div className="nn-hero-copy">
-              <span className="nn-eyebrow">
-                <i /> Wisata edukasi untuk anak
-              </span>
               <h1 className="nn-h1">
                 Nino Nina <em>Eduventure</em>
               </h1>
-              <p className="nn-lead">
-                Belajar sambil bertualang, dengan cara yang seru dan aman.
-              </p>
               <div className="nn-hero-cta">
                 <a className="nn-btn is-primary is-lg" href="#wisata">Cari wisata <Icon name="arrow" size={18} /></a>
                 <a className="nn-btn is-soft is-lg" href="#fitur">Lihat fitur</a>
@@ -234,7 +230,7 @@ export default function LandingPage() {
         {/* ----------------------------------------------------------- FITUR */}
         <section className="nn-section nn-features-sec" id="fitur" aria-labelledby="judul-fitur">
           <div className="nn-wrap">
-            <SectionHead id="judul-fitur" kicker="Fitur" title="Semua dalam satu tempat" center />
+            <SectionHead id="judul-fitur" kicker="Fitur" title="Yang bisa Anda lakukan di sini" center />
             <div className="nn-features">
               {FEATURES.map((f, i) => (
                 <a key={f.key} href={f.href} className={`nn-feature is-${f.key} nn-reveal`} style={{ '--d': `${i * 80}ms` }}>
@@ -251,7 +247,7 @@ export default function LandingPage() {
         {/* ---------------------------------------------------------- WISATA */}
         <section className="nn-section nn-soft" id="wisata" aria-labelledby="judul-wisata">
           <div className="nn-wrap">
-            <SectionHead id="judul-wisata" kicker="Wisata" title="Pilih wisata di dekat Anda" />
+            <SectionHead id="judul-wisata" kicker="Wisata" title="Wisata edukasi di sekitar Anda" />
 
             {featured.length >= 3 ? (
               <div className="nn-venues">
@@ -295,9 +291,9 @@ export default function LandingPage() {
               />
               <ul className="nn-points">
                 {[
-                  ['lock', 'Cap terbuka saat berkunjung', 'Abu-abu dulu, berwarna setelah datang.'],
-                  ['star', 'Badge di setiap misi', 'Didapat setiap kali misi selesai.'],
-                  ['key', 'Satu kode untuk keluarga', 'Orang tua dan wali kelas bisa ikut melihat.'],
+                  ['lock', 'Cap terbuka saat berkunjung', 'Awalnya abu-abu, lalu berwarna setelah anak datang.'],
+                  ['star', 'Badge untuk setiap misi', 'Setiap misi yang selesai memberi satu badge baru.'],
+                  ['key', 'Satu kode untuk keluarga', 'Orang tua dan wali kelas bisa ikut melihat perkembangannya.'],
                 ].map(([icon, t, d], i) => (
                   <li key={t} className="nn-reveal" style={{ '--d': `${i * 70}ms` }}>
                     <span className="nn-point-icon"><Icon name={icon} size={18} /></span>
@@ -332,7 +328,7 @@ export default function LandingPage() {
         {/* ------------------------------------------------------- CARA KERJA */}
         <section className="nn-section nn-soft" aria-labelledby="judul-cara">
           <div className="nn-wrap">
-            <SectionHead id="judul-cara" kicker="Cara kerja" title="Tiga langkah mudah" center />
+            <SectionHead id="judul-cara" kicker="Cara kerja" title="Begini cara mulainya" center />
             <ol className="nn-steps">
               {STEPS.map((s, i) => (
                 <li key={s.title} className="nn-step nn-reveal" style={{ '--d': `${i * 120}ms` }}>
@@ -349,7 +345,7 @@ export default function LandingPage() {
         {/* ------------------------------------------------------- UNTUK SIAPA */}
         <section className="nn-section" id="untuk" aria-labelledby="judul-untuk">
           <div className="nn-wrap">
-            <SectionHead id="judul-untuk" kicker="Untuk siapa" title="Untuk keluarga, sekolah, dan wisata" />
+            <SectionHead id="judul-untuk" kicker="Untuk siapa" title="Pilih sesuai peran Anda" />
             <div className="nn-roles">
               {ROLES.map((r, i) => (
                 <a key={r.key} href={r.href} className={`nn-role is-${r.key} nn-reveal`} style={{ '--d': `${i * 80}ms` }}>
@@ -363,49 +359,77 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* ---------------------------------------------------- TOKO & MEMBER */}
+        {/* ------------------------------------------------------------ TOKO */}
         <section className="nn-section nn-soft" id="toko" aria-labelledby="judul-toko">
           <div className="nn-wrap">
             <div className="nn-row-head">
-              <SectionHead id="judul-toko" kicker="Toko & member" title="Perlengkapan belajar, lebih hemat" />
+              <SectionHead id="judul-toko" kicker="Toko" title="Perlengkapan belajar untuk dibawa pulang" />
               <a className="nn-btn is-ghost nn-reveal" href="/toko">Buka toko <Icon name="arrow" size={16} /></a>
             </div>
-            <div className="nn-products">
-              {items.slice(0, 4).map((item, i) => (
-                <a key={item.code || item.id} className="nn-product nn-reveal" style={{ '--d': `${i * 70}ms` }} href="/toko">
-                  <span className="nn-product-img">
-                    {item.imageUrl ? <img src={item.imageUrl} alt="" loading="lazy" decoding="async" /> : <Icon name="bag" size={34} />}
-                  </span>
-                  <small>{item.category}</small>
-                  <strong>{item.name}</strong>
-                  <b>{rupiah(item.price)}</b>
-                </a>
-              ))}
-            </div>
-            <div className="nn-tiers">
-              {TIERS.map((t, i) => (
-                <article key={t.code} className={`nn-tier is-${t.code} ${t.featured ? 'is-featured' : ''} nn-reveal`} style={{ '--d': `${i * 90}ms` }}>
-                  <header>
-                    <h3>{t.name}</h3>
-                    {t.featured ? <span>Favorit</span> : null}
-                  </header>
-                  <div className="nn-tier-price">{rupiah(t.price)}<small> / {t.months} bulan</small></div>
-                  <ul>
-                    {t.perks.map((p) => <li key={p}><Icon name="check" size={16} /> {p}</li>)}
-                  </ul>
-                </article>
-              ))}
-            </div>
+            {items === null ? (
+              <p className="nn-empty">Memuat produk...</p>
+            ) : items.length ? (
+              <div className="nn-products">
+                {items.slice(0, 4).map((item, i) => (
+                  <a key={item.code || item.id} className="nn-product nn-reveal" style={{ '--d': `${i * 70}ms` }} href="/toko">
+                    <span className="nn-product-img">
+                      {item.imageUrl ? <img src={item.imageUrl} alt="" loading="lazy" decoding="async" /> : <Icon name="bag" size={34} />}
+                    </span>
+                    {item.category ? <small>{item.category}</small> : null}
+                    <strong>{item.name}</strong>
+                    <b>{rupiah(item.price)}</b>
+                  </a>
+                ))}
+              </div>
+            ) : (
+              <p className="nn-empty">Produk baru sedang kami siapkan. Mampir lagi nanti, ya.</p>
+            )}
           </div>
         </section>
+
+        {/* ---------------------------------------------------------- MEMBER */}
+        {plans === null || plans.length ? (
+          <section className="nn-section" id="member" aria-labelledby="judul-member">
+            <div className="nn-wrap">
+              <div className="nn-row-head">
+                <SectionHead
+                  id="judul-member"
+                  kicker="Member"
+                  title="Lebih hemat kalau Anda member"
+                  sub="Belanja di toko dan ikut pelatihan dengan harga khusus. Pilih lama keanggotaan yang paling pas."
+                />
+                <a className="nn-btn is-ghost nn-reveal" href="/member">Lihat member <Icon name="arrow" size={16} /></a>
+              </div>
+              {plans === null ? (
+                <p className="nn-empty">Memuat paket member...</p>
+              ) : (
+                <div className={`nn-tiers is-${Math.min(plans.length, 4)}`}>
+                  {plans.map((t, i) => (
+                    <a key={t.code} href="/member" className={`nn-tier is-${t.code} ${t.recommended ? 'is-featured' : ''} nn-reveal`} style={{ '--d': `${i * 90}ms` }}>
+                      <header>
+                        <h3>{t.name}</h3>
+                        {t.recommended ? <span>{t.badge || 'Favorit'}</span> : null}
+                      </header>
+                      {t.tagline ? <p className="nn-tier-tag">{t.tagline}</p> : null}
+                      <div className="nn-tier-price">{rupiah(t.price)}<small> / {t.durationMonths} bulan</small></div>
+                      <ul>
+                        {tierPerks(t).map((p) => <li key={p}><Icon name="check" size={16} /> {p}</li>)}
+                      </ul>
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
+        ) : null}
 
         {/* -------------------------------------------------------------- CTA */}
         <section className="nn-section nn-final">
           <div className="nn-wrap">
             <div className="nn-cta nn-reveal">
               <div>
-                <h2>Siap memulai petualangan?</h2>
-                <p>Daftar gratis, lalu pilih wisata pertama.</p>
+                <h2>Yuk, mulai petualangan pertama</h2>
+                <p>Daftarnya gratis. Setelah itu tinggal pilih wisata dan tanggalnya.</p>
               </div>
               <div className="nn-cta-actions">
                 <a className="nn-btn is-primary is-lg" href="/orang-tua">Daftarkan anak</a>
@@ -429,6 +453,7 @@ export default function LandingPage() {
                 <li><a href="#wisata">Wisata edukasi</a></li>
                 <li><a href="/school-visit">School Visit</a></li>
                 <li><a href="/toko">Toko</a></li>
+                <li><a href="/member">Member</a></li>
               </ul>
             </div>
             <div>
