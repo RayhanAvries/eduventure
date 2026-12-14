@@ -241,11 +241,20 @@ class FacilitatorJobsModel {
 
     const trainingIdRaw = parseInt(data.trainingId ?? data.training_id, 10) || null;
     let training = trainingIdRaw ? teacherTraining.findRowByTeacher(teacher.id, trainingIdRaw) : null;
-    if (!training && row.course_type === 'school_visit') training = teacherTraining.enroll(teacher, { course_type: 'school_visit' });
+    // Pelatihan per program: kode dipakai untuk satu program (dari kode itu sendiri atau pilihan fasilitator).
+    const packageId = parseInt(data.packageId ?? data.package_id, 10) || row.package_id || null;
+    if (!training && row.course_type === 'school_visit') {
+      if (!packageId) throw httpError('Pilih program School Visit dulu, lalu masukkan kode di halaman programnya.');
+      training = teacherTraining.enroll(teacher, { course_type: 'school_visit', package_id: packageId });
+    }
     if (!training) {
       const venueId = parseInt(data.venueId ?? data.venue_id, 10) || row.venue_id || null;
       if (!venueId) throw httpError('Kode ini berlaku di semua wisata. Pilih wisatanya dulu, lalu masukkan kode di halaman kelas.');
-      training = teacherTraining.enroll(teacher, { venue_id: venueId });
+      if (!packageId) throw httpError('Pilih program dulu, lalu masukkan kode di halaman programnya.');
+      training = teacherTraining.enroll(teacher, { venue_id: venueId, package_id: packageId });
+    }
+    if (row.package_id && training.course_type !== 'school_visit' && Number(row.package_id) !== Number(training.package_id)) {
+      throw httpError(`Kode ini khusus ${shaped.scopeLabel}.`, 409);
     }
     if (row.course_type === 'school_visit' && training.course_type !== 'school_visit') {
       throw httpError('Kode ini khusus School Visit.', 409);
@@ -320,8 +329,13 @@ class FacilitatorJobsModel {
     });
   }
 
-  hasSvCert(certRows) {
-    return certRows.some((r) => r.course_type === 'school_visit');
+  /**
+   * Sertifikat School Visit. Sertifikat per program hanya cocok untuk program itu;
+   * sertifikat lama tanpa program berlaku untuk semua program School Visit.
+   */
+  hasSvCert(certRows, programId = null) {
+    return certRows.some((r) => r.course_type === 'school_visit'
+      && (!r.package_id || !programId || Number(r.package_id) === Number(programId)));
   }
 
   openTicketRows() {
@@ -350,7 +364,7 @@ class FacilitatorJobsModel {
     const ph = SV_PAYMENT_OK.map(() => '?').join(',');
     return this.db.prepare(`
       SELECT v.id, v.school_name, v.city, v.school_address, v.status, v.preferred_date, v.preferred_time,
-             v.scheduled_date, v.scheduled_time, v.participants, p.title AS program_title
+             v.scheduled_date, v.scheduled_time, v.participants, v.program_id, p.title AS program_title
       FROM portal_school_visits v
       LEFT JOIN portal_school_visit_programs p ON p.id = v.program_id
       WHERE v.assigned_teacher_id IS NULL
@@ -390,6 +404,7 @@ class FacilitatorJobsModel {
       date: v.scheduled_date || v.preferred_date || '',
       time: v.scheduled_time || v.preferred_time || '',
       participants: v.participants || 0,
+      programId: v.program_id || null,
     };
   }
 
@@ -408,7 +423,8 @@ class FacilitatorJobsModel {
     const tickets = this.openTicketRows().filter((t) => this.ticketMatches(certRows, t))
       .map((t) => ({ venueId: t.venue_id, job: this.shapeTicketJob(t) }))
       .filter((x) => allowed(x.job, x.venueId)).map((x) => x.job);
-    const visits = (this.hasSvCert(certRows) ? this.openVisitRows().map((v) => this.shapeVisitJob(v)) : []).filter((j) => allowed(j));
+    const visits = this.openVisitRows().map((v) => this.shapeVisitJob(v))
+      .filter((j) => this.hasSvCert(certRows, j.programId) && allowed(j));
     const declined = this.declinedKeys(teacherId);
     return [...tickets, ...visits]
       .map((job) => ({ ...job, declinedBefore: declined.has(job.key) }))
@@ -442,7 +458,7 @@ class FacilitatorJobsModel {
     const ph = SV_PAYMENT_OK.map(() => '?').join(',');
     const visits = this.db.prepare(`
       SELECT v.id, v.school_name, v.city, v.preferred_date, v.preferred_time, v.scheduled_date, v.scheduled_time,
-             v.participants, p.title AS program_title, f.name AS lead_name
+             v.participants, v.program_id, p.title AS program_title, f.name AS lead_name
       FROM portal_school_visits v
       LEFT JOIN portal_school_visit_programs p ON p.id = v.program_id
       LEFT JOIN portal_teachers f ON f.id = v.assigned_teacher_id
@@ -450,7 +466,7 @@ class FacilitatorJobsModel {
         AND v.status = 'approved' AND v.payment_status IN (${ph})
         AND COALESCE(v.scheduled_date, v.preferred_date) >= ?
     `).all(teacherId, ...SV_PAYMENT_OK, today).map((v) => ({ ...this.shapeVisitJob(v), leadName: v.lead_name || '' }));
-    return [...tickets, ...(this.hasSvCert(certRows) ? visits : [])]
+    return [...tickets, ...visits.filter((j) => this.hasSvCert(certRows, j.programId))]
       .filter((j) => !mine.has(j.key))
       .filter((j) => !limits.refusal(teacherId, { sourceType: j.sourceType, sourceId: j.sourceId, venueId: j.venueId, date: j.date }))
       .sort((a, b) => String(a.date).localeCompare(String(b.date)));
@@ -615,7 +631,7 @@ class FacilitatorJobsModel {
 
     const visits = this.db.prepare(`
       SELECT v.id, v.school_name, v.city, v.school_address, v.status, v.preferred_date, v.preferred_time,
-             v.scheduled_date, v.scheduled_time, v.participants, v.assigned_teacher_id, p.title AS program_title
+             v.scheduled_date, v.scheduled_time, v.participants, v.assigned_teacher_id, v.program_id, p.title AS program_title
       FROM portal_school_visits v
       LEFT JOIN portal_school_visit_programs p ON p.id = v.program_id
       WHERE v.status IN ('submitted', 'approved')
@@ -682,7 +698,7 @@ class FacilitatorJobsModel {
         .map((f) => {
           const certs = certByTeacher.get(f.id) || [];
           const fits = job.sourceType === 'school_visit'
-            ? this.hasSvCert(certs)
+            ? this.hasSvCert(certs, job.programId)
             : this.ticketMatches(certs, { venue_id: job.venueId, package_id: job.packageId });
           const busyKey = busy.get(f.id) && busy.get(f.id).get(day);
           const limit = limits.refusal(f.id, { sourceType: job.sourceType, sourceId: job.sourceId, venueId: job.venueId, date: day });
@@ -755,6 +771,9 @@ class FacilitatorJobsModel {
     const board = this.adminBoard({});
     const job = board.jobs.find((j) => j.sourceType === sourceType && j.sourceId === id);
     if (!job) throw httpError('Kunjungan tidak ditemukan atau belum lunas.', 404);
+    if (sourceType === 'school_visit' && !this.hasSvCert(this.certifiedRows(tid), job.programId)) {
+      throw httpError('Fasilitator ini belum bersertifikat untuk program School Visit ini.', 409);
+    }
     const refused = limits.refusal(tid, { sourceType, sourceId: id, venueId: job.venueId, date: job.date });
     if (refused) throw httpError(`${refused}. Ubah di menu Batas Fasilitator.`, 409);
     const ts = nowIso();

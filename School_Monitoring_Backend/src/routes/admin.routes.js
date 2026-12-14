@@ -30,6 +30,14 @@ router.delete('/bank-accounts/:code', controller.deleteBankAccount);
 
 router.get('/accounts', controller.listAccounts);
 router.get('/venues', controller.listVenues);
+// Admin menambah, menghapus wisata, dan mengatur akun pengelolanya (bisa lebih dari satu).
+const adminVenue = require('../controllers/admin-venue.controller');
+router.post('/venues', adminVenue.createVenue);
+router.delete('/venues/:venueId', adminVenue.deleteVenue);
+router.get('/venues/:venueId/accounts', adminVenue.listAccounts);
+router.post('/venues/:venueId/accounts', adminVenue.createAccount);
+router.put('/venues/:venueId/accounts/:id', adminVenue.updateAccount);
+router.delete('/venues/:venueId/accounts/:id', adminVenue.deleteAccount);
 router.get('/whatsapp-admin', controller.getAdminWhatsapp);
 router.put('/whatsapp-admin', controller.saveAdminWhatsapp);
 // Setoran ke pengelola wisata (uang tiket masuk ke rekening Kidversa)

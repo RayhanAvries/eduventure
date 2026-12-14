@@ -42,6 +42,8 @@
 .so-avatar { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--purple); color: #fff; font-weight: 800; text-transform: uppercase; }
 .so-text { display: grid; flex: 1; min-width: 0; }
 .so-text strong { font-size: 15px; }
+.so-subtitle { margin: 16px 0 0; font-size: 15px; font-weight: 700; color: var(--ink); }
+.so-tag { flex: none; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--purple-line); background: var(--purple-soft); color: var(--purple); font-size: 13px; font-weight: 700; white-space: nowrap; }
 .so-text small { color: var(--ink-3, #6b6480); font-size: 13px; overflow-wrap: anywhere; }
 
 /* ------------------------------------------------------- Paket Sekolah */
@@ -192,7 +194,22 @@
 .avw-list-main small, .avw-list-money small { font-size: 13px; color: var(--ink-3, #6b6480); }
 .avw-list-money { display: grid; text-align: right; }
 .avw-list-money strong { font-size: 15px; color: var(--purple); white-space: nowrap; }
-.avw-list-actions { grid-column: 1 / -1; display: flex; gap: 8px; }
+.avw-list-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+.avw-add-row { display: flex; justify-content: flex-end; }
+.avw-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 10px; }
+.avw-form-sub { margin: 16px 0 0; font-size: 15px; font-weight: 700; color: var(--ink); }
+.avw-form .vm-form-actions { margin-top: 14px; }
+.avw-accounts { grid-column: 1 / -1; display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.avw-accounts-title { font-size: 15px; }
+.avw-accounts-hint { font-size: 13px; color: var(--ink-3, #6b6480); }
+.avw-acc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.avw-list .avw-acc-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-radius: 12px; }
+.avw-list .avw-acc-list li.is-off { opacity: .65; }
+.avw-acc-text { display: grid; min-width: 0; }
+.avw-acc-text strong { font-size: 15px; }
+.avw-acc-text small { font-size: 13px; color: var(--ink-3, #6b6480); overflow-wrap: anywhere; }
+.avw-acc-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.avw-acc-add { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; align-items: center; }
 
 /* ------------------------------------------------------- Laporan uang & setoran */
 .po-hero { background: linear-gradient(160deg, var(--purple-soft), #fff 70%); }

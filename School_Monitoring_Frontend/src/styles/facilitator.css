@@ -1690,3 +1690,28 @@ ul.cl-outline li { padding-left: 12px; }
 .fk-rubric summary { cursor: pointer; font-weight: 700; color: var(--purple, #4e1d69); }
 .fk-rubric ol { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
 .fk-rubric b { display: inline-grid; place-items: center; min-width: 22px; height: 22px; margin-right: 6px; border-radius: 6px; background: var(--purple-soft, #f5eefb); color: var(--purple, #4e1d69); font-size: 12px; }
+
+/* Pelatihan per program: satu baris per program, harga, status, tombol. */
+.tp-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.tp-item { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.tp-main { display: grid; gap: 2px; flex: 1 1 180px; min-width: 0; }
+.tp-main strong { font-size: 15px; color: var(--ink); }
+.tp-price { font-size: 15px; font-weight: 800; color: var(--purple, #4e1d69); }
+.tp-price s { margin-right: 6px; font-weight: 400; color: var(--muted, #6b6480); }
+.tp-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tp-legacy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 14px; }
+.tp-legacy > span:first-child { flex: 1 1 auto; }
+
+/* Admin: harga pelatihan per program & pilihan kelas. */
+.ts-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.ts-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.ts-name { flex: 1 1 160px; min-width: 0; font-size: 15px; font-weight: 700; color: var(--ink); }
+.ts-input { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted, #6b6480); }
+.ts-input .input { width: 140px; }
+.ts-ok { color: #1d7a46; font-size: 13px; }
+.ts-err { color: var(--danger, #b42318); font-size: 13px; flex-basis: 100%; }
+.ts-hint { font-size: 13px; color: var(--muted, #6b6480); }
+.ts-modes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.ts-mode { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
+.ts-mode.is-on { border-color: var(--purple); background: var(--purple-soft, #f5eefb); color: var(--purple); }
+.ts-mode input { accent-color: var(--purple); }

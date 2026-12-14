@@ -984,8 +984,9 @@ export default function TeacherTrainingAdminPanel({ adminKey, mode = 'trainings'
     const pay = row.payment;
     const prog = row.progress || {};
     const pct = prog.requiredTotal ? Math.round((prog.requiredCompleted / prog.requiredTotal) * 100) : 0;
-    const programName = row.course && row.course.venueId ? row.course.packageName : 'Pelatihan umum';
-    const courseLabel = row.course && row.course.venueId
+    const isSvRow = row.courseType === 'school_visit';
+    const programName = row.course && (row.course.venueId || isSvRow) ? row.course.packageName : 'Pelatihan umum';
+    const courseLabel = row.course && (row.course.venueId || isSvRow)
       ? `${row.course.venueName} · ${row.course.packageName}`
       : 'Pelatihan Umum';
     return (

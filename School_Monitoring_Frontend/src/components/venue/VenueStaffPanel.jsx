@@ -10,18 +10,22 @@ import api from '../../api/client.js';
  * mengaktifkan kembali aksesnya, tetapi tidak membuat akun baru.
  */
 /**
- * Petugas Scan: akun User (guru, fasilitator, atau akun lain) yang dipercaya
- * pemilik wisata untuk scan QR tiket di halaman /scan. Cukup email akunnya.
+ * Petugas Scan untuk halaman /scan:
+ *   - fasilitator bersertifikat aktif di wisata ini otomatis boleh scan;
+ *   - akun User lain bisa ditambahkan pemilik lewat email.
  * Petugas scan hanya mencatat kehadiran, tidak menilai dan tidak memberi badge.
  */
 function ScanOfficersCard({ notify }) {
   const [officers, setOfficers] = useState([]);
+  const [facilitators, setFacilitators] = useState([]);
   const [email, setEmail] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    api.venueScanOfficers().then((d) => setOfficers(d.officers || [])).catch((err) => setError(err.message));
+    api.venueScanOfficers()
+      .then((d) => { setOfficers(d.officers || []); setFacilitators(d.facilitators || []); })
+      .catch((err) => setError(err.message));
   }, []);
 
   async function add(event) {
@@ -59,9 +63,25 @@ function ScanOfficersCard({ notify }) {
     <section className="card">
       <h2 className="card-title">Petugas Scan</h2>
       <p className="card-desc">
-        Orang yang Anda percaya untuk scan QR tiket di pintu masuk. Bisa guru, fasilitator, atau siapa saja
-        yang punya akun User. Mereka membuka menu <strong>Scan Tiket</strong> di akunnya.
+        Fasilitator yang sudah tersertifikasi di wisata ini otomatis bisa scan QR tiket lewat menu{' '}
+        <strong>Scan Tiket</strong> di akunnya. Anda tidak perlu mendaftarkan emailnya.
       </p>
+      <h3 className="so-subtitle">Fasilitator bersertifikat</h3>
+      {facilitators.length === 0 ? (
+        <div className="vm-empty">Belum ada fasilitator dengan sertifikat aktif di wisata ini.</div>
+      ) : (
+        <ul className="so-list">
+          {facilitators.map((f) => (
+            <li key={`f-${f.teacherId}`}>
+              <span className="so-avatar" aria-hidden="true">{String(f.name || '?').trim()[0]}</span>
+              <span className="so-text"><strong>{f.name}</strong><small>{f.email}</small></span>
+              <span className="so-tag">Otomatis</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <h3 className="so-subtitle">Petugas tambahan</h3>
+      <p className="card-desc">Untuk orang lain di luar fasilitator, tambahkan email akun User-nya.</p>
       <form className="so-add" onSubmit={add}>
         <label className="label" htmlFor="so-email">Email akun petugas</label>
         <div className="so-add-row">
@@ -71,7 +91,7 @@ function ScanOfficersCard({ notify }) {
       </form>
       {error ? <div className="alert alert-error">{error}</div> : null}
       {officers.length === 0 ? (
-        <div className="vm-empty">Belum ada petugas scan. Saat ini hanya Anda yang bisa scan.</div>
+        <div className="vm-empty">Belum ada petugas tambahan.</div>
       ) : (
         <ul className="so-list">
           {officers.map((o) => (

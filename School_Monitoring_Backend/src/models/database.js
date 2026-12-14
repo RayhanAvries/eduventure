@@ -2475,6 +2475,8 @@ function getDatabase(dbPath = config.dbPath) {
   });
   // Pelatihan School Visit: kelas tersendiri di luar tempat wisata (course_type = 'school_visit').
   addMissing('portal_teacher_trainings', { course_type: 'TEXT' });
+  // Biaya pelatihan fasilitator per program School Visit (kosong = biaya umum School Visit).
+  addMissing('portal_school_visit_programs', { training_fee: 'INTEGER' });
   addMissing('portal_training_modules', { course_type: 'TEXT' });
   // Photobooth v2: kode sesi per kunjungan & nama anak pada tiap foto.
   instance.exec(`

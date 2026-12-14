@@ -440,6 +440,8 @@ const api = {
 
   adminUpdateVenueTraining: (adminKey, venueId, body) =>
     request(`/admin/training-venues/${venueId}`, { method: 'PUT', body, headers: { 'x-admin-key': adminKey } }),
+  adminUpdateCourseFee: (adminKey, venueId, packageId, trainingFee) =>
+    request(`/admin/training-courses/${venueId}/${packageId}/fee`, { method: 'PUT', body: { trainingFee }, headers: { 'x-admin-key': adminKey } }),
 
   adminUpdateTrainingCourseFee: (key, venueId, packageId, trainingFee) =>
     request(`/admin/training-courses/${venueId}/${packageId}/fee`, { method: 'PUT', body: { trainingFee }, headers: { 'x-admin-key': key } }),
@@ -885,6 +887,12 @@ const api = {
   adminCreateVenuePayout: (key, venueId, payload) => request(`/admin/venues/${venueId}/payouts`, { method: 'POST', body: payload, headers: { 'x-admin-key': key } }),
   adminDeleteVenuePayout: (key, id) => request(`/admin/venue-payouts/${id}`, { method: 'DELETE', headers: { 'x-admin-key': key } }),
   adminSaveVenuePayoutSettings: (key, venueId, payload) => request(`/admin/venues/${venueId}/payout-settings`, { method: 'PUT', body: payload, headers: { 'x-admin-key': key } }),
+  adminCreateVenue: (key, payload) => request('/admin/venues', { method: 'POST', body: payload, headers: { 'x-admin-key': key } }),
+  adminDeleteVenue: (key, venueId) => request(`/admin/venues/${venueId}`, { method: 'DELETE', headers: { 'x-admin-key': key } }),
+  adminVenueAccounts: (key, venueId) => request(`/admin/venues/${venueId}/accounts`, { headers: { 'x-admin-key': key } }),
+  adminCreateVenueAccount: (key, venueId, payload) => request(`/admin/venues/${venueId}/accounts`, { method: 'POST', body: payload, headers: { 'x-admin-key': key } }),
+  adminUpdateVenueAccount: (key, venueId, id, payload) => request(`/admin/venues/${venueId}/accounts/${id}`, { method: 'PUT', body: payload, headers: { 'x-admin-key': key } }),
+  adminDeleteVenueAccount: (key, venueId, id) => request(`/admin/venues/${venueId}/accounts/${id}`, { method: 'DELETE', headers: { 'x-admin-key': key } }),
   venueAddScanOfficer: (email) => request('/venue/scan-officers', { method: 'POST', body: { email } }),
   venueRemoveScanOfficer: (id) => request(`/venue/scan-officers/${encodeURIComponent(id)}`, { method: 'DELETE' }),
   venueTickets: (signal) => request('/venue/tickets', { signal }),

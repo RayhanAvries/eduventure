@@ -935,6 +935,36 @@ class VenueModel {
     return this.findVenueById(venueId);
   }
 
+  /**
+   * Hapus wisata beserta datanya (oleh Admin Kidversa). Tabel dengan FK ikut
+   * terhapus lewat ON DELETE CASCADE; tabel tanpa FK dibersihkan di sini.
+   * Berita acara honor fasilitator (BAP) disimpan sebagai arsip keuangan.
+   */
+  deleteVenue(id) {
+    const venue = this.findVenueById(id);
+    if (!venue) return false;
+    const has = (table, col) => Boolean(this.db.prepare(`SELECT 1 FROM pragma_table_info('${table}') WHERE name = ?`).get(col));
+    const run = this.db.transaction(() => {
+      [
+        'portal_training_modules',
+        'portal_parent_orders',
+        'venue_management_vouchers',
+        'portal_facilitator_calls',
+        'portal_ticket_scan_logs',
+        'portal_facilitator_codes',
+        'portal_teacher_trainings',
+      ].forEach((table) => {
+        if (has(table, 'venue_id')) this.db.prepare(`DELETE FROM ${table} WHERE venue_id = ?`).run(venue.id);
+      });
+      ['portal_teacher_trainings', 'portal_facilitators'].forEach((table) => {
+        if (has(table, 'preferred_venue_id')) this.db.prepare(`UPDATE ${table} SET preferred_venue_id = NULL WHERE preferred_venue_id = ?`).run(venue.id);
+      });
+      this.db.prepare('DELETE FROM portal_venues WHERE id = ?').run(venue.id);
+    });
+    run();
+    return true;
+  }
+
   // ======================================================================
   // PENGELOLA / GURU PENDAMPING (role internal 'fasilitator')
   // ======================================================================

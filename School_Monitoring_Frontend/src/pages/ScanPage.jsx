@@ -81,8 +81,8 @@ export default function ScanPage() {
           <section className="card">
             <h2 className="card-title">Anda belum ditugaskan scan</h2>
             <p className="card-desc">
-              Minta pengelola wisata menambahkan email akun Anda di menu <strong>Tim &amp; Petugas Scan</strong>.
-              Setelah ditambahkan, buka halaman ini lagi.
+              Fasilitator otomatis bisa scan di wisata tempat sertifikatnya masih aktif. Jika bukan fasilitator,
+              minta pengelola wisata menambahkan email akun Anda di menu <strong>Tim &amp; Petugas Scan</strong>.
             </p>
           </section>
         ) : null}

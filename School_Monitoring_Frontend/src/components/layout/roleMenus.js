@@ -104,7 +104,7 @@ export function facilitatorGroups() {
       label: 'Persiapan & arsip',
       icon: 'book',
       items: [
-        link('fas-program', 'Pelatihan per Wisata', 'book', '/fasilitator/program', p.startsWith('/fasilitator/program') || p.startsWith('/fasilitator/pelatihan') || p.startsWith('/pelatihan'), { bottom: true, short: 'Pelatihan' }),
+        link('fas-program', 'Pelatihan', 'book', '/fasilitator/program', p.startsWith('/fasilitator/program') || p.startsWith('/fasilitator/pelatihan') || p.startsWith('/pelatihan'), { bottom: true, short: 'Pelatihan' }),
         link('fas-riwayat', 'Riwayat Tugas', 'history', '/fasilitator/riwayat', p.startsWith('/fasilitator/riwayat') || p.startsWith('/fasilitator/bap')),
       ],
     },

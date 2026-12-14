@@ -671,6 +671,7 @@ class TeacherTrainingModel {
           description: p.description || '',
           trainingFee: fee.baseFee,
           feePreview: fee,
+          feeSet: baseOverride !== null,
           moduleCount: mods.length,
           specificModuleCount: mods.filter((m) => Number(m.venueId) === Number(v.id)).length,
           enrollmentId: enrolledRow ? enrolledRow.id : null,
@@ -691,8 +692,10 @@ class TeacherTrainingModel {
         latitude: Number.isFinite(Number(v.latitude)) && v.latitude !== null ? Number(v.latitude) : null,
         longitude: Number.isFinite(Number(v.longitude)) && v.longitude !== null ? Number(v.longitude) : null,
         programs,
-        // Satu wisata = satu pendaftaran & satu pembayaran yang mencakup semua program di atas.
+        // Pendaftaran lama tingkat wisata (tanpa program) tetap dibaca di sini.
         ...this.venueCourse(teacher, v.id, byPair, allModules),
+        // Biaya per program: dianggap siap bila setiap program sudah punya biaya pelatihan.
+        venueFeeSet: programs.length > 0 && programs.every((p) => p.feeSet),
       };
     });
   }
@@ -800,19 +803,59 @@ class TeacherTrainingModel {
 
   feeForRow(teacher, row) {
     if (row.course_type !== SV) return this.computeCourseFee(teacher, row.venue_id, row.package_id);
-    return this.computeCourseFee(teacher, null, null, validity.svSettings(this.db).trainingFee ?? null);
+    return this.computeCourseFee(teacher, null, null, this.svBaseFee(row.package_id));
+  }
+
+  /** Program School Visit (aktif) untuk pelatihan per program. */
+  svProgram(id) {
+    return this.db.prepare("SELECT * FROM portal_school_visit_programs WHERE id = ? AND status = 'active'").get(id) || null;
+  }
+
+  /** Biaya dasar pelatihan School Visit: biaya program > biaya umum School Visit > tarif umum. */
+  svBaseFee(programId = null) {
+    if (programId) {
+      const p = this.db.prepare('SELECT training_fee FROM portal_school_visit_programs WHERE id = ?').get(programId);
+      if (p && p.training_fee !== null && p.training_fee !== undefined) return Number(p.training_fee);
+    }
+    return validity.svSettings(this.db).trainingFee ?? null;
+  }
+
+  /** Program School Visit beserta biaya & status pendaftaran fasilitator ini. */
+  svPrograms(teacher = null) {
+    const rows = teacher ? this.listRowsByTeacher(teacher.id).filter((r) => r.course_type === SV) : [];
+    return this.db.prepare("SELECT * FROM portal_school_visit_programs WHERE status = 'active' ORDER BY order_num, id").all().map((p) => {
+      const fee = this.computeCourseFee(teacher, null, null, this.svBaseFee(p.id));
+      const row = rows.find((r) => Number(r.package_id) === Number(p.id)) || null;
+      return {
+        packageId: p.id,
+        code: p.code,
+        name: p.title,
+        description: p.description || '',
+        trainingFee: fee.baseFee,
+        feeSet: p.training_fee !== null && p.training_fee !== undefined,
+        feePreview: fee,
+        enrollmentId: row ? row.id : null,
+        enrollmentStatus: row ? row.status : 'none',
+        paymentStatus: row ? row.payment_status : null,
+        isCertified: validity.isCertActive(this.db, row),
+        certificateNumber: row ? (row.certificate_number || null) : null,
+      };
+    });
   }
 
   /** Ringkasan kelas School Visit untuk katalog fasilitator & Admin. */
   svCourse(teacher = null) {
-    const row = teacher ? this.findRowByCourse(teacher.id, null, null, SV) : null;
+    const svRows = teacher ? this.listRowsByTeacher(teacher.id).filter((r) => r.course_type === SV) : [];
+    const row = svRows.find((r) => validity.isCertActive(this.db, r)) || svRows[0] || null;
     const mods = this.listModules({ activeOnly: true, courseType: SV });
     const fee = this.feeForRow(teacher, { course_type: SV });
+    const programs = this.svPrograms(teacher);
     return {
       ...this.svTraining(),
       feePreview: fee,
       trainingFee: fee.baseFee,
-      venueFeeSet: (validity.svSettings(this.db).trainingFee ?? null) !== null,
+      programs,
+      venueFeeSet: programs.length > 0 && programs.every((p) => p.feeSet),
       moduleCount: mods.length,
       specificModuleCount: mods.filter((m) => m.courseType === SV).length,
       quizCount: mods.reduce((n, m) => n + (m.quizQuestions || []).length, 0),
@@ -824,7 +867,7 @@ class TeacherTrainingModel {
   }
 
   isSvCertified(teacherId) {
-    return validity.isCertActive(this.db, this.findRowByCourse(teacherId, null, null, SV));
+    return this.listRowsByTeacher(teacherId).some((r) => r.course_type === SV && validity.isCertActive(this.db, r));
   }
 
   /**
@@ -857,6 +900,13 @@ class TeacherTrainingModel {
   }
 
   updateCourseFee(venueId, packageId, trainingFee) {
+    if (String(venueId) === 'sv') {
+      const program = this.db.prepare('SELECT id FROM portal_school_visit_programs WHERE id = ?').get(parseInt(packageId, 10));
+      if (!program) throw httpError('Program School Visit tidak ditemukan.', 404);
+      const val = trainingFee === null || trainingFee === '' || trainingFee === undefined ? null : Math.max(0, parseInt(trainingFee, 10) || 0);
+      this.db.prepare('UPDATE portal_school_visit_programs SET training_fee = ?, updated_at = ? WHERE id = ?').run(val, nowIso(), program.id);
+      return { venueId: 'sv', packageId: program.id, trainingFee: val };
+    }
     if (!packageId || Number(packageId) === 0) {
       const venue = venueModel.findVenueById(parseInt(venueId, 10));
       if (!venue) throw httpError('Tempat wisata tidak ditemukan.', 404);
@@ -1092,10 +1142,15 @@ class TeacherTrainingModel {
       venueId: row.venue_id || null,
       packageId: row.package_id || null,
       courseType: row.course_type === SV ? SV : 'venue',
-      course: row.course_type === SV ? {
-        venueId: null, venueCode: null, venueName: 'School Visit Kidversa',
-        packageId: null, packageCode: null, packageName: 'Sertifikat School Visit',
-      } : {
+      course: row.course_type === SV ? (() => {
+        const prog = row.package_id ? this.db.prepare('SELECT code, title FROM portal_school_visit_programs WHERE id = ?').get(row.package_id) : null;
+        return {
+          venueId: null, venueCode: null, venueName: 'School Visit Kidversa',
+          packageId: row.package_id || null,
+          packageCode: prog ? prog.code : null,
+          packageName: prog ? prog.title : 'Semua program School Visit',
+        };
+      })() : {
         venueId: row.venue_id || null,
         venueCode: courseVenue ? courseVenue.code : null,
         venueName: courseVenue ? courseVenue.name : 'Semua Wisata (Umum)',
@@ -1314,13 +1369,17 @@ class TeacherTrainingModel {
     const packageIdRaw = data.packageId ?? data.package_id;
     const courseType = isSv(data) ? SV : null;
     const venueId = !courseType && venueIdRaw ? parseInt(venueIdRaw, 10) : null;
-    // Satu wisata satu pembayaran: pendaftaran baru selalu untuk seluruh program di wisata itu.
-    const packageId = venueId || courseType ? null : (packageIdRaw ? parseInt(packageIdRaw, 10) : null);
+    // Satu program satu pendaftaran: tiap program punya biaya, pembayaran, dan sertifikat sendiri.
+    const packageId = packageIdRaw ? parseInt(packageIdRaw, 10) || null : null;
     if (venueId && !venueModel.findVenueById(venueId)) throw httpError('Tempat wisata tidak ditemukan.', 404);
-    if (packageId) {
+    if (courseType) {
+      if (!packageId || !this.svProgram(packageId)) throw httpError('Pilih program School Visit dulu.');
+    } else if (packageId) {
       if (!venueId) throw httpError('Pilih tempat wisata sebelum memilih program.');
       const pkg = venueModel.findPackage(packageId, venueId);
       if (!pkg) throw httpError('Program wisata tidak ditemukan.', 404);
+    } else if (venueId) {
+      throw httpError('Pilih program pelatihan dulu.');
     }
 
     const existing = this.findRowByCourse(teacher.id, venueId, packageId, courseType);

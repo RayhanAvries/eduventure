@@ -86,6 +86,62 @@ function venueStatus(v) {
   });
 }
 
+/** Status satu program (pendaftaran per program). */
+function progStatus(p) {
+  return venueStatus({
+    enrollmentId: p.enrollmentId,
+    enrollmentStatus: p.enrollmentStatus,
+    paymentStatus: p.paymentStatus,
+    isCertified: p.isCertified,
+  });
+}
+
+/**
+ * Daftar program: tiap program punya harga, pembayaran, dan sertifikat sendiri.
+ * Dipakai untuk program wisata dan program School Visit.
+ */
+function ProgramChoices({ programs, venueId = null, modes, busy, onChoose, onOpen }) {
+  if (!programs.length) return <p className="fx-muted" style={{ margin: 0 }}>Belum ada program.</p>;
+  return (
+    <ul className="tp-list">
+      {programs.map((p) => {
+        const fee = p.feePreview || { finalFee: p.trainingFee, baseFee: p.trainingFee };
+        const st = progStatus(p);
+        const k = `enroll-${venueId || 'sv'}-${p.packageId}`;
+        return (
+          <li key={p.packageId} className="tp-item">
+            <div className="tp-main">
+              <strong>{p.name}</strong>
+              <span className="tp-price">
+                {fee.discountPct ? <s>{moneyIdr(fee.baseFee)}</s> : null}
+                {fee.finalFee ? moneyIdr(fee.finalFee) : 'Gratis'}
+              </span>
+            </div>
+            {p.enrollmentId ? <span className={`fx-tag ${st.cls}`}>{st.label}</span> : null}
+            <div className="tp-actions">
+              {p.enrollmentId ? (
+                <button type="button" className="btn btn-primary btn-sm" onClick={() => onOpen(p.enrollmentId)}>
+                  {p.isCertified ? 'Lihat sertifikat' : 'Buka kelas'}
+                </button>
+              ) : modes.map((m, i) => (
+                <button
+                  key={m}
+                  type="button"
+                  className={`btn btn-sm ${i === 0 ? 'btn-primary' : 'btn-ghost'}`}
+                  disabled={busy === k}
+                  onClick={() => onChoose(venueId, modes.length > 1 ? m : undefined, p.packageId)}
+                >
+                  {busy === k ? 'Memproses...' : modes.length > 1 ? `Ikut ${m}` : 'Ikut'}
+                </button>
+              ))}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 function routeId() {
   return numParam(new URLSearchParams(window.location.search), 'id');
 }
@@ -247,11 +303,12 @@ export default function TeacherTrainingPage({ teacher }) {
     }
   }
 
-  // Satu wisata = satu pendaftaran & satu pembayaran ke Admin Kidversa (semua program di wisata itu).
-  const choose = (venueId, classMode) => run(
-    `enroll-${venueId || 'sv'}`,
+  // Satu program = satu pendaftaran, satu pembayaran, satu sertifikat.
+  const choose = (venueId, classMode, packageId) => run(
+    `enroll-${venueId || 'sv'}-${packageId || 0}`,
     () => api.teacherTrainingEnroll({
       ...(venueId ? { venue_id: venueId } : { course_type: 'school_visit' }),
+      ...(packageId ? { package_id: packageId } : {}),
       ...(classMode ? { class_mode: classMode } : {}),
     }),
     { goTo: true }
@@ -397,7 +454,6 @@ export default function TeacherTrainingPage({ teacher }) {
   );
 
   const svCourse = (data && data.svCourse) || null;
-  const svFee = (svCourse && svCourse.feePreview) || { finalFee: 0 };
   const svCard = svCourse ? (
     <section className={`fx-card tr-sv ${svCourse.certExpired ? 'is-locked' : ''}`}>
       <div className="fx-card-head">
@@ -406,27 +462,21 @@ export default function TeacherTrainingPage({ teacher }) {
           {svCourse.isCertified ? 'Aktif' : svCourse.certExpired ? 'Terkunci' : 'Belum punya'}
         </span>
       </div>
-      <p className="fx-muted" style={{ margin: 0 }}>
-        {svCourse.isCertified
-          ? (svCourse.certExpiresAt ? `Berlaku sampai ${fullDate(svCourse.certExpiresAt)}. Anda bisa mengambil tugas School Visit.` : 'Anda bisa mengambil tugas School Visit.')
-          : svCourse.certExpired
-            ? 'Masa berlaku habis. Ikuti lagi program sertifikat untuk membuka tugas School Visit.'
-            : 'Wajib dimiliki sebelum mengambil tugas School Visit.'}
-      </p>
+      <p className="fx-muted" style={{ margin: 0 }}>Pilih program. Sertifikat berlaku untuk program yang Anda ikuti.</p>
       <dl className="tr-place">
         <div><dt>Kelas</dt><dd>{MODE_LABEL[svCourse.trainingMode]}</dd></div>
-        <div><dt>Materi</dt><dd>{svCourse.moduleCount} materi, {svCourse.quizCount} soal</dd></div>
-        <div><dt>Biaya</dt><dd>{svFee.finalFee ? moneyIdr(svFee.finalFee) : 'Gratis'}</dd></div>
         <div><dt>Berlaku</dt><dd>{svCourse.certValidMonths ? `${svCourse.certValidMonths} bulan` : 'Seterusnya'}</dd></div>
       </dl>
-      <button
-        type="button"
-        className={`btn ${svCourse.isCertified ? 'btn-ghost' : 'btn-primary'}`}
-        disabled={busy === 'enroll-sv'}
-        onClick={() => (svCourse.enrollmentId ? go(svCourse.enrollmentId) : choose(null))}
-      >
-        {svCourse.isCertified ? 'Lihat sertifikat' : svCourse.enrollmentId ? (svCourse.certExpired ? 'Perpanjang sertifikat' : 'Lanjutkan pelatihan') : 'Ikuti program sertifikat'}
-      </button>
+      <ProgramChoices
+        programs={svCourse.programs || []}
+        modes={svCourse.trainingMode === 'both' ? ['online', 'offline'] : [svCourse.trainingMode || 'online']}
+        busy={busy}
+        onChoose={choose}
+        onOpen={go}
+      />
+      {svCourse.enrollmentId && !(svCourse.programs || []).some((p) => p.enrollmentId === svCourse.enrollmentId) ? (
+        <button type="button" className="btn btn-ghost btn-sm" style={{ marginTop: 8 }} onClick={() => go(svCourse.enrollmentId)}>Buka kelas lama</button>
+      ) : null}
     </section>
   ) : null;
 
@@ -575,9 +625,7 @@ export default function TeacherTrainingPage({ teacher }) {
           </>
         );
       }
-      const fee = venue.feePreview || { finalFee: venue.trainingFee, baseFee: venue.trainingFee };
       const vs = venueStatus(venue);
-      const k = `enroll-${venue.venueId}`;
       const dist = distanceLabel(venue.km, venue.approx);
       const progs = venue.programs || [];
       const outline = venue.moduleOutline || [];
@@ -590,48 +638,27 @@ export default function TeacherTrainingPage({ teacher }) {
             <section className="cl-banner">
               <span className="cl-card-kind">Eduventure{venue.city ? ` · ${venue.city}` : ''}{dist ? ` · ${dist}` : ''}</span>
               <h1>{venue.venueName}</h1>
-              <p>Satu kelas untuk semua program di wisata ini. Selesaikan materinya, dapat sertifikat, lalu ambil tugas di sini.</p>
+              <p>Pilih program, selesaikan materinya, lalu dapat sertifikat untuk program itu.</p>
             </section>
             {errorBox}
 
             <div className="cl-facts">
               <div><span>Kelas</span><strong>{MODE_LABEL[venue.trainingMode] || 'Online'}</strong></div>
               <div><span>Materi</span><strong>{venue.moduleCount} materi{venue.quizCount ? ` · ${venue.quizCount} soal` : ''}</strong></div>
-              <div>
-                <span>Biaya</span>
-                <strong>{fee.discountPct ? <s className="fx-muted">{moneyIdr(fee.baseFee)}</s> : null} {fee.finalFee ? moneyIdr(fee.finalFee) : 'Gratis'}</strong>
-              </div>
               <div><span>Berlaku</span><strong>{venue.certValidMonths ? `${venue.certValidMonths} bulan` : 'Seterusnya'}</strong></div>
             </div>
 
             <section className="fx-card cl-venue-cta">
               <div className="fx-card-head">
-                <h2>{enrolled ? 'Kelas Anda' : 'Ikuti kelas wisata ini'}</h2>
-                <span className={`fx-tag ${vs.cls}`}>{vs.label}</span>
+                <h2>Pilih program <span className="fx-count">{progs.length}</span></h2>
               </div>
+              <ProgramChoices programs={progs} venueId={venue.venueId} modes={modes} busy={busy} onChoose={choose} onOpen={go} />
               {enrolled ? (
-                <button type="button" className="btn btn-primary" onClick={() => go(venue.enrollmentId)}>
-                  {venue.isCertified ? 'Lihat sertifikat' : venue.certExpired ? 'Perpanjang sertifikat' : 'Buka kelas'}
-                </button>
-              ) : (
-                <div className="cl-cta-row">
-                  {modes.map((m) => (
-                    <button
-                      key={m}
-                      type="button"
-                      className={`btn ${m === modes[0] ? 'btn-primary' : 'btn-ghost'}`}
-                      disabled={busy === k}
-                      onClick={() => choose(venue.venueId, venue.trainingMode === 'both' ? m : undefined)}
-                    >
-                      {busy === k ? 'Memproses...' : modes.length > 1 ? `Ikuti kelas ${m}` : 'Ikuti kelas'}
-                    </button>
-                  ))}
+                <div className="tp-legacy">
+                  <span>Kelas lama (semua program)</span>
+                  <span className={`fx-tag ${vs.cls}`}>{vs.label}</span>
+                  <button type="button" className="btn btn-ghost btn-sm" onClick={() => go(venue.enrollmentId)}>Buka</button>
                 </div>
-              )}
-              {!enrolled ? (
-                <p className="fx-muted" style={{ margin: '10px 0 0' }}>
-                  {fee.finalFee ? 'Bayar sekali ke Admin Kidversa, atau pakai kode pelatihan offline.' : 'Gratis. Materi langsung terbuka.'}
-                </p>
               ) : null}
             </section>
 
@@ -665,27 +692,6 @@ export default function TeacherTrainingPage({ teacher }) {
               )}
             </section>
 
-            {progs.length ? (
-              <section className="fx-card">
-                <div className="fx-card-head"><h2>Program di wisata ini <span className="fx-count">{progs.length}</span></h2></div>
-                <ul className="cl-outline">
-                  {progs.map((p) => (
-                    <li key={p.packageId}>
-                      <strong>{p.name}</strong>
-                      {p.description ? <small>{p.description}</small> : null}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ) : null}
-
-            {!venue.isCertified ? (
-              <section className="fx-card">
-                <div className="fx-card-head"><h2>Punya kode dari Admin?</h2></div>
-                <p className="fx-muted" style={{ margin: '0 0 10px' }}>Untuk peserta pelatihan offline di wisata ini.</p>
-                {codeBox}
-              </section>
-            ) : null}
           </main>
           {toastNode}
         </>
@@ -743,7 +749,9 @@ export default function TeacherTrainingPage({ teacher }) {
             ) : (
               <div className="cl-rows">
                 {catalog.map((venue) => {
-                  const fee = venue.feePreview || { finalFee: venue.trainingFee };
+                  const prices = (venue.programs || []).map((p) => (p.feePreview ? p.feePreview.finalFee : p.trainingFee) || 0);
+                  const minFee = prices.length ? Math.min(...prices) : 0;
+                  const joined = (venue.programs || []).filter((p) => p.enrollmentId).length;
                   const vs = venueStatus(venue);
                   const dist = distanceLabel(venue.km, venue.approx);
                   return (
@@ -751,10 +759,11 @@ export default function TeacherTrainingPage({ teacher }) {
                       <span className="cl-row-text">
                         <strong>{venue.venueName}</strong>
                         <small>
-                          {[venue.city, dist, `${venue.moduleCount} materi`, fee.finalFee ? moneyIdr(fee.finalFee) : 'Gratis'].filter(Boolean).join(' · ')}
+                          {[venue.city, dist, `${(venue.programs || []).length} program`, minFee ? `mulai ${moneyIdr(minFee)}` : 'Gratis'].filter(Boolean).join(' · ')}
                         </small>
                       </span>
-                      {venue.enrollmentId ? <span className={`fx-tag ${vs.cls}`}>{vs.label}</span> : null}
+                      {venue.enrollmentId && !joined ? <span className={`fx-tag ${vs.cls}`}>{vs.label}</span> : null}
+                      {joined ? <span className="fx-tag is-ok">{joined} diikuti</span> : null}
                       <span className="cl-row-go" aria-hidden="true">&rsaquo;</span>
                     </button>
                   );

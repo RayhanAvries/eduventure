@@ -28,7 +28,7 @@ function scanAsOfficer(req, res, next) {
     return res.status(403).json({
       success: false,
       code: 'NOT_SCAN_OFFICER',
-      message: 'Akun Anda belum ditugaskan scan tiket di wisata ini. Minta pengelola wisata menambahkan email Anda.',
+      message: 'Akun Anda belum bisa scan tiket di wisata ini. Yang bisa scan: fasilitator bersertifikat aktif di wisata ini, atau akun yang ditambahkan pengelola wisata.',
     });
   }
   return runScan(venueId, req.body || {}, { by: req.teacher.name, actorRole: 'petugas' }, res, next);
@@ -37,7 +37,13 @@ function scanAsOfficer(req, res, next) {
 /** GET /api/v1/venue/scan-officers - pemilik wisata melihat petugas scan. */
 function listOfficers(req, res, next) {
   try {
-    res.json({ success: true, data: { officers: scanOfficers.listForVenue(req.venue.id) } });
+    res.json({
+      success: true,
+      data: {
+        officers: scanOfficers.listForVenue(req.venue.id),
+        facilitators: scanOfficers.listFacilitatorsForVenue(req.venue.id),
+      },
+    });
   } catch (err) {
     next(err);
   }

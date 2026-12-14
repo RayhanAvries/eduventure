@@ -365,6 +365,11 @@ export default function SchoolVisitPage({ brand, parentViewer = false }) {
   const isAuthed = Boolean(session && session.authenticated);
   const needsSchool = Boolean(session && !session.authenticated && session.needsSchool);
   const canUse = Boolean(session && (session.authenticated || session.loggedIn));
+  // Seperti membeli tiket wisata: wajib masuk dulu sebelum melihat dan memesan School Visit.
+  const mustLogin = Boolean(!loading && session && !canUse && !parentViewer);
+  useEffect(() => {
+    if (mustLogin) window.location.replace(`/masuk?next=${encodeURIComponent('/school-visit')}`);
+  }, [mustLogin]);
   const [bookFor, setBookFor] = useState(null); // 'school' | 'user'
   const bookingMode = bookFor || (isAuthed ? 'school' : 'user');
   const [showJoin, setShowJoin] = useState(false);
@@ -874,7 +879,7 @@ export default function SchoolVisitPage({ brand, parentViewer = false }) {
                     <span className="sv-who-dot" aria-hidden="true" />
                     <span>
                       <strong>{session.user?.name || 'Akun Anda'}</strong>
-                      <small>Akun pribadi</small>
+                      <small>Guru</small>
                     </span>
                   </span>
                 </>
@@ -1041,6 +1046,9 @@ export default function SchoolVisitPage({ brand, parentViewer = false }) {
                         {isSelected && !parentViewer ? <span className="sv-topic-picked">Dipilih</span> : null}
                       </div>
                       <h3><button type="button" className="sv-topic-title" onClick={() => viewTopic(program)}>{program.title}</button></h3>
+                      <p className="sv-topic-price">
+                        {program.pricePerChild ? <><strong>{money(program.pricePerChild)}</strong> / anak</> : <strong>Gratis</strong>}
+                      </p>
                       <ul className="sv-topic-facts">
                         <li>{program.durationMinutes} menit</li>
                         <li>{(program.missions || []).length} misi</li>

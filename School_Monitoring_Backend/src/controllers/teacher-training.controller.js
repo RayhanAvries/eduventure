@@ -152,11 +152,11 @@ function adminList(req, res, next) {
 
 function adminUpdateCourseFee(req, res, next) {
   try {
-    const venueId = parseInt(req.params.venueId, 10);
+    const venueId = req.params.venueId === 'sv' ? 'sv' : parseInt(req.params.venueId, 10);
     const packageId = parseInt(req.params.packageId, 10);
     const body = req.body || {};
     const result = teacherTraining.updateCourseFee(venueId, packageId, body.trainingFee ?? body.training_fee);
-    res.json({ success: true, data: { ...result, courses: teacherTraining.programCourses(null), message: 'Biaya pelatihan program diperbarui.' } });
+    res.json({ success: true, data: { ...result, courses: teacherTraining.programCourses(null), svCourse: teacherTraining.svCourse(null), message: 'Biaya pelatihan program diperbarui.' } });
   } catch (err) {
     fail(res, err, next, 'COURSE_FEE_FAILED');
   }

@@ -50,8 +50,8 @@ export default function AnyRoleShell({ brand, children }) {
     return (
       <AppShell
         brand={brand}
-        roleLabel={t.hasSchool ? 'Guru' : 'Akun Pribadi'}
-        user={{ name: t.name, subtitle: t.schoolName || 'Anggota Kidversa' }}
+        roleLabel="Guru"
+        user={{ name: t.name, subtitle: t.schoolName || '' }}
         groups={teacherGroups(t)}
         onLogout={async () => { try { await api.logout(); } catch (err) { /* abaikan */ } toSignIn(); }}
       >

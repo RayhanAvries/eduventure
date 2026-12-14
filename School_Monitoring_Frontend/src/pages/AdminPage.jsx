@@ -50,7 +50,7 @@ const TABS = [
   { key: 'facilitatorList', label: 'Daftar Fasilitator', icon: 'users', group: 'Fasilitator' },
   { key: 'facilitatorPlot', label: 'Jadwal & Plotting', icon: 'route', group: 'Fasilitator' },
   { key: 'facilitatorHonor', label: 'Honor (BAP)', icon: 'money', group: 'Fasilitator' },
-  { key: 'venueTraining', label: 'Pelatihan per Wisata', icon: 'badge', group: 'Fasilitator', bottom: true, short: 'Pelatihan' },
+  { key: 'venueTraining', label: 'Pelatihan', icon: 'badge', group: 'Fasilitator', bottom: true, short: 'Pelatihan' },
   { key: 'facilitatorLimits', label: 'Batas Fasilitator', icon: 'gauge', group: 'Fasilitator' },
   { key: 'teacherMembers', label: 'Member & Promo', icon: 'medal', group: 'Produk' },
   { key: 'store', label: 'Toko Admin', icon: 'store', group: 'Produk' },
@@ -723,8 +723,8 @@ export default function AdminPage({ brand }) {
   return (
     <AppShell
       brand={brand}
-      roleLabel="Admin Kidversa"
-      user={{ name: 'Superadmin Kidversa', subtitle: 'Panel pengelolaan' }}
+      roleLabel="Admin"
+      user={{ name: 'Superadmin Kidversa' }}
       groups={shellGroups}
       activeKey={tab}
       onSelect={(k) => setTab(k)}

@@ -21,12 +21,12 @@ import FacilitatorCodesAdmin from './FacilitatorCodesAdmin.jsx';
  */
 
 const STEPS = [
-  { key: 'materi', no: 1, label: 'Materi & soal', hint: 'Video, bacaan, dan kuis untuk wisata ini' },
-  { key: 'biaya', no: 2, label: 'Biaya & kelas', hint: 'Biaya, online/offline, masa berlaku' },
-  { key: 'kode', no: 3, label: 'Kode offline', hint: 'Kode untuk peserta pelatihan tatap muka' },
-  { key: 'peserta', no: 4, label: 'Peserta', hint: 'Pendaftar, bukti bayar, dan sertifikat' },
-  { key: 'nilai', no: 5, label: 'Nilai', hint: 'Rekap nilai kuis fasilitator' },
-  { key: 'plotting', no: 6, label: 'Plotting', hint: 'Fasilitator untuk kunjungan wisata ini' },
+  { key: 'materi', no: 1, label: 'Materi' },
+  { key: 'biaya', no: 2, label: 'Harga' },
+  { key: 'kode', no: 3, label: 'Kode' },
+  { key: 'peserta', no: 4, label: 'Peserta' },
+  { key: 'nilai', no: 5, label: 'Nilai' },
+  { key: 'plotting', no: 6, label: 'Plotting' },
 ];
 
 function Dot({ tone }) {
@@ -52,7 +52,7 @@ export default function VenueTrainingHub({ adminKey }) {
         api.adminFacilitatorPlot(adminKey).catch(() => ({ jobs: [] })),
       ]);
       setCourses(t.courses || []);
-      setSvCourse(t.svCourse ? { ...t.svCourse, venueId: 'sv', venueName: 'School Visit', venueKind: 'Datang ke sekolah', programs: [] } : null);
+      setSvCourse(t.svCourse ? { ...t.svCourse, venueId: 'sv', venueName: 'School Visit', venueKind: 'Datang ke sekolah', programs: t.svCourse.programs || [] } : null);
       setTrainings(t.trainings || []);
       setJobs(p.jobs || []);
       setError('');
@@ -74,10 +74,10 @@ export default function VenueTrainingHub({ adminKey }) {
     const empty = mine.filter((j) => j.state === 'kosong').length;
     const waiting = mine.filter((j) => j.state === 'menunggu').length;
     const needs = [];
-    if (!c.specificModuleCount) needs.push('Belum ada materi khusus');
-    if (!c.venueFeeSet) needs.push('Biaya belum diatur');
-    if (review) needs.push(`${review} peserta perlu ditinjau`);
-    if (empty) needs.push(`${empty} kunjungan belum ada fasilitator`);
+    if (!c.specificModuleCount) needs.push('Materi belum ada');
+    if (!c.venueFeeSet) needs.push('Harga belum lengkap');
+    if (review) needs.push(`${review} peserta menunggu`);
+    if (empty) needs.push(`${empty} kunjungan tanpa fasilitator`);
     return { c, people: people.length, review, certified, jobs: mine.length, empty, waiting, needs };
   }), [courses, svCourse, trainings, jobs]);
 
@@ -96,10 +96,10 @@ export default function VenueTrainingHub({ adminKey }) {
     const { c } = current;
     const counts = {
       materi: c.specificModuleCount,
-      biaya: c.venueFeeSet ? 'Sudah' : 'Belum',
-      kode: c.trainingMode === 'online' ? 'Opsional' : 'Atur',
+      biaya: `${(c.programs || []).filter((p) => p.feeSet).length}/${(c.programs || []).length}`,
+      kode: '',
       peserta: current.people,
-      nilai: c.quizCount ? `${c.quizCount} soal` : 'Belum',
+      nilai: c.quizCount || 0,
       plotting: current.jobs,
     };
     const flags = {
@@ -122,8 +122,8 @@ export default function VenueTrainingHub({ adminKey }) {
               <p className="card-desc">{[c.venueKind, c.city].filter(Boolean).join(' · ')}</p>
             </div>
             <div className="vt-head-stats">
-              <span><b>{current.certified}</b> fasilitator bersertifikat</span>
-              {c.venueId === 'sv' ? null : <span><b>{(c.programs || []).length}</b> program</span>}
+              <span><b>{current.certified}</b> bersertifikat</span>
+              <span><b>{(c.programs || []).length}</b> program</span>
             </div>
           </div>
           <div className="vt-steps" role="tablist" aria-label="Langkah pelatihan">
@@ -137,11 +137,8 @@ export default function VenueTrainingHub({ adminKey }) {
                 onClick={() => setStep(s.key)}
               >
                 <span className="vt-step-no">{s.no}</span>
-                <span className="vt-step-text">
-                  <strong>{s.label}</strong>
-                  <small>{s.hint}</small>
-                </span>
-                <span className="vt-step-count"><Dot tone={flags[s.key]} />{counts[s.key]}</span>
+                <span className="vt-step-text"><strong>{s.label}</strong></span>
+                {counts[s.key] === '' ? null : <span className="vt-step-count"><Dot tone={flags[s.key]} />{counts[s.key]}</span>}
               </button>
             ))}
           </div>
@@ -150,7 +147,7 @@ export default function VenueTrainingHub({ adminKey }) {
               {current.needs.map((n) => <li key={n}>{n}</li>)}
             </ul>
           ) : (
-            <p className="vt-allgood">Semua langkah untuk wisata ini sudah siap.</p>
+            <p className="vt-allgood">Semua siap.</p>
           )}
         </section>
 
@@ -193,27 +190,19 @@ export default function VenueTrainingHub({ adminKey }) {
       <section className="card">
         <div className="card-head">
           <div>
-            <h2 className="card-title">Pelatihan per wisata</h2>
-            <p className="card-desc">Pilih wisata, lalu atur materi, biaya, kode, peserta, nilai, dan plotting khusus wisata itu.</p>
+            <h2 className="card-title">Pelatihan</h2>
+            <p className="card-desc">Pilih wisata atau School Visit.</p>
           </div>
           <button type="button" className="btn btn-ghost btn-sm" onClick={load}>Muat ulang</button>
         </div>
-        <ol className="pl-steps" aria-label="Alur">
-          <li><b>1</b> Isi materi</li>
-          <li><b>2</b> Atur biaya</li>
-          <li><b>3</b> Bagikan kode</li>
-          <li><b>4</b> Terima peserta</li>
-          <li><b>5</b> Lihat nilai</li>
-          <li><b>6</b> Plot ke kunjungan</li>
-        </ol>
         <div className="vt-totals">
           <span><b>{totals.venues}</b> wisata</span>
           <span className={totals.needs ? 'is-warn' : ''}><b>{totals.needs}</b> perlu perhatian</span>
-          <span className={totals.review ? 'is-warn' : ''}><b>{totals.review}</b> peserta perlu ditinjau</span>
-          <span className={totals.empty ? 'is-warn' : ''}><b>{totals.empty}</b> kunjungan belum ada fasilitator</span>
+          <span className={totals.review ? 'is-warn' : ''}><b>{totals.review}</b> peserta menunggu</span>
+          <span className={totals.empty ? 'is-warn' : ''}><b>{totals.empty}</b> tanpa fasilitator</span>
         </div>
         <div className="toolbar" style={{ marginTop: 12 }}>
-          <input className="input grow" placeholder="Cari nama atau kota wisata" value={search} onChange={(e) => setSearch(e.target.value)} />
+          <input className="input grow" placeholder="Cari wisata" value={search} onChange={(e) => setSearch(e.target.value)} />
         </div>
       </section>
 
@@ -239,7 +228,7 @@ export default function VenueTrainingHub({ adminKey }) {
             </div>
             <dl className="vt-facts">
               <div><dt>Materi</dt><dd><Dot tone={r.c.specificModuleCount ? 'ok' : 'warn'} />{r.c.specificModuleCount || 'Belum ada'}</dd></div>
-              <div><dt>Biaya</dt><dd><Dot tone={r.c.venueFeeSet ? 'ok' : 'warn'} />{r.c.venueFeeSet ? `Rp ${Number(r.c.trainingFee).toLocaleString('id-ID')}` : 'Belum diatur'}</dd></div>
+              <div><dt>Harga</dt><dd><Dot tone={r.c.venueFeeSet ? 'ok' : 'warn'} />{(r.c.programs || []).filter((p) => p.feeSet).length}/{(r.c.programs || []).length} program</dd></div>
               <div><dt>Peserta</dt><dd><Dot tone={r.review ? 'warn' : 'ok'} />{r.people}{r.review ? ` (${r.review} ditinjau)` : ''}</dd></div>
               <div><dt>Kunjungan</dt><dd><Dot tone={r.empty ? 'warn' : 'ok'} />{r.jobs}{r.empty ? ` (${r.empty} kosong)` : ''}</dd></div>
             </dl>

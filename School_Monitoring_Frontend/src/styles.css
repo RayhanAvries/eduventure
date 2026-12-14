@@ -12680,6 +12680,8 @@ button.sv-day-pill {
   overflow: hidden;
 }
 
+.sv-topic-price { margin: 4px 0 0; font-size: 14px; color: var(--muted, #6b6480); }
+.sv-topic-price strong { display: inline; font-size: 16px; color: var(--purple); }
 .sv-topic-facts {
   list-style: none;
   margin: 2px 0 0;
@@ -12709,7 +12711,7 @@ button.sv-day-pill {
 }
 
 .sv-topic-price strong {
-  display: block;
+  display: inline;
   font-size: 16px;
   color: var(--purple);
 }

@@ -35,11 +35,6 @@ export function ShellIcon({ name, size = 18, className }) {
   );
 }
 
-function initials(name = '') {
-  const parts = String(name).trim().split(/\s+/).filter(Boolean);
-  if (!parts.length) return 'K';
-  return (parts[0][0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
-}
 
 const HIDDEN_KEY = 'kidversa.sidebar.hidden';
 const CLOSED_KEY = 'kidversa.sidebar.closed';
@@ -164,7 +159,6 @@ export default function AppShell({
           <strong>{current ? current.label : brand?.name}</strong>
           <span>{roleLabel}</span>
         </div>
-        <span className="shell-avatar is-small" aria-hidden="true">{initials(user.name)}</span>
       </header>
 
       <div className="shell-overlay" onClick={() => setOpen(false)} aria-hidden="true" />
@@ -183,7 +177,6 @@ export default function AppShell({
         </div>
 
         <div className="shell-user" title={user.name}>
-          <span className="shell-avatar" aria-hidden="true">{initials(user.name)}</span>
           <span className="shell-user-text">
             <strong>{user.name || 'Pengguna'}</strong>
             {user.subtitle ? <span>{user.subtitle}</span> : null}

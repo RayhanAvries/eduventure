@@ -172,7 +172,7 @@ export default function ProfilePage({ teacher, brand, onUpdated, onLogout, defau
               <h1 className="app-title">Profil Saya</h1>
               <p className="app-sub">
                 {teacher.name} &bull; Kode Guru: <strong>{teacher.teacherCode || '-'}</strong>
-                {teacher.schoolName ? ` • ${teacher.schoolName}` : ' • Akun Pribadi'}
+                {teacher.schoolName ? ` • ${teacher.schoolName}` : ''}
               </p>
             </div>
             <div className="header-actions">

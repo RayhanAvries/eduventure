@@ -484,12 +484,12 @@ export default function App() {
   const withNav = (node) => (
     <AppShell
       brand={brand}
-      roleLabel={teacher.hasSchool ? 'Guru' : 'Akun Pribadi'}
+      roleLabel="Guru"
       user={{
         name: teacher.name,
         subtitle: teacher.schoolName
           ? `${teacher.schoolName}${(teacher.schools || []).length > 1 ? ` (+${teacher.schools.length - 1} sekolah)` : ''}`
-          : (teacher.hasSchool ? 'Guru Kidversa' : 'Anggota Kidversa'),
+          : '',
         badge: membership.isMemberActive ? membership.tierLabel : 'Belum member',
         badgeTone: membership.isMemberActive ? membership.tier : '',
       }}
@@ -509,7 +509,7 @@ export default function App() {
         name: teacher.name,
         subtitle: teacher.isCertifiedFacilitator
           ? `${teacher.certifiedFacilitatorCount || 1} program bersertifikat`
-          : 'Fasilitator Kidversa',
+          : '',
         badge: membership.isMemberActive ? membership.tierLabel : (teacher.isCertifiedFacilitator ? 'Bersertifikat' : null),
         badgeTone: membership.isMemberActive ? membership.tier : '',
       }}
